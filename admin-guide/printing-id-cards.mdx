@@ -3,31 +3,35 @@ title: "Printing ID Cards"
 description: "Use the Print Wizard to select a template, map fields, choose people, and export print-ready ID cards as PDF."
 ---
 
-The Print Wizard guides you through producing physical ID cards from your session or Master List data. You choose a template, map fields, select people, preview the result, and export a print-ready PDF.
+The Print Wizard guides you through producing physical ID cards from a Master List. You choose a template, map fields, select people, preview the result, and export a print-ready PDF.
+
+<Info>
+Cards are printed from a **Master List**, not from a Session. Photos approved in a Session reach the list through its [Master list updates](/admin-guide/saving-changes-to-master-list) settings — by default, as soon as they are approved. If a Session has no Master List, open its **Settings** and click **Create master list** to start one from the people in the Session.
+</Info>
 
 ## Where to start
 
 You can open the Print Wizard from two places:
 
-| Source | How to open | Best for |
-|--------|------------|----------|
-| **Session** | Open a session → **Card Design** tab → **Print Cards** | Printing cards for a specific photo day or event |
-| **Master List** | Open a Master List → **Print Cards** button | Printing or reprinting cards from your central roster |
+| Start from | How to open | Best for |
+|------------|-------------|----------|
+| **Master List** | Open a Master List → **People** → **Actions** → **Print Cards** | Printing or reprinting cards for people on a list |
+| **Card template** | **Physical Cards** in the sidebar → the template's **Print Cards** action, then choose a Master List | Starting from a design and picking the list it should print for |
 
 ## Step 1: Choose a template
 
-The wizard shows templates that are compatible with your data source — meaning their variable fields match (or can be mapped to) the fields in your session or Master List.
+The wizard shows templates that are compatible with the Master List — meaning the list has the fields the template uses.
 
-<Frame caption="The Print Wizard template selection step showing compatible session and organisation templates">
+<Frame caption="The Print Wizard template selection step showing the templates compatible with the Master List">
   <img src="/images/admin-guide/print-wizard-template-selection.png" alt="Print Wizard showing a list of compatible card templates with preview thumbnails" />
 </Frame>
 
-- **Session templates** linked to this session appear first
-- **Organisation templates** that match your fields appear below
-- Templates with missing field matches are filtered out automatically
+- **Compatible templates** are listed first and can be selected
+- Templates that are missing one or more fields are listed below for reference only
+- Tick **Set as default template for this list** to skip this step next time you print from the same list
 
 <Tip>
-If you don't see the template you want, check that its variable fields align with the fields in your session or Master List. You can update variable names in the [Card Template Designer](/admin-guide/creating-card-templates).
+If you don't see the template you want, check that the fields it uses exist on the Master List. You can update variable names in the [Card Template Designer](/admin-guide/creating-card-templates).
 </Tip>
 
 ## Step 2: Map fields
@@ -49,7 +53,7 @@ You can also set **default values** for variables that don't map to any field �
 
 ## Step 3: Select people
 
-The wizard shows a list of people from your session or Master List. You can:
+The wizard shows the people on your Master List. You can:
 
 - **Search** by name or UID
 - **Filter** by field values (e.g. year level, department)
@@ -75,7 +79,7 @@ Before exporting, you can preview how each card will look with real data. The pr
 Use the preview to catch issues before printing an entire batch.
 
 <Frame caption="Card preview showing the front of an ID card rendered with a person's photo, name, and mapped field values">
-  <img src="/images/admin-guide/print-wizard-card-preview.png" alt="Print preview showing a rendered ID card with photo, name, student ID, and year level filled in from session data" />
+  <img src="/images/admin-guide/print-wizard-card-preview.png" alt="Print preview showing a rendered ID card with photo, name, student ID, and year level filled in from Master List data" />
 </Frame>
 
 ## Step 5: Export PDF

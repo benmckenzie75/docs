@@ -1,69 +1,41 @@
 ---
 title: "Card Templates"
-description: "Understand how card templates work, from designing layouts to linking them to sessions for printing."
+description: "Understand how card templates work, from designing layouts to printing them for the people on a Master List."
 ---
 
-CaptrID includes a built-in card designer for creating professional ID cards. Templates are **organisation-level resources** — design once, reuse across multiple sessions.
+CaptrID includes a built-in card designer for creating professional ID cards. Templates are **organisation-level resources** — design once, and print for any Master List that has the fields the design uses.
 
 ## How templates work
 
-There are two levels of templates in CaptrID:
+Card templates belong to your organisation, not to a Session or a single list. They live under **Physical Cards** in the sidebar.
 
-| Level | Where | Purpose |
-|-------|-------|---------|
-| **Organisation template** | Card Design screen | Shared design, reusable across sessions |
-| **Session copy** | Session > Card Design tab | Customised version for a specific session |
-
-### Organisation templates
-
-These are your master designs. They live in the **Card Design** section of the sidebar and are available to all sessions in your organisation.
-
-- Create, edit, duplicate, and archive from the Card Design screen
+- Create, edit, duplicate, and archive from the Physical Cards screen
 - Define **variables** (e.g. `{{first_name}}`, `{{student_id}}`) that get replaced with real data at print time
-- One template can be linked to many sessions
-
-### Session copies
-
-If a session needs a slightly different version of a template (e.g. an event logo, different fields), you can create a **session copy**:
-
-1. Open the session's **Card Design** tab
-2. Find the org template you want to customise
-3. Click **Customise for Session**
-4. A copy is created that belongs to this session only — edits won't affect the original
+- One template can be used with many Master Lists
+- A Master List can have a **default template**, so printing from that list goes straight to the right design
 
 <Info>
-Session copies don't count towards your plan's card template limit. Only organisation-level templates are counted.
+Cards are designed and printed for **Master Lists**. A Session has no card design or printing of its own — photos approved in a Session reach the Master List through its [Master list updates](/admin-guide/saving-changes-to-master-list) settings, and you print from the list.
 </Info>
 
 ## Compatibility
 
-When you open a session's Card Design tab, CaptrID automatically checks which organisation templates are **compatible** with that session's fields.
+CaptrID checks which Master Lists each template is **compatible** with, and shows the number on the template in the Physical Cards screen.
 
-- **Compatible** — All variables used in the template exist in the session's fields. Ready to print.
-- **Incompatible** — Some variables don't match the session's fields. You can create a session copy and adjust the design.
+- **Compatible** — The list has every field the template uses. Ready to print.
+- **Incompatible** — The list is missing one or more of those fields. Add the fields to the Master List, or adjust the template.
 
-Compatibility is based on the template's **used variables** — only fields that actually appear on the card matter, not every variable in the schema.
+Compatibility is based on the template's **used variables** — only fields that actually appear on the card matter, not every variable the template defines.
 
-## Field mappings
-
-When a template's variable names don't exactly match a session's field names, **field mappings** bridge the gap.
-
-For example, if your template uses `{{first_name}}` but the session field is called `given_name`, you can map them:
-
-| Template variable | Session field |
-|-------------------|---------------|
-| `first_name` | `given_name` |
-| `last_name` | `family_name` |
-| `student_id` | `uid_value` |
-
-Field mappings are configured per session — the same template can use different mappings for different sessions. You can also set **default values** as fallbacks for missing fields.
+When you [print](/admin-guide/printing-id-cards), only compatible lists and templates can be chosen. The others are listed for reference, with a note of what is missing.
 
 ## Creating a template
 
-1. Go to **Card Design** in the sidebar
-2. Click **Create Template**
-3. Enter a name (e.g. "Student ID 2026" or "Staff Badge")
-4. The card designer opens
+1. Go to **Physical Cards** in the sidebar
+2. Click **New Template**
+3. Enter a name (e.g. "Student ID 2026" or "Staff Badge") and choose the card's settings
+4. Pick a Master List to import field names from, so the template's variables match your data
+5. Click **Create Template** — the card designer opens
 
 ## The card designer
 
@@ -98,7 +70,7 @@ Text elements can include **variables** that are replaced with real data when yo
 | `{{student_id}}` | STU001 |
 | `{{year_level}}` | 7 |
 
-You can import variables from a Master List or session schema, or define them manually.
+You can import variables from a Master List's fields, or define them manually.
 
 ### Canvas tools
 
@@ -117,7 +89,7 @@ Toggle **dual-sided mode** to design both the front and back of a card. Switch b
 
 Click **Preview** to see your template with actual data instead of placeholder text:
 
-1. Select a data source (session or Master List)
+1. Select a Master List as the data source
 2. Browse through records using the arrow buttons
 3. Check that fields, photos, and layout look correct with real content
 
@@ -134,24 +106,24 @@ Before printing, configure the page layout:
 
 ## Exporting and printing
 
-From the card designer or the session's Card Design tab:
+Cards are printed for the people on a Master List — from the list's **Actions** → **Print Cards**, or from a template's **Print Cards** action on the Physical Cards screen. See [Printing ID Cards](/admin-guide/printing-id-cards).
 
 - **Export as PDF** — Generate a print-ready PDF
 - **Print directly** — Send to your browser's print dialog
 
 ## Common workflows
 
-### Same template, multiple sessions
+### Same template, several Master Lists
 
-Link one organisation template to several sessions. Each session gets its own field mappings, so the same design works with different roster schemas.
+One template can print for any Master List that has the fields it uses — a single student card design for each year's list, for example.
 
 ### One-off event badge
 
-Create a session copy from an existing template, add the event logo and date, print for this session only. The original template stays unchanged.
+Duplicate an existing template, add the event logo and date, and print from the duplicate. The original template stays unchanged.
 
 ### Duplicating a template
 
-From the Card Design screen, duplicate an organisation template to create an independent copy. Unlike session copies, duplicates are full organisation templates that can be linked to any session.
+From the Physical Cards screen, duplicate a template to create an independent copy that you can edit without affecting the original.
 
 ## Renaming a template
 

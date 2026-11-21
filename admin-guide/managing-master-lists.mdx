@@ -16,7 +16,7 @@ Opening a Master List gives you six tabs:
 | **Sync** | Configure [Entra](/admin-guide/directory-sync) or [Airtable](/admin-guide/airtable-sync) sync (only when a source is connected) |
 | **Schema** | Define the fields stored for each person |
 | **Duplicates** | Review records flagged as potential duplicates |
-| **Settings** | List details, sync/changeset defaults, duplicate detection, data & privacy, and the danger zone |
+| **Settings** | List details, updates from Sessions, duplicate detection, data & privacy, and the danger zone |
 
 The header shows live counts — **Total**, **Active**, and **Synced** people.
 
@@ -132,11 +132,31 @@ Key points:
 
 You can sync people automatically from an external source and keep the list current — including photos. See [Directory Sync](/admin-guide/directory-sync) for Microsoft Entra ID, or [Airtable Sync](/admin-guide/airtable-sync) for an Airtable base.
 
-## Adding a photo for one person
+## Adding photos without a Session
 
-You do not need a capture session to give someone a photo. Open their row in the Master List and upload one directly — useful for a late starter, a replacement headshot, or the handful of people who missed photo day.
+You don't need to create a Session to give people on a Master List a photo. The **Actions** menu on the **People** tab has a **Photos** group with three ways to do it:
 
-The photo behaves exactly like an approved capture: it feeds cards, wallet passes and profile pages.
+| Action | What it does | Who it covers |
+|--------|--------------|---------------|
+| **Capture Photos** | Take photos with a webcam — see [Capture Photos](/admin-guide/photo-day) | The people you've ticked, or everyone active with no photo |
+| **Upload Photos** | Upload photo files and match them to people by filename — see [Uploading Photos](/admin-guide/bulk-photo-upload) | The whole list |
+| **Request Photos by Email** | Email people a link to upload their own photo — see [Requesting Photos by Email](/admin-guide/self-service-photo-upload#sending-links-from-a-master-list) | The people you've ticked, or everyone active with no photo |
+
+<Frame caption="The Actions menu on a Master List's People tab, with the Photos group">
+  <img src="/images/admin-guide/master-list-actions-photos.png" alt="Master List People tab with the Actions menu open showing Add Person, Import from File, and a Photos group with Capture Photos, Upload Photos and Request Photos by Email" />
+</Frame>
+
+Photos you upload go straight onto the person, and so do photos you capture (unless you switch off **Approve as taken**). Photos that people send back from an emailed link wait for you first: a **photos to review** button appears above the list, and the **Photo** filter gains a **Photo to review** option. Approving a photo makes it the person's photo.
+
+### One person
+
+Open the person from the list. From their page you can **Upload photo**, **Capture photo** or **Request photo** — useful for a late starter, a replacement headshot, or the handful of people who missed photo day.
+
+A photo added any of these ways behaves exactly like an approved capture from a Session: it feeds cards, wallet passes and profile pages.
+
+<Tip>
+Use a [Photo session](/admin-guide/creating-a-session) instead when you want capturers working from the mobile app, when photos need reviewing before they reach the list, or when you want to track a round — who's done, who's outstanding — in one place.
+</Tip>
 
 ## Editing people
 
@@ -178,15 +198,15 @@ The **People** tab includes:
 
 The **Settings** tab gathers everything about how the list behaves. Each section has its own **Edit** control.
 
-<Frame caption="The Settings tab showing Details, About, and Sessions & Changesets sections">
-  <img src="/images/admin-guide/master-list-settings-details.png" alt="Master List settings tab with Details, system-managed About info, and Sessions & Changesets defaults" />
+<Frame caption="The Settings tab showing Details, About, and Updates from sessions sections">
+  <img src="/images/admin-guide/master-list-settings-details.png" alt="Master List settings tab with Details, system-managed About info, and the Updates from sessions section" />
 </Frame>
 
 | Section | What you control |
 |---------|------------------|
 | **Details** | The list's name and description |
 | **About** | System-managed info — data source (Manual, CSV, or directory sync), status, created and last-updated dates (read-only) |
-| **Sessions & Changesets** | **Allow New Records** (whether capturers can add people during sessions) and the **Session Edit Policy** (which fields flow back via changesets) |
+| **Updates from sessions** | **Allow New Records** (whether Sessions can add new people to this list) and the **Session Edit Policy** (which changes Sessions can send: **All Fields**, **Unmapped & Photo Only** or **Photo Only**). See [Master List Updates](/admin-guide/saving-changes-to-master-list#what-a-master-list-accepts) |
 | **Duplicate Detection** | Enable detection, choose the **Match Field**, and toggle **Show Duplicate Badge** on cards |
 | **Data & Privacy** | **Retention Policy** (how long to keep data before auto-archival) and **Allow Data Export** |
 | **Danger Zone** | **Archive** or **Delete** the list |
@@ -212,9 +232,15 @@ You cannot archive or delete a Master List while active sessions are using it. A
 
 ## Using Master Lists with sessions
 
-When you [create a session](/admin-guide/creating-a-session), you can populate the roster from a Master List. CaptrID takes a **snapshot** — a point-in-time copy of the people. Changes in the session don't affect the Master List until you explicitly [sync them back](/admin-guide/saving-changes-to-master-list).
+When you [create a Session](/admin-guide/creating-a-session), you can fill it with people from a Master List. CaptrID **copies** them into the Session — everyone, people without a photo, or a filter you build. With **Auto-add new list members** on, people added to the list later are copied in too.
 
-This means you can safely edit data, capture photos, and approve submissions in a session without worrying about accidentally changing your source of truth.
+What comes back is up to the Session's [Master list updates](/admin-guide/saving-changes-to-master-list) settings. By default an approved photo goes to the Master List as soon as it is approved, and changed details wait for you to send them. Set either to **Never** if a Session should leave the list alone.
+
+## Change history
+
+Each person on the list keeps a history of what changed and where it came from — a Session, an edit made by hand, a file import or a directory sync. Open the person and look under **Changes** on their **Activity** tab. Most changes can be undone from there, one at a time.
+
+See [Change history and undo](/admin-guide/saving-changes-to-master-list#change-history-and-undo).
 
 ## Duplicates
 

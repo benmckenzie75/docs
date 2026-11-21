@@ -3,7 +3,7 @@ title: "Importing a CSV Roster"
 description: "How to bulk-import people from a CSV or Excel spreadsheet into a Master List or session."
 ---
 
-CaptrID supports bulk importing people from CSV files into both **Master Lists** and **session rosters**. This is the fastest way to populate your roster if you have an existing spreadsheet of people.
+CaptrID supports bulk importing people from CSV or Excel files into both **Master Lists** and **Sessions**. This is the fastest way to populate your roster if you have an existing spreadsheet of people.
 
 ## Preparing your CSV file
 
@@ -35,7 +35,7 @@ Export your spreadsheet from Excel or Google Sheets using **File > Save As > CSV
 
 1. Go to **Master Lists** in the sidebar
 2. Open the Master List you want to import into (or create a new one first)
-3. Click **Import** from the toolbar
+3. On the **People** tab, click **Actions** → **Import from File**
 4. **Select your CSV file** — click **Select CSV File** to open the file picker and choose your `.csv` file
 5. **Map your columns** — CaptrID shows your CSV columns on the left and your Master List fields on the right:
    - Columns with matching names are auto-mapped
@@ -51,6 +51,8 @@ Export your spreadsheet from Excel or Google Sheets using **File > Save As > CSV
 - **Existing UIDs** → Existing people are updated with the new data (upsert behaviour)
 - **Validation errors** → Rows with issues (missing UID, invalid data types) are flagged and skipped
 - After import, you'll see a summary: how many were created, updated, and skipped
+- The import is applied in one go. If it fails part way, nothing is imported — you won't be left with half a file on the list
+- Each change is recorded in the person's [change history](/admin-guide/saving-changes-to-master-list#change-history-and-undo) as an import
 
 <Info>
 Importing **updates existing records** if the UID already exists. It does not create duplicates. This makes it safe to re-import an updated spreadsheet.
@@ -58,13 +60,16 @@ Importing **updates existing records** if the UID already exists. It does not cr
 
 ## Importing into a Session
 
-You can also import a CSV directly into a session's roster during session creation or from the session detail screen.
+You can bring people into a Session from a file in two ways.
 
-1. Open your session
-2. Go to the **Roster** tab
-3. Click **Import CSV**
-4. Follow the same mapping process as above
-5. The UID field used is the session's UID field (set during session creation)
+**When you create the Session.** On the **People** step, choose **From a file**, pick your CSV or Excel file and choose the **ID column**. Each column becomes a field in the Session. See [Creating a Photo Session or Enrolment](/admin-guide/creating-a-session#from-a-file).
+
+**Into a Session you already have.**
+
+1. Open the Session
+2. On the **People** tab, click **Actions** → **Import from File**
+3. Follow the same mapping process as above
+4. The UID field used is the Session's ID field
 
 <Warning>
 Session imports are subject to your plan's **people limit**. If the import would exceed your limit, it will be blocked. Check your current usage in **Billing**.
