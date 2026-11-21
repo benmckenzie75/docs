@@ -259,7 +259,7 @@ This is deliberate. A manual upload exists to fill a gap the directory could not
 It is worth knowing, because otherwise "Always" looks broken on exactly the people someone took the trouble to fix.
 </Info>
 
-Photos approved in a capture session are pushed to the Master List separately — see [Save to Master List](/admin-guide/saving-changes-to-master-list).
+Photos approved in a Session reach the Master List separately, according to the Session's settings — see [Master List Updates](/admin-guide/saving-changes-to-master-list).
 
 ## Editing synced people
 
@@ -269,7 +269,7 @@ You can still:
 - Edit fields that aren't mapped to the directory
 - View all field data
 - Use synced people in sessions (where edits are made on the session copy, not the master)
-- Push approved photos back from sessions via [Save to Master List](/admin-guide/saving-changes-to-master-list)
+- Have photos approved in Sessions sent to the list — see [Master List Updates](/admin-guide/saving-changes-to-master-list). A Session never changes a field the directory fills, and never adds a person to a synced list
 
 ## Disconnecting
 
@@ -296,5 +296,5 @@ To stop syncing a Master List from the directory:
 | Sync creates duplicates | UID field mismatch between syncs | Ensure the UID mapping hasn't changed. Use a stable field like `employeeId`. |
 | People not appearing after sync | Wrong group selected, or people not in the scoped group | Check the group membership in Entra, then run **Sync Now**. |
 | A custom attribute is missing from the field list | The app registration lacks `Directory.Read.All`, so CaptrID could not discover your directory extension attributes. The connection test still passes, which is why this is easy to miss | Add `Directory.Read.All` as an **Application** permission, grant admin consent, then re-run **Test Connection** |
-| Photos not importing | The person has no profile photo set in Entra | Confirm the photo exists on the Entra user; people without one can receive a photo via a session or self-upload. |
+| Photos not importing | The person has no profile photo set in Entra | Confirm the photo exists on the Entra user; people without one can be given a photo in a Session, or [straight from the Master List](/admin-guide/managing-master-lists#adding-photos-without-a-session). |
 | "0 users found" in group | Group has no members, or permissions don't cover that group | Verify group membership in Entra and that the app has `GroupMember.Read.All` permission. |

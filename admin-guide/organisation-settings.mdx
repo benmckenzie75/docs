@@ -22,8 +22,7 @@ Coordinators have access to session management and photo review by default. Orga
 | **View Master Lists** | Read-only access to master lists and people records | On |
 | **Manage Master Lists** | Create, edit, archive lists, manage people, and import from CSV (includes view access) | Off |
 | **Manage Card Templates** | Create, edit, and delete organisation-wide card templates | On |
-| **Sync Session Data Back** | Apply approved changesets to push session data back to a master list | Off |
-| **Review Data Sync** | Review and resolve conflicts in changesets before they're applied | Off |
+| **Update Master Lists** | Review and send a Session's updates to its Master List, and choose how a Session sends them (Automatically, Manually or Never). See [Master List Updates](/admin-guide/saving-changes-to-master-list) | Off |
 | **Delete Own Sessions** | Delete sessions that the coordinator created | Off |
 | **Bulk Upload Photos** | Bulk upload and match photos to session people | On |
 | **Manage Card Printers** | Choose which printers appear in the Print Card dialog | Off |
@@ -32,11 +31,11 @@ Coordinators have access to session management and photo review by default. Orga
 Organisation Admins and Platform Admins always have full access regardless of these settings.
 
 <Frame caption="The Coordinator Permissions section in Organisation Settings showing toggle switches for each capability">
-  <img src="/images/admin-guide/coordinator-permissions-toggles.png" alt="Organisation Settings screen with coordinator permission toggles for Master Lists, Card Templates, and Changeset access" />
+  <img src="/images/admin-guide/coordinator-permissions-toggles.png" alt="Organisation Settings screen with coordinator permission toggles for Master Lists, Card Templates, and Update Master Lists" />
 </Frame>
 
 <Tip>
-For most organisations, granting coordinators **View Master Lists** and **Review Data Sync** is a good starting point. This lets them see the roster context and review changesets without giving them full edit access.
+For most organisations, **View Master Lists** is a good starting point: coordinators see the roster context without being able to edit it. Add **Update Master Lists** for coordinators you trust to decide what reaches your Master Lists — it lets them send a Session's updates, including setting a Session to send them automatically.
 </Tip>
 
 ### How permissions affect navigation
@@ -61,7 +60,7 @@ These settings govern the automatic quality checks and live capture guidance acr
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Photo quality profile** | Standard | How strictly submitted photos are scored (sharpness, exposure, background, and — with AI capture assist on — face checks) |
-| **AI capture assist** | **Off** | The master switch for all face detection: live framing guidance in [Photo Day](/admin-guide/photo-day), face-based quality checks, and eyes-open detection |
+| **AI capture assist** | **Off** | The master switch for all face detection: live framing guidance in [Capture Photos](/admin-guide/photo-day), face-based quality checks, and eyes-open detection |
 
 <Info>
 AI capture assist is **off by default** — a new organisation never scans faces without opting in. When it's on, detection runs on-device (in the browser or on the phone) purely to advise on framing and quality; no facial data is ever stored, transmitted, or used to identify anyone. When it's off, no face detection model runs on any surface — quality scoring continues with the non-biometric checks only.

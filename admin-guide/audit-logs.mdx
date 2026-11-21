@@ -11,7 +11,7 @@ CaptrID logs every significant action in your organisation automatically. Audit 
 2. You'll see a chronological list of actions, most recent first
 
 <Frame caption="The Audit Logs screen showing a chronological list of actions with user, entity, and timestamp columns">
-  <img src="/images/admin-guide/audit-logs-list.png" alt="Audit log list showing recent actions including photo approvals, session creation, and changeset events with timestamps" />
+  <img src="/images/admin-guide/audit-logs-list.png" alt="Audit log list showing recent actions including photo approvals, session creation, and Master List updates with timestamps" />
 </Frame>
 
 Each log entry shows:
@@ -35,7 +35,7 @@ Use the controls at the top to narrow down the log:
 | Filter | Options |
 |--------|---------|
 | **Search** | Free-text search across user email and entity name |
-| **Entity type** | Session, Session Field, Submission/Photo, Master List, Person, Changeset, Card Template, Wallet Template, Wallet Pass, Directory Sync, User, Export, Billing, Organisation |
+| **Entity type** | Session, Session Field, Submission/Photo, Master List, Person, Card Template, Wallet Template, Wallet Pass, Directory Sync, User, Export, Billing, Organisation |
 | **Action** | Created, Updated, Deleted, Archived, Approved, Rejected, Applied, Rolled Back, Deactivated, Reactivated, Erased, and more |
 | **Date range** | From/to date picker |
 
@@ -53,9 +53,9 @@ The entity-type filter is the quickest way to audit one area — set it to **Wal
 | `session.archived` | A session is archived |
 | `photo.approved` | A photo submission is approved |
 | `photo.rejected` | A photo submission is rejected |
-| `changeset.generated` | A changeset is generated from a session |
-| `changeset.applied` | A changeset is applied to a Master List |
-| `changeset.rolled_back` | A changeset is rolled back |
+| `master_list.updated_from_session` | Updates from a Session are sent to its Master List — the entry records how many people were updated and added |
+| `master_list_person.change_undone` | A change to a person on a Master List is undone from their change history |
+| `master_list_person.photo_withdrawn` | A photo is taken off a person's Master List record because it was rejected in the Session it came from |
 | `person.created` | A person is added to a Master List or session |
 | `person.deactivated` / `person.reactivated` | A person is soft-deleted or restored |
 | `person.erased` | A person's data is permanently erased (GDPR) |

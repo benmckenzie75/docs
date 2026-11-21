@@ -21,15 +21,15 @@ Master Lists have a **schema** — a set of fields that define what data you sto
 
 ## Session
 
-A **Session** is a time-bound capture event. It's where the actual photo capture (or data collection) happens.
+A **Session** is a time-bound capture event. It's where the actual photo capture (or collection of details) happens. Sessions live under **Capture** in the sidebar.
 
-- Sessions are created from a Master List snapshot, a CSV import, or from scratch
-- When created from a Master List, people are **copied** into the session — changes in the session don't affect the Master List until you explicitly sync them back
-- Sessions have their own field configuration, capturer assignments, and photo review workflow
+- Sessions are created from a Master List, from a CSV or Excel file, or empty
+- When created from a Master List, people are **copied** into the Session. What goes back to the list — and when — is set by the Session's [Master list updates](#master-list-updates) settings
+- Sessions have their own fields, capturer assignments, and review workflow
 
-**Session types:**
-- **Photo sessions** — Capture portrait photos for ID cards, directories, or records
-- **Data sessions** — Collect or update data fields without photos (e.g. verify contact details)
+**The two kinds of Session:**
+- **Photo session** — Capture portrait photos for ID cards, directories, or records
+- **Enrolment** — Add new people or update details, without photos (e.g. verify contact details)
 
 **Session statuses:**
 | Status | Meaning |
@@ -75,19 +75,20 @@ A **submission** is a photo (or data snapshot) captured for a person within a se
 | Rejected | Sent back with a reason — capturer should retake |
 | Superseded | Was previously approved, but a newer photo replaced it |
 
-## Saving to Master List
+## Master List updates
 
-After a session, you can push approved photos and field updates back to your Master List using **Save to Master List**. CaptrID generates a summary of proposed changes for you to review before anything is written.
+A Session linked to a Master List sends its work back according to two settings — one for **Photos**, one for **Details** — each set to **Automatically**, **Manually** or **Never**.
 
-This provides:
-- **Conflict detection** — If both the session and the Master List changed the same field, CaptrID flags it for review
-- **Per-field resolution** — Choose to keep the session value, the Master List value, or skip the field
-- **Audit trail** — Every change is logged and can be rolled back
+- **Automatically** — sent without you doing anything. By default, an approved photo goes to the Master List as soon as it is approved
+- **Manually** — waits until you review and send it. This is the default for details and new people
+- **Never** — stays in the Session
 
-**When to sync:**
-- After a photo session, to push approved photos back to your Master List
-- After a data collection session, to update contact details or other fields
-- Whenever session data needs to become the new "source of truth" in your Master List
+Along the way:
+- **Changed in both places** — If both the Session and the Master List changed the same field, CaptrID asks you which value to keep, even when the setting is Automatically
+- **Change history** — Every person on a Master List keeps a history of what changed and where it came from
+- **Undo** — A change can be undone from the person's history, one at a time
+
+See [Master List Updates](/admin-guide/saving-changes-to-master-list) for details.
 
 ## Card Templates
 
@@ -96,30 +97,30 @@ A **Card Template** is a design layout for printing physical ID cards. Templates
 - Where the photo, name, and other fields appear
 - Variables that map to your roster fields (e.g. `{{first_name}}`, `{{student_id}}`)
 
-Templates are organisation-level resources that can be linked to any session for printing.
+Templates are organisation-level resources. Cards are printed from a Master List, using any template whose fields the list has.
 
 ## Digital Cards (Wallet Passes)
 
 **Digital Cards** are identity credentials issued to people's phones via Google Wallet or Apple Wallet. Unlike physical ID cards, digital cards don't require printing — recipients tap a link to add their ID to their wallet.
 
 - Design branded pass templates with your organisation's colours and logo
-- Generate passes for people from a Master List or session
+- Generate passes for people on a Master List
 - Distribute via email with a one-tap "Add to Wallet" button
 - Verify credentials by scanning the pass's QR code — no special hardware needed
 - Revoke passes instantly when someone leaves your organisation
 
 Digital Cards require a Pro or Business plan. See [Digital ID Cards](/admin-guide/digital-cards) for details.
 
-## Self-Service Photo Upload
+## Requesting Photos by Email
 
-**Self-service upload** lets people submit their own ID photo via a secure link — no app, no account required. This is ideal for distributed teams, remote staff, or anyone who can't attend an on-site photo session.
+**Request Photos by Email** lets people submit their own ID photo via a secure link — no app, no account required. This is ideal for distributed teams, remote staff, or anyone who can't attend an on-site photo session.
 
-- Send personalised upload links via email
+- Send personalised upload links via email, from a Session or straight from a Master List
 - People take or upload a photo, crop it, and submit — all in their browser
-- Submissions arrive in the same approval queue as capturer-submitted photos
+- Photos wait for your approval — on the Session's People tab, or on the Master List
 - Rejected photos trigger an email notification so the person can retry
 
-See [Self-Service Photo Upload](/admin-guide/self-service-photo-upload) for details.
+See [Requesting Photos by Email](/admin-guide/self-service-photo-upload) for details.
 
 ## Directory Sync
 
@@ -132,15 +133,15 @@ See [Self-Service Photo Upload](/admin-guide/self-service-photo-upload) for deta
 
 Directory sync requires a Pro or Business plan. See [Directory Sync](/admin-guide/directory-sync) for details.
 
-## Data Sessions
+## Enrolments
 
-A **data session** is a session for collecting or verifying data fields — without photos. Use data sessions when you need to:
+An **Enrolment** is a Session for adding new people or collecting and checking details — without photos. Use an Enrolment when you need to:
 
 - Collect updated contact details from staff
 - Verify information like emergency contacts or dietary requirements
-- Gather field data before a photo session
+- Take in a new group of people before a photo session
 
-Data sessions use the same approval workflow as photo sessions, but capturers submit field data instead of photos.
+Enrolments have their own review step: details that staff submit can wait for your approval, or be accepted automatically. See [Enrolments](/admin-guide/data-sessions).
 
 ## Roles
 
@@ -153,5 +154,5 @@ CaptrID has three user roles within an organisation:
 | **Capturer** | Photo capture on assigned sessions only | Mobile app (iOS/Android) |
 
 <Tip>
-**Coordinators** have configurable permissions — Organisation Admins can grant additional capabilities like managing Master Lists, syncing changes to Master Lists, or managing card templates from the Organisation Settings screen.
+**Coordinators** have configurable permissions — Organisation Admins can grant additional capabilities like managing Master Lists, updating Master Lists from Sessions, or managing card templates from the Organisation Settings screen.
 </Tip>

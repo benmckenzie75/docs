@@ -50,9 +50,9 @@ Standardisation runs in the background: approval is instant, and the finished im
 
 ## Bulk standardise
 
-To standardise many photos at once, select people in the Submissions tab and choose **Standardise**. Bulk batches run server-side as a background queue:
+To standardise many photos at once, tick people on the Session's **People** tab and choose **Standardise** in the table's heading. Bulk batches run server-side as a background queue:
 
-- A banner above the submissions grid shows overall progress — for example "3 of 20 done (4 batches)" — and keeps counting even if you navigate away and come back.
+- A banner above the People list shows overall progress — for example "3 of 20 done (4 batches)" — and keeps counting even if you navigate away and come back.
 - Select **View** for per-photo progress. When several batches are running, step between them with the batch switcher.
 - **Cancel job** stops a running batch; photos already finished keep their result.
 - **Undo** on a finished batch restores every photo's previous state — including photos that previously had no standardisation.
@@ -63,4 +63,4 @@ The first photo after a quiet period can take a minute or two while the image en
 
 ## Standardisation and your master list
 
-Standardised photos flow to the master list through the normal [changeset review](/admin-guide/saving-changes-to-master-list): re-standardising an already-pushed photo, or removing its standardisation, registers as a photo change for you to review and apply. Nothing reaches the master list without that review.
+An approved photo reaches the Master List according to the Session's **Photos** setting — **Automatically** (as soon as it is approved), **Manually** (when you send it) or **Never**. See [Master List Updates](/admin-guide/saving-changes-to-master-list). Where a photo has a standardised version when it is sent, that is the version the Master List gets.
