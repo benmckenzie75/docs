@@ -1,96 +1,128 @@
 ---
-title: "Self-Service Photo Upload"
-description: "Let people upload their own ID photo via a secure link — no app, no account required."
+title: "Requesting Photos by Email"
+description: "Email people a secure link to upload their own ID photo — no app, no account — from a Session or straight from a Master List."
 ---
 
-Self-service photo upload lets you collect ID photos from people remotely. Instead of organising an on-site photo session, you send a secure link — the person clicks it, takes or uploads a photo, and submits it for your review. No app to install, no account to create.
+**Request Photos by Email** lets you collect ID photos from people remotely. You send a secure link; the person opens it, takes or uploads a photo, and submits it for your review. There's no app to install and no account to create.
 
 ## How it works
 
 ```
-You send a link → Person uploads a photo → You review and approve
+You send a link → The person uploads a photo → You review and approve
 ```
 
-1. **Enable self-upload** on a session and configure your settings
-2. **Send invitation links** to the people who need to submit photos
-3. **People upload** their photo via the link (works on any device with a browser)
-4. **You review** submissions in the normal approval queue — approve, reject, or request a retake
-5. **They're told the outcome automatically** — approved or rejected, by email
+1. **Send links** to the people who need a photo
+2. **People upload** their photo from the link (it works on any device with a browser)
+3. **You review** what comes back — approve or reject
+4. **They're told the outcome** by email
 
-Photos submitted via self-upload go through the same approval workflow as capturer-submitted photos. You'll see them in your session's **Submissions** tab alongside any on-site captures.
+You can send links from two places:
 
-## Setting up self-upload on a session
+| Start from | Best for | Where photos are reviewed |
+|------------|----------|---------------------------|
+| A Session's **People** tab | A photo round you're also running other ways — capture app, webcam, uploads | The Session's People tab |
+| A Master List's **People** tab, or a person's page | Topping up people who have no photo, without creating a Session | Under **Photo to review** on the list |
 
-1. Open your session
-2. Go to the session's self-upload settings
-3. Enable **Self-Service Upload**
-4. Configure your options:
+## Sending links from a Session
 
-| Setting | Description |
-|---------|-------------|
-| **Email Field** | Which field in your roster contains the person's email address (e.g. "email") |
-| **Deadline** | Optional cut-off date displayed to subjects |
-| **Max Submissions** | How many attempts each person gets (1–3, default: 3) |
-| **Require Consent** | Show a consent checkbox before upload |
-| **Allow Resubmission After Rejection** | Let people retry if you reject their photo |
+1. Open the Session and go to **People**
+2. To ask particular people, tick them. Otherwise leave everyone unticked
+3. Click **Actions** → **Request Photos by Email**
+4. Check who the links go to:
+   - With people ticked: "To the N people selected"
+   - With nobody ticked: choose **People without a photo** or **Everyone**
+5. Choose the **Email field** — the field that holds each person's address
+6. Choose how long the **Link lasts**: 1 day, 2 days, 3 days (the default) or 1 week
+7. Click **Send links**
+
+<Frame caption="Request photos by email — who to ask, which field holds their address, and how long the link lasts">
+  <img src="/images/admin-guide/request-photos-dialog.png" alt="Request photos by email dialog showing People without a photo and Everyone choices, an Email field dropdown, a Link lasts dropdown and a Send links button" />
+</Frame>
+
+Sending is all it takes — there is nothing to enable first. Each person receives an email with a personal greeting, your organisation and Session name, photo guidance, and an **Upload Photo** button.
+
+A message confirms how many links were emailed. If any couldn't be emailed it says why, and offers **Copy links** so you can send them another way.
+
+<Info>
+The Session needs a field that holds email addresses. If it doesn't have one, the dialog says so — add an email field on the Session's **Fields** tab, then request photos. Links can't be sent from a closed Session.
+</Info>
+
+### Managing links
+
+Tick people on the People tab and open **Upload links** in the table's heading:
+
+| Action | What it does |
+|--------|--------------|
+| **Send links** | Sends a link to the ticked people who need a photo and don't have a link |
+| **Resend links** | Gives each person a new link. The link they had stops working |
+| **Cancel links** | Stops the ticked people's links from working. You're asked to confirm with **Keep links** / **Cancel links** |
+
+To stop accepting uploads by link altogether, open **Request Photos by Email** again and click **Turn links off**. Links already sent no longer work.
+
+### Tracking progress
+
+On the People tab:
+
+- The **Link sent** chip shows people who have a link and haven't uploaded yet
+- The **Upload link** column shows where each link is up to — not sent, sent, opened, uploaded or expired
+- A link that couldn't be emailed is shown as not sent. Open the person to copy their link (or show it as a QR code) and pass it on yourself
+
+The Request Photos by Email dialog also sums it up — for example "12 sent so far · 3 opened · 2 photos in".
+
+<Frame caption="The People tab with the Link sent chip selected and the Upload link column showing each link's state">
+  <img src="/images/admin-guide/session-people-upload-links.png" alt="Session People tab filtered to Link sent, with an Upload link column showing sent and opened states and the Upload links menu open in the table heading" />
+</Frame>
+
+## Sending links from a Master List
+
+You don't need a Session to ask people on a Master List for a photo.
+
+1. Open the Master List and go to **People**
+2. To ask particular people, tick them. With nobody ticked, the request goes to everyone active on the list who has no photo
+3. Click **Actions** → **Request Photos by Email**
+4. Read the confirmation — it says who will be emailed and which field their address comes from — then click **Send links**
+
+Links sent from a Master List work for **14 days**.
+
+For one person, open their page from the list and click **Request photo**.
+
+<Info>
+The list needs a field of type **Email**, filled in for the people you're asking. If it has none, add one on the list's **Schema** tab first.
+</Info>
+
+### Reviewing photos that come back to a list
+
+Photos uploaded from a Master List link wait on the list until you approve them.
+
+1. Open the Master List. When photos are waiting, a button above the people shows how many — for example **3 photos to review**
+2. Click it to step through them, approving or rejecting each
+3. An approved photo becomes the person's photo straight away
+
+You can also find these people with the **Photo** filter → **Photo to review**.
+
+<Frame caption="A Master List with photos waiting — the photos to review button above the People list">
+  <img src="/images/admin-guide/master-list-photos-to-review.png" alt="Master List People tab showing a 3 photos to review button in the header and the Photo filter with a Photo to review option" />
+</Frame>
 
 ## What the person hears back
 
-You don't need to chase anyone. When you approve or reject a self-uploaded photo, CaptrID emails the person automatically — they have no account and no portal to check, so email is the only thing that reaches them.
+You don't need to chase anyone. When you approve or reject a photo someone uploaded themselves, CaptrID emails them — they have no account and no portal to check, so email is the only thing that reaches them.
 
-**If you reject it**, the email includes your reason and asks for a new photo. Their original upload link is reopened so it works a second time, meaning they can use the email they already have.
-
-<Info>
-Upload links expire (72 hours by default). If you reject a photo after the link has expired, the email tells the person to contact you for a new one rather than sending them to a link that will fail. Send a fresh invitation from the session's self-upload panel.
-</Info>
-
-<Tip>
-Turn off **Allow Resubmission After Rejection** if you'd rather handle retries yourself — the person is still told the outcome, they're just not given another attempt automatically.
-</Tip>
-| **Link Expiry** | How long each link stays valid (default: 72 hours) |
-
-5. Click **Save**
-
-<Frame caption="Session self-upload settings showing the email field selector, deadline, and submission options">
-  <img src="/images/admin-guide/self-upload-session-config.png" alt="Session configuration panel with self-service upload settings including email field, deadline, and max submissions" />
-</Frame>
-
-<Tip>
-Self-upload works alongside on-site capture. You can send links to remote staff while also running a photo session for on-site people — all submissions end up in the same approval queue.
-</Tip>
-
-## Sending upload invitations
-
-Once self-upload is enabled:
-
-1. Select the people you want to invite (from the session roster)
-2. Click **Generate & Send Links**
-3. Each person receives an email with a personalised upload link
-
-The invitation email includes:
-- A personal greeting with their name
-- Your organisation and session name
-- Photo requirements (clear, front-facing, good lighting)
-- The deadline (if set)
-- A prominent **"Upload Photo"** button
+**If you reject it**, the email includes your reason and asks for a new photo. The reject dialog confirms this before you send: "Sent to *name* by email."
 
 <Info>
-Each person gets a unique, single-use link. You can revoke a link at any time if needed. Only one active invitation per person per session is allowed.
+Upload links expire. If you reject a photo after the person's link has expired, send them a fresh one with **Upload links** → **Resend links**.
 </Info>
 
-## What subjects see
+## What people see
 
 ### Step 1: Landing page
 
-<Frame caption="The self-upload landing page as seen on a mobile device, showing the welcome message and Upload Photo button">
-  <img src="/images/admin-guide/self-upload-landing-page.png" alt="Mobile self-upload landing page with organisation name, person greeting, and Upload Photo button" style={{maxWidth: '300px'}} />
+<Frame caption="The upload landing page as seen on a mobile device, showing the welcome message and Upload Photo button">
+  <img src="/images/admin-guide/self-upload-landing-page.png" alt="Mobile upload landing page with organisation name, person greeting, and Upload Photo button" style={{maxWidth: '300px'}} />
 </Frame>
 
-After clicking the link, the person sees a welcome page with:
-- Their name and your organisation's name
-- The session name and deadline
-- A consent checkbox (if required)
-- An **"Upload Photo"** button
+After clicking the link, the person sees a welcome page with their name, your organisation's name and an **Upload Photo** button.
 
 ### Step 2: Choose a photo
 
@@ -101,7 +133,7 @@ Two options:
 ### Step 3: Crop and adjust
 
 A cropping tool lets them:
-- Adjust the frame to match the required aspect ratio (e.g. 3:4 portrait)
+- Adjust the frame to match the required photo size (e.g. 3:4 portrait)
 - Zoom in or out
 - Rotate the image
 
@@ -111,58 +143,19 @@ They see a preview of their cropped photo and can choose to retake or submit.
 
 ### Step 5: Confirmation
 
-After submitting, they see a confirmation message and receive a confirmation email. If they have remaining submissions (and their photo is later rejected), they can use the same link to try again.
+After submitting, they see a confirmation message and receive a confirmation email.
 
-## Monitoring progress
-
-<Frame caption="Invitation status list showing each person's upload progress with Sent, Opened, and Submitted indicators">
-  <img src="/images/admin-guide/self-upload-invitation-status.png" alt="List of self-upload invitations with status badges showing Sent, Opened, Submitted, and Revoked states" />
-</Frame>
-
-Track invitation status from your session:
-
-| Status | Meaning |
-|--------|---------|
-| **Sent** | Email delivered, awaiting action |
-| **Opened** | Person clicked the link |
-| **Submitted** | Photo uploaded and pending your review |
-| **Revoked** | You cancelled the invitation |
-
-## Reviewing self-uploaded photos
-
-Self-uploaded photos appear in your session's **Submissions** tab with all other submissions. The review process is identical:
-
-- **Approve** — accept the photo
-- **Reject** — send it back with a reason (the person is notified by email and can resubmit if allowed)
-- **Request retake** — ask for a new photo with specific notes
-
-<Info>
-When you reject a self-uploaded photo, the person receives an email notification. If resubmission is allowed and they haven't hit their submission limit, they can use their original link to upload a new photo.
-</Info>
-
-## Invitation statuses explained
-
-| Status | What happened | What the person can do |
-|--------|--------------|----------------------|
-| **Pending** | Invitation created but email not yet sent | Nothing (link not delivered) |
-| **Sent** | Email sent successfully | Click the link to upload |
-| **Opened** | Person clicked the link at least once | Upload a photo |
-| **Submitted** | Photo uploaded | Wait for review |
-| **Revoked** | Admin cancelled the invitation | Nothing (link shows error) |
-
-## Error messages subjects may see
+## Error messages people may see
 
 | Error | Cause | Solution |
 |-------|-------|----------|
-| "This link has expired" | Link past its expiry time | Admin generates a new link |
-| "This invitation has been revoked" | Admin cancelled it | Contact the admin |
-| "Session closed" | Session is no longer active | Contact the admin |
-| "Submission limit reached" | Used all allowed attempts | Contact the admin for a new invitation |
+| "This link has expired" | The link is past its expiry time | Resend their link |
+| "This invitation has been revoked" | The link was cancelled | Send a new link if they still need one |
+| "Session closed" | The Session is no longer open | Reopen the Session, or ask them through another one |
 
 ## Tips
 
-- **Include email addresses in your roster** — Self-upload relies on having an email field to send invitation links
-- **Set a reasonable deadline** — Give people at least a week, and mention the deadline in any other communications
-- **Use 3 submission attempts** — This gives people room to retry if their first photo doesn't meet quality standards
-- **Check progress regularly** — Follow up with people who haven't opened their link
-- **Combine with on-site capture** — Send self-upload links to remote staff, and capture on-site staff at a photo session — submissions from both methods appear in the same queue
+- **Keep email addresses on your list** — links can only be emailed to people with an address in the email field
+- **Ask people without a photo first** — it's the default choice for a reason. Ask everyone only when you want to replace photos
+- **Check the Link sent chip after a few days** — resend to people who haven't opened theirs
+- **Combine with on-site capture** — send links to remote staff and capture everyone else on the day. In a Session, both arrive on the same People tab

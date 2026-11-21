@@ -1,93 +1,104 @@
 ---
 title: "Session Templates"
-description: "Save reusable session configurations so you can create consistent sessions quickly."
+description: "Save a Session's setup as a template, then start new Photo sessions and Enrolments from it."
 ---
 
-A **session template** saves your session setup — fields, roster mode, capture settings — so you can reuse it whenever you create a new session. Instead of configuring the same fields and options every time, select a template and you're ready to go.
+A **session template** is a Session's setup, saved so you can start other Sessions the same way. Set up one Session exactly how you want it — the fields, the Master List, who is included, what goes back to the list — then save it and reuse it each term or each intake.
 
-## What a template saves
+## What a template keeps
 
-| Setting | Saved in template |
-|---------|:-----------------:|
-| Session type (photo or data) | Yes |
-| Field definitions (names, types, UID, visibility) | Yes |
-| Roster mode (locked, hybrid, manual) | Yes |
-| Filename template | Yes |
-| Aspect ratio | Yes |
-| Allow capturers to add people | Yes |
-| Data review mode (for data sessions) | Yes |
-| UID auto-prefix | Yes |
+| Kept in the template | Notes |
+|----------------------|-------|
+| Kind | Photo session or Enrolment. A template is only offered for Sessions of its own kind |
+| Fields | Names, types, dropdown options, what is exported and what staff see in the app |
+| **Staff can add people** | |
+| Photo size and export file names | |
+| **Details review** | For Enrolments |
+| The Master List | The list the Session was linked to |
+| Who is included | The filter the Session was created with — for example "Year 7, without a photo" |
+| **Master list updates** | The **Photos** and **Details** settings, and **Auto-add new list members** |
+| **Auto-approve passing photos** | For Photo sessions |
 
-Templates do **not** save: data retention policy, Master List link, assigned capturers, card template links, or which [capture methods](/admin-guide/creating-a-session#capture-methods) are enabled (self-upload links, bulk upload, etc.). These are configured per-session when you create it.
+A template does **not** keep the people themselves, their photos, or which staff were assigned. Every Session started from a template copies its people fresh from the Master List.
 
-## Creating a template
+## Saving a template
 
-### From scratch
+Templates are always saved from a Session — there is no blank template to fill in.
 
-<Frame caption="The Session Templates list screen showing saved templates with their type, field count, and roster mode">
-  <img src="/images/admin-guide/session-templates-list.png" alt="Session Templates screen showing a list of saved templates with name, session type, and field count columns" />
+1. Open the Session whose setup you want to keep
+2. Go to **Settings** → **Copy and reuse**
+3. Click **Save as template**
+4. Choose **New template**, then give it a **Name** and, if you like, a **Description**
+5. Click **Save**
+
+<Frame caption="The Save as template dialog, with the choice of a new template or replacing an existing one">
+  <img src="/images/admin-guide/session-save-as-template.png" alt="Save as template dialog showing New template and Replace a template options with Name and Description fields" />
 </Frame>
-
-1. From the sidebar, click **Session Templates**
-2. Click **Create Template**
-3. The Session Wizard opens in template mode — configure your fields, roster mode, and capture settings
-4. Give the template a name and optional description
-5. Click **Save Template**
-
-### From an existing session
-
-If you've already set up a session and want to reuse its configuration:
-
-1. Open the session
-2. In the management section, click **Save as Template**
-3. The wizard opens pre-filled with that session's settings
-4. Give it a name and save
 
 <Tip>
-Saving a template from a session is the fastest way to standardise your workflow. Set up one session exactly how you want it, then save it as a template for future use.
+Run the Session once before you save it. If the fields, the staff app settings and the Master List updates worked for a real photo day, they're worth keeping.
 </Tip>
 
-## Using a template
+## Starting a Session from a template
 
-1. Create a new session (from **All Sessions** → **Create Session**)
-2. On the first step, choose **Use Template**
-3. Select your template from the dropdown (filtered by session type)
-4. All field definitions and settings are applied automatically
+1. Go to **Capture** → **Sessions & Enrolments** and click **New**
+2. Choose **Photo session** or **Enrolment**
+3. On the **Type** step, pick the template from the **Template** dropdown under the name
+4. Click **Next** — the **People** and **Review and updates** steps are already filled in from the template
 
-<Frame caption="The Session Wizard with a template selected from the dropdown, pre-filling field definitions and settings">
-  <img src="/images/admin-guide/session-wizard-template-dropdown.png" alt="Session Wizard first step showing a template dropdown with a selected template and pre-filled configuration below" />
+Nothing is locked. You can change the list, the filter or any setting before you click **Create**.
+
+<Frame caption="The Type step with a template chosen beside the Session's name">
+  <img src="/images/admin-guide/capture-create-template.png" alt="New photo session Type step with a template selected in the Template dropdown" />
 </Frame>
 
-5. Continue through the wizard to set your roster source, assign capturers, and configure any session-specific settings
-
 <Info>
-Selecting a template pre-fills the wizard but doesn't lock anything. You can still adjust fields or settings before creating the session.
+If the template's Master List is no longer available, the template still brings its fields and settings. Choose the people yourself on the **People** step.
 </Info>
 
-## Editing a template
+## Viewing and editing a template
 
-1. Go to **Session Templates**
-2. Click on the template you want to edit
-3. The wizard opens with the template's current settings
-4. Make your changes and save
+Open **Capture** → **Templates** to see your organisation's templates. Click one to open it.
 
-Editing a template does **not** affect sessions that were already created from it. Each session is independent once created.
+<Frame caption="The Session Templates screen listing saved templates">
+  <img src="/images/admin-guide/session-templates-list.png" alt="Session Templates screen showing saved templates with their kind, field count and whether staff can add people" />
+</Frame>
+
+On the template's page you can change:
+
+- **Name** and **Description**
+- **Photo size**
+- **Details review** (Enrolment templates)
+- **Staff can add people**
+
+The template's fields are shown but can't be edited there.
+
+### Changing a template's fields
+
+1. Start a Session from the template
+2. Change the fields on the Session's **Fields** tab
+3. Go to **Settings** → **Save as template**
+4. Choose **Replace a template**, pick the template, and click **Replace**
+
+Replacing keeps the template's name and description and takes everything else from the Session.
+
+Editing or replacing a template does **not** change Sessions that were already started from it.
 
 ## Deleting a template
 
-1. Go to **Session Templates**
-2. Click the delete action on the template
-3. Confirm the deletion
+1. Open the template from **Capture** → **Templates**
+2. In the **Danger zone**, click **Delete template**
+3. Confirm
 
-Deleting a template does not affect any existing sessions — they keep their settings regardless.
+Sessions started from the template are kept.
 
 ## What's next?
 
 <Columns cols={2}>
-  <Card title="Creating a Session" icon="plus" href="/admin-guide/creating-a-session">
-    Walk through the full Session Wizard step by step.
+  <Card title="Creating a Photo Session or Enrolment" icon="plus" href="/admin-guide/creating-a-session">
+    The three creation steps, and the Session's People, Fields and Settings tabs.
   </Card>
-  <Card title="Data Collection Sessions" icon="keyboard" href="/admin-guide/data-sessions">
-    Learn about data-only sessions for collecting field data without photos.
+  <Card title="Master List Updates" icon="arrows-rotate" href="/admin-guide/saving-changes-to-master-list">
+    What the Photos and Details settings do.
   </Card>
 </Columns>

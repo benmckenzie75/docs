@@ -1,123 +1,132 @@
 ---
-title: "Data Collection Sessions"
-description: "Create sessions for collecting or verifying data fields — without photos. Learn how data review and approval works."
+title: "Enrolments"
+description: "Collect new people or updated details — without photos — then review, approve and send them to your Master List."
 ---
 
-A **data session** is a session for collecting or updating information — without photos. Use data sessions when you need to gather contact details, verify emergency contacts, collect dietary requirements, or update any field data at scale.
+An **Enrolment** is a Session for details rather than photos. Use one to add new people, or to collect and check information for people you already have: contact details, emergency contacts, dietary requirements, a new year's intake.
 
-Data sessions use the same roster, assignment, and approval concepts as photo sessions, but capturers submit field data instead of photos.
-
-## When to use a data session
-
-| Scenario | Session type |
-|----------|-------------|
-| Capture headshots for ID cards | Photo session |
-| Collect updated phone numbers from staff | **Data session** |
-| Verify emergency contact details | **Data session** |
-| Gather dietary requirements before an event | **Data session** |
-| Capture photos AND update contact info | Photo session (with editable fields) |
-
-## Creating a data session
-
-1. From the sidebar, click **All Sessions**
-2. Click **Create Session**
-<Frame caption="The Session Wizard with the Data session type selected, showing field visibility and editability toggles">
-  <img src="/images/admin-guide/data-session-wizard.png" alt="Session Wizard showing Data type selected with field configuration options for capturer visibility and editability" />
-</Frame>
-
-3. In the Session Wizard, set **Type** to **Data**
-4. Configure your fields — for each field, decide:
-   - **Show to capturer** — whether the capturer sees it on the mobile app
-   - **Capturer can edit** — whether the capturer can change the value
+Enrolments use the same people, staff and review ideas as Photo sessions, but staff submit field values instead of photos.
 
 <Info>
-The **Capturer can edit** toggle is the sole control for field editability in data sessions. If a field is visible but not editable, capturers see it as read-only context (e.g. showing the person's name while they update their phone number).
+Enrolments were previously called **data sessions**. The mobile capture app still shows them with a form icon, as before — nothing changes for capturers.
 </Info>
 
-5. Choose a **data review mode** (see below)
-6. Assign capturers and create the session
+## When to use an Enrolment
 
-## Data review modes
+| Scenario | Use |
+|----------|-----|
+| Capture headshots for ID cards | Photo session |
+| Collect updated phone numbers from staff | **Enrolment** |
+| Verify emergency contact details | **Enrolment** |
+| Take in a new group of people who aren't on any list yet | **Enrolment** |
 
-When creating a data session, you choose how submitted data is handled:
+## Creating an Enrolment
 
-| Mode | Behaviour | Best for |
-|------|-----------|----------|
-| **Review all** | Every submission goes to the review queue for admin approval | Sensitive data that needs checking |
-| **Review new only** | Only submissions for new people (not in the roster) need review | Verifying existing records with minimal admin effort |
-| **Auto-approve** | All submissions are automatically approved | Low-risk data collection where speed matters |
+1. From the sidebar, open **Capture** → **Sessions & Enrolments**
+2. Click **New** → **Enrolment**
+3. **Type** — name it (e.g. "2027 Enrolments") and optionally choose a template
+4. **People** — choose **From a master list**, **From a file** or **Start empty**, and whether **Staff can add people**
+5. **Review and updates** — choose how details are reviewed (below) and whether they go to the Master List **Automatically**, **Manually** or **Never**
+6. Click **Create**
+
+The steps are the same as for a Photo session — see [Creating a Photo Session or Enrolment](/admin-guide/creating-a-session) for each one in detail.
+
+<Frame caption="Creating an Enrolment — the Review and updates step with the three ways details can be reviewed">
+  <img src="/images/admin-guide/enrolment-create-review.png" alt="New enrolment Review and updates step showing Review everyone, Review new people only and Accept automatically, with the Details update setting below" />
+</Frame>
+
+## Details review
+
+| Choice | What happens | Best for |
+|--------|--------------|----------|
+| **Review everyone** | Everyone staff submit waits for you | Sensitive details that need checking |
+| **Review new people only** | Only people staff added wait for you. People who came from the list are accepted as submitted | Verifying existing records with little admin effort |
+| **Accept automatically** | Everything is accepted as submitted | Low-risk collection where speed matters |
+
+You can change this later under the Enrolment's **Settings** → **Review** → **Details review**.
 
 <Tip>
-If you're not sure, start with **Review all**. You can always bulk-approve submissions if they look correct.
+If you're not sure, start with **Review everyone**. You can tick several people and approve them together.
 </Tip>
 
-## How capturers submit data
+## Choosing what staff fill in
+
+Open the Enrolment's **Fields** tab. For each field, **Staff app** sets what capturers see in the mobile app:
+
+| Staff app | In the app |
+|-----------|-----------|
+| **Hidden** | Not shown |
+| **Read only** | Shown for context, can't be changed — a person's name while their phone number is updated, for example |
+| **Editable** | Staff can fill it in or change it |
+| **Required** | Staff must fill it in before they can submit |
+
+Changes save straight away.
+
+## How capturers submit details
 
 On the mobile app, capturers:
 
-1. Open the data session from their home screen
-2. Select a person from the roster (or add a new person, if allowed)
-3. See read-only context fields and editable data fields
-4. Fill in or update the editable fields
-5. Tap **Submit**
+1. Open the Enrolment from their home screen
+2. Select a person (or add a new person, if **Staff can add people** is on)
+3. Fill in or update the editable fields
+4. Tap **Submit**
 
-The submission appears in the admin portal for review (unless auto-approve is enabled).
+For capturer instructions, see the [Capturer Guide: Entering Data](/capturer-guide/data-entry).
 
-For detailed capturer instructions, see the [Capturer Guide: Entering Data](/capturer-guide/data-entry).
+## Reviewing submitted details
 
-## Reviewing submitted data
+Open the Enrolment's **People** tab. Use the chips to see where everyone is up to:
 
-Open your data session and go to the review queue. Each submission shows:
+| Chip | Meaning |
+|------|---------|
+| **To review** | Submitted by staff and waiting for you |
+| **Pending** | Staff haven't submitted this person yet |
+| **Sent back** | You've sent this person back to staff with a note |
+| **Approved** | Accepted |
 
-<Frame caption="The data review queue showing submitted entries with field values, status badges, and approve/flag actions">
-  <img src="/images/admin-guide/data-session-review-queue.png" alt="Data session review queue with submissions listed showing person name, submitted values, and Approve or Flag for Revision buttons" />
+The table shows every field as a column, plus **Filled in** (how many fields have a value) and **Added** (whether the person came from the list, from a file, or was added by staff).
+
+<Frame caption="An Enrolment's People tab — status chips, a column for every field, and the review dialog open on one person">
+  <img src="/images/admin-guide/enrolment-people-review.png" alt="Enrolment People tab with To review, Pending, Sent back and Approved chips, a table of fields, and a review dialog showing a person's details with Send back and Approve buttons" />
 </Frame>
 
-- The person's name and UID
-- The submitted field values
-- The current status
+### Approving and sending back
 
-### Submission statuses
+1. Click a person to open their details
+2. Check the values. You can correct anything in the dialog — what you type is saved when you approve
+3. Click **Approve**, or **Send back** and add a **Note for staff**
 
-| Status | Meaning |
-|--------|---------|
-| **Pending** | Submitted, awaiting your review |
-| **Submitted** | Data received (used in some review modes) |
-| **Needs Revision** | You've flagged issues — capturer should resubmit |
-| **Approved** | Accepted as correct |
+After each decision the dialog moves on to the next person still to review. Use **Previous** and **Next** to step through people yourself.
 
-### Approving and rejecting
-
-For each submission, you can:
-
-- **Approve** — Accept the data as correct
-- **Flag for Revision** — Send it back with notes explaining what needs to change
-- **Bulk approve** — Select multiple submissions and approve them at once
-
-### Flagging for revision
-
-When you flag a submission for revision:
-
-1. Click **Flag for Revision** on the submission
-2. Enter revision notes explaining what needs to change (e.g. "Please include area code with phone number")
-3. The capturer sees your notes on the mobile app next to the person's entry
-4. When the capturer resubmits, your revision notes are automatically cleared
+To handle several people at once, tick them in the list and choose **Approve** or **Send back** in the table's heading.
 
 <Note>
-Revision notes are visible to the capturer on their next visit to that person's record. They'll see a banner with your feedback at the top of the data entry form.
+When you send someone back, the capturer sees your note as a banner at the top of that person's form in the app. The note is cleared when they resubmit.
 </Note>
 
-## Syncing data back to your Master List
+## Sending details to your Master List
 
-After reviewing and approving submissions, you can push the updated field values back to your Master List using [Save to Master List](/admin-guide/saving-changes-to-master-list). This works the same way as for photo sessions — CaptrID generates a changeset for you to review before anything is written.
+What happens to approved details depends on the Enrolment's **Details** setting under **Settings** → **Master list updates**:
+
+| Details setting | What happens |
+|-----------------|--------------|
+| **Automatically** | A person's details are sent to the Master List once they are approved. A value changed in both places, or a possible duplicate, waits for you |
+| **Manually** (the default) | Approved details and new people wait until you send them from the **Review** line on the People tab |
+| **Never** | Details stay in the Enrolment |
+
+See [Master List Updates](/admin-guide/saving-changes-to-master-list) for the review, and for what a synced Master List will and won't accept.
+
+## Exporting
+
+Tick people (or nobody, for everyone) and choose **Export** — see [Exporting](/admin-guide/exporting). For an Enrolment the formats are **CSV**, **JSON** and **PDF roster**.
 
 ## What's next?
 
 <Columns cols={2}>
   <Card title="Capturer Guide: Data Entry" icon="keyboard" href="/capturer-guide/data-entry">
-    Instructions for capturers submitting data on the mobile app.
+    Instructions for capturers submitting details on the mobile app.
   </Card>
-  <Card title="Save to Master List" icon="arrows-rotate" href="/admin-guide/saving-changes-to-master-list">
-    Push approved data changes back to your Master List.
+  <Card title="Master List Updates" icon="arrows-rotate" href="/admin-guide/saving-changes-to-master-list">
+    Send approved details and new people to your Master List.
   </Card>
 </Columns>
