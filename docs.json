@@ -43,21 +43,21 @@
             ]
           },
           {
-            "group": "Running Sessions",
+            "group": "Capture",
             "pages": [
               "admin-guide/creating-a-session",
+              "admin-guide/data-sessions",
               "admin-guide/session-templates",
               "admin-guide/photo-day",
+              "admin-guide/bulk-photo-upload",
+              "admin-guide/self-service-photo-upload",
               "admin-guide/reviewing-photos",
               "admin-guide/standardising-photos",
-              "admin-guide/self-service-photo-upload",
-              "admin-guide/bulk-photo-upload",
-              "admin-guide/data-sessions",
               "admin-guide/exporting"
             ]
           },
           {
-            "group": "Syncing Data",
+            "group": "Updates & Automations",
             "pages": [
               "admin-guide/saving-changes-to-master-list",
               "admin-guide/automations"

@@ -9,20 +9,20 @@ The Dashboard is the first screen you see after signing in. It gives you an over
 
 The top of the dashboard shows a personalised greeting with four key stats:
 
-<Frame caption="The Dashboard welcome banner with a personalised greeting and four stat cards for Active Sessions, In Sessions, Pending Review, and Approved Today">
+<Frame caption="The Dashboard welcome banner with a personalised greeting and four stat cards for Active Sessions, People in Capture, Pending Review, and Approved Today">
   <img src="/images/admin-guide/dashboard-welcome-banner.png" alt="Dashboard top section showing a welcome message with the user's name and four summary stat cards" />
 </Frame>
 
 | Stat | What it shows |
 |------|--------------|
 | **Active Sessions** | Number of sessions currently open for capture |
-| **In Sessions** | Total people across all active sessions |
+| **People in Capture** | Total people across all active Sessions |
 | **Pending Review** | Photos waiting for your approval |
 | **Approved Today** | Photos approved so far today |
 
 ## Priority inbox
 
-If there are items that need your attention, the Priority Inbox appears below the welcome banner. Each item links directly to the relevant screen so you can take action immediately.
+**What Needs Attention** sits below the welcome banner and lists up to five items, most urgent first. Each item links directly to the relevant screen so you can take action immediately.
 
 <Frame caption="Priority inbox cards highlighting pending reviews, people needing photos, and low-completion sessions with action links">
   <img src="/images/admin-guide/dashboard-priority-inbox.png" alt="Priority inbox section with action cards for pending photo reviews, missing photos, and low-completion sessions" />
@@ -32,18 +32,21 @@ Common priority items include:
 
 | Item | What it means |
 |------|--------------|
-| **Pending reviews** | Photos waiting for approval in a session |
-| **Needs photo** | People in a session who haven't been photographed yet |
-| **Low completion** | Sessions with less than 50% of people captured |
-| **Sync issues** | Directory sync errors that need investigation |
+| **Pending Reviews** | Photos waiting for approval in a session |
+| **Updates waiting for the master list** | People in your Sessions with photos, details or new people waiting to be sent to a Master List. Shown to people who can [update Master Lists](/admin-guide/saving-changes-to-master-list). When a single Session has updates waiting, clicking the item opens that Session |
+| **Needs Photo** | People in active sessions who haven't been photographed yet, when that's more than 20% of them |
+| **Low Completion** | Sessions with less than 50% of people captured |
+| **Sync Issues** | Directory sync errors or warnings that need investigation |
+| **Failed Deliveries** | Wallet passes that failed to send |
+| **Expired Invitations** | Photo upload links that expired |
 
-When everything is up to date, the inbox shows an "All caught up!" message.
+When nothing needs attention, the inbox shows a status line instead — for example **All clear**. A new organisation sees getting-started steps here.
 
 ## Quick actions
 
 A set of shortcut buttons for common tasks:
 
-- **New Session** — jump straight to the Session Wizard
+- **New Photo Session** — start creating a Photo session
 - **Master Lists** — open your roster management
 - **Manage Users** — invite or manage team members (Organisation Admins only)
 - **Settings** — open Organisation Settings (Organisation Admins only)
@@ -55,22 +58,19 @@ Quick actions are filtered by your role and permissions. You'll only see actions
 
 ## Active sessions
 
-Your current sessions are displayed as cards, showing the session name, status, and key metrics. Click any session card to open it.
+**Recent Sessions & Enrolments** shows up to four active Sessions as cards, with the session name, status, and key metrics. Click any session card to open it, or **View All** for the full list.
 
-If you have more sessions than fit on the dashboard, click **View All** to see the full list.
+If you can access Master Lists, a **Master Lists** section above it shows your lists, with its own **View All**.
 
 ## Sidebar widgets (wide screens)
 
 On wider screens, the right column shows additional context:
 
 ### Submissions chart
-A weekly bar chart showing photo submission volume. Tap any bar to see the exact count and date.
-
-### Data health
-If you have directory-synced Master Lists, the data health widget shows the sync status of each connection — whether it's healthy, has warnings, or has errors. Click to go to your directory connections.
+**Submissions This Week** — a bar chart of photo submission volume. Tap any bar to see the exact count and date.
 
 ### Activity timeline
-The five most recent events across your organisation — photo approvals, rejections, session creation, roster imports, and user invitations. Each entry links to the relevant session or screen.
+**Recent Activity** — the latest photo events across your organisation: submitted, approved, rejected and retake requested. Each entry links to its Session.
 
 ## What's next?
 

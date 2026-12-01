@@ -1,93 +1,165 @@
 ---
-title: "Saving Changes to Your Master List"
-description: "How to sync session data back to your Master List."
+title: "Master List Updates"
+description: "Choose what a Session sends to its Master List — automatically, manually or never — review what is waiting, and undo a change."
 ---
 
-When you create a session from a Master List, CaptrID takes a **snapshot** — a point-in-time copy. The session and the Master List are independent until you explicitly sync them.
+When you create a Session from a Master List, CaptrID copies the people into the Session. Photos are approved and details are edited in the Session's copy. **Master list updates** are how that work gets back to the list.
 
-This guide explains how to push approved photos and field updates back to your central roster after a capture session.
+Two settings on each Session decide it — one for **Photos**, one for **Details** — and each can be **Automatically**, **Manually** or **Never**. There are no batches to generate or apply: an update belongs to one person, and it is either sent for you or waits for you.
 
-## Why review before syncing?
+## The two settings
 
-CaptrID never writes session data back to your Master List automatically. Instead, it generates a summary of proposed changes for you to review first. This gives you:
+You choose these on the last step of [creating a Session](/admin-guide/creating-a-session#step-3-review-and-updates), and can change them at any time under the Session's **Settings** → **Master list updates**.
 
-- **Visibility** — See exactly what will change before it's written
-- **Conflict detection** — If both the session and Master List changed the same field, CaptrID flags it
-- **Rollback** — Undo applied changes if something went wrong
+<Frame caption="Master list updates in a Session's Settings — Photos and Details are set separately">
+  <img src="/images/admin-guide/session-master-list-updates.png" alt="Session Settings showing the Master list updates section with Photos set to Automatically, Details set to Manually, the Auto-add new list members switch and a Waiting row" />
+</Frame>
 
-## Generating changes
+### Photos
 
-1. Open your session
-2. Click **Save to Master List** on the Overview tab
-3. CaptrID compares each session record to the Master List and generates a list of proposed changes
-
-## Types of changes
-
-| Type | Description | Auto-approved? |
-|------|-------------|----------------|
-| **Create** | New person added during the session, not in the Master List | No — needs review |
-| **Update** | Existing person with field changes | Yes, if no conflicts |
-| **Photo only** | Only the photo changed, no field changes | Yes, if Master List has no existing photo |
-
-## Reviewing changes
-
-Open the review screen from the session to see all proposed changes. For each item, you can:
-
-| Action | Effect |
-|--------|--------|
-| **Approve** | Accept the session value — it will overwrite the Master List |
-| **Reject** | Discard this change — keep the Master List as-is |
-| **Skip** | Don't sync this item now — leave it for later |
-
-Use **Accept All Session Changes** to quickly approve everything if you trust the session data.
-
-## Conflicts
-
-A **conflict** occurs when both the session and the Master List changed the same field since the snapshot was taken.
-
-For example:
-- At snapshot time: First Name = "John"
-- Session changed it to "Johnny"
-- Meanwhile, a directory sync changed the Master List to "Jonathan"
-- **Conflict**: CaptrID shows both values and asks you to choose
-
-For each conflicted field, you choose:
-- **Use session value** — Apply the session's version
-- **Use Master List value** — Keep what's already in the Master List
-
-<Info>
-If a field was only changed in the session (not in the Master List), there's no conflict — it's auto-approved.
-</Info>
-
-## Applying changes
-
-Once you've resolved all items:
-
-1. Review the summary of approved, rejected, and skipped items
-2. Click **Apply Changes**
-3. Changes are written to the Master List in a single transaction
-
-After applying:
-- Approved photos become the Master List person's photo
-- Field updates are written to the Master List
-- New people are created in the Master List
-- The changes are marked as "Applied" with a timestamp
-
-## Rolling back
-
-If you need to undo applied changes:
-
-1. Open the review screen (it will show as "Applied")
-2. Click **Rollback**
-3. All changes are reverted to the state before they were applied
+| Setting | What happens |
+|---------|--------------|
+| **Automatically** (the default) | A photo goes to the person's Master List record when it is approved |
+| **Manually** | Approved photos wait until you send them |
+| **Never** | Photos stay in this Session, even for a person added to the list |
 
 <Warning>
-Rollback restores the Master List to its state before the changes were applied. Any changes made to the Master List *after* applying are not affected.
+If the Session also has **Auto-approve passing photos** on, **Automatically** means a photo that passes the quality checks is approved *and* sent to the Master List with nobody looking at it. The setting says so: "Passing photos are sent unreviewed." Choose **Manually** if you want a person to look first.
 </Warning>
 
-## Best practices
+### Details
 
-- **Sync after photo review is complete** — Don't sync until you've approved the photos you want
-- **Review conflicts carefully** — Especially if your Master List is synced from an external directory
-- **One batch at a time** — Process changes in order if multiple sessions point to the same Master List
-- **Use rollback sparingly** — It's a safety net, not a regular workflow tool
+**Details** covers changed field values and people the Master List doesn't have yet.
+
+| Setting | What happens |
+|---------|--------------|
+| **Automatically** | Changes are sent as they are saved — by you, by an import, or by staff in the capture app. A value changed in both places waits for you |
+| **Manually** (the default) | Changed details and new people wait until you send them |
+| **Never** | Details stay in this Session |
+
+With **Automatically**, CaptrID only sends what is safe to send without asking:
+
+- A changed value, when the Master List's value hasn't changed since the person was copied into the Session
+- A new person, when nobody on the list looks like the same person
+
+Anything else waits for your decision, as it would under **Manually**.
+
+In an [Enrolment](/admin-guide/data-sessions), a person's details are offered and sent only once they've been approved in the Session — under **Automatically** and **Manually** alike.
+
+<Info>
+Switching a Session to **Automatically** also sends what was already waiting and safe to send.
+</Info>
+
+### Who can choose
+
+Choosing **Automatically** is the same as sending updates, decided once. So only people who may update Master Lists can change these two settings: Organisation Admins, and Coordinators with the **Update Master Lists** permission (see [Organisation Settings](/admin-guide/organisation-settings#coordinator-permissions)). Everyone else sees the settings as text, and a Session they create takes the defaults — even from a [template](/admin-guide/session-templates) that sets something else.
+
+## What a Master List accepts
+
+A Master List has the final say on what Sessions can send it. Two things can narrow what the settings above do.
+
+**The list's own settings.** On the Master List, **Settings** → **Updates from sessions** holds:
+
+| Setting | Effect |
+|---------|--------|
+| **Allow New Records** | Whether Sessions can add new people to this list |
+| **Session Edit Policy** | **All Fields** — every changed field can be sent. **Unmapped & Photo Only** — fields filled by your directory are left out for synced people. **Photo Only** — only photos can be sent |
+
+**Directory sync.** If the list is synced from a directory, a Session never changes a field the directory fills, and never adds a person to the list. New people are added in the directory and arrive through the sync.
+
+The **Details** setting tells you when either applies — for example "Fields from Microsoft Entra ID are never changed." If the list takes only photos and no new people, there is nothing for Details to send, so the Session shows **Details: Never** with the reason.
+
+## Reviewing what is waiting
+
+When anything is waiting, the Session's **People** tab shows a line above the list — for example "3 people have updates waiting for Students 2026".
+
+1. Click **Review** on that line (or **Settings** → **Master list updates** → **Waiting** → **Review**)
+2. Go through the people listed. For each change, choose **Use new value** or **Keep current value**. For a photo, the new photo and the one on the list are shown side by side: choose **Use new photo** or **Keep current photo**
+3. Click **Update master list**
+
+CaptrID then says what was sent. A value that changed on the Master List while you were looking isn't sent — check that person again.
+
+<Frame caption="Reviewing updates — each person's changes with the new value, the value on the list, and the choice to make">
+  <img src="/images/admin-guide/session-updates-review.png" alt="Updates dialog listing people with changed fields, Use new value and Keep current value choices, a Changed in both places tag, and an Update master list button" />
+</Frame>
+
+Changes that are safe to send are already set to the new value, so most of the time you only need to look at what is flagged:
+
+| What you see | What it means | What to do |
+|--------------|---------------|------------|
+| **Changed in both places** | The value changed in the Session *and* on the Master List since the person was copied | Choose which value to keep |
+| **Not on the list** | The person is in the Session but not on the Master List | **Add to the list** (with their photo when Photos is **Automatically**), or **Leave for now** |
+| "Someone on the list looks like the same person" | A possible duplicate | Click **This is them** to update that person instead of adding a new one |
+
+The bar at the bottom counts what will be sent and what is still undecided. Anything you leave undecided stays waiting — you can come back to it.
+
+<Info>
+A change that only happened on the Master List is not an update and never appears here. A Session doesn't overwrite a list value with its own older copy.
+</Info>
+
+### If you can't send updates
+
+Coordinators without the **Update Master Lists** permission can open the review and see what is waiting, but aren't offered the choices. Updates wait for someone who can send them.
+
+## What has been sent
+
+The same dialog lists **Sent from this session**: each change, who it was for, when, and who sent it. Open it from **Settings** → **Master list updates** → **Waiting** → **History** when nothing is waiting. Click **Open person** to go to that person on the Master List.
+
+## Change history and undo
+
+Every person on a Master List keeps a history of what changed and where it came from.
+
+1. Open the Master List and click the person
+2. Go to their **Activity** tab
+3. Look under **Changes**
+
+<Frame caption="A person's Activity tab — Changes shows what changed, which Session it came from, and an Undo button">
+  <img src="/images/admin-guide/person-activity-changes.png" alt="Person page Activity tab with a Changes section listing field and photo changes, the session they came from, who made them and Undo buttons" />
+</Frame>
+
+Each entry says what changed ("Surname changed from Smith to Smyth", "Photo replaced"), which Session it came from, and who made it. The history covers:
+
+- Updates sent from a Session, including photos sent on approval
+- Edits made by hand to one person
+- File imports
+- Directory sync (Microsoft Entra ID, Wonde, Airtable and aXcelerate)
+
+### Undoing a change
+
+Click **Undo** beside a change and confirm. The field goes back to the value it had before that change. For a photo, the earlier photo goes back, or the photo is taken off if there wasn't one.
+
+Undo isn't offered, or is refused, when:
+
+- The field has been changed again since — undoing the older change would throw away the newer one
+- The change came from directory sync — the directory would set it again on the next sync
+- The change added the person to the list
+- The earlier photo is no longer stored, or was rejected or sent back for a retake
+
+You need permission to edit the person to undo a change.
+
+<Info>
+Undo works one change at a time. There is no single action that undoes everything a Session sent.
+</Info>
+
+## Rejecting a photo that is already on the Master List
+
+If you [reject a photo](/admin-guide/reviewing-photos#rejecting-a-photo) that the Master List already holds, CaptrID takes it off the list as well. The person's record goes back to the photo it had before this one first arrived — never one that was rejected or sent back — or to no photo. The reject dialog tells you first: "Also taken off the master list."
+
+**Request Retake** leaves the Master List alone.
+
+## Good to know
+
+- **The same person in two Sessions.** Each Session has its own copy. For photos, the most recently approved photo is the one on the Master List. For details, the first Session to send a value wins; the second Session then sees the list's value as changed, so a different value shows as **Changed in both places** and waits for you — even under **Automatically**
+- **Unlinking, archiving or deleting discards what is waiting.** Unlinking a Session from its Master List, linking it to a different list, archiving it or deleting it means updates that hadn't been sent are never sent. You're warned before it happens
+- **Nothing emails you** when updates are waiting. Check the line on the Session's People tab, or **Updates waiting for the master list** on the [Dashboard](/admin-guide/dashboard)
+
+## What's next?
+
+<Columns cols={2}>
+  <Card title="Reviewing Photos" icon="images" href="/admin-guide/reviewing-photos">
+    Approving a photo is what sends it, when Photos is set to Automatically.
+  </Card>
+  <Card title="Managing Master Lists" icon="users" href="/admin-guide/managing-master-lists">
+    The list's own settings for updates from Sessions.
+  </Card>
+</Columns>

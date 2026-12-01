@@ -1,75 +1,123 @@
 ---
 title: "Reviewing and Approving Photos"
-description: "How to review, approve, and reject photo submissions in a session."
+description: "Review, approve and reject photos on a Session's People tab — or let the Session approve photos that pass the quality checks."
 ---
 
-After capturers submit photos, they arrive in the **Submissions** tab of your session for review. As an admin or coordinator, you decide which photos are accepted.
+Photos arrive in a Photo session from the capture app, from [Capture Photos](/admin-guide/photo-day), from [uploaded files](/admin-guide/bulk-photo-upload) and from [upload links](/admin-guide/self-service-photo-upload). Wherever they come from, they are reviewed in one place: the Session's **People** tab.
 
-## Viewing submissions
+## Finding what needs review
 
-1. Open your session from the sidebar
-2. Go to the **Submissions** tab
-3. Use the status filter to focus on what needs attention:
-   - **Pending** — New submissions awaiting your review
-   - **Approved** — Photos you've already accepted
-   - **Rejected** — Photos you've sent back for a retake
+1. Open **Capture** → **Sessions & Enrolments** and click your Session
+2. On the **People** tab, use the chips to focus:
+
+| Chip | Who it shows |
+|------|--------------|
+| **To review** | People with a photo waiting for your decision |
+| **Needs photo** | People with no photo yet, or whose photo was rejected |
+| **Approved** | People with an approved photo |
+| **Link sent** | People who have been sent an upload link and haven't used it yet |
+| **All** | Everyone |
+
+The People tab opens on **To review** whenever something is waiting.
+
+<Frame caption="A Photo session's People tab filtered to To review, with the Photo check column showing each photo's result">
+  <img src="/images/admin-guide/session-people-to-review.png" alt="Session People tab with the To review chip selected, a table of people with photo thumbnails, photo status and Photo check columns" />
+</Frame>
+
+Use the **Table** to see every field beside the photo, or switch to **Photos** for a grid when you want to judge the pictures themselves.
 
 ## Reviewing a photo
 
-Click on any submission to see the full-size photo along with the person's details. From here you can:
+Click a person to open their photo at full size with their details beside it.
 
-| Action | What it does |
-|--------|-------------|
-| **Approve** | Accept this photo as the current approved photo for the person |
-| **Reject** | Send it back to the capturer with a reason (they receive an email notification) |
-| **Request retake** | Ask the capturer to take a new photo, with specific notes about what to improve |
-| **Standardise** | Replace the background, crop, and enhance the photo — see [Photo Quality & Standardisation](/admin-guide/standardising-photos) |
+| Action | Key | What it does |
+|--------|:---:|--------------|
+| **Approve** | A | Accepts this photo as the person's photo |
+| **Reject** | R | Turns the photo down, with a reason |
+| **Request Retake** | T | Records a note against the photo asking for a new one |
+| **Crop** | C | Adjusts the framing |
+| Previous / Next | ← → | Moves to the previous or next person without closing |
+
+**Standardise photo** replaces the background, crops and enhances it. See [Photo Quality & Standardisation](/admin-guide/standardising-photos).
 
 <Info>
-Only **one photo per person** can be approved at a time. If you approve a new photo, the previous approved photo is automatically **superseded** — it's kept in the history but is no longer the active photo.
+Only **one photo per person** can be approved at a time. If you approve a new photo, the previous one is **superseded** — kept in the person's history, but no longer their photo. Any other photo still waiting for that person is rejected.
 </Info>
 
-### Quality scores
+### Photo check
 
-Each submission carries a quality verdict — a score plus flags for issues like blur, poor exposure, or a busy background — generated automatically seconds after upload. Use it to triage: a flagged photo deserves a closer look, but the decision is always yours. See [Photo Quality & Standardisation](/admin-guide/standardising-photos) for what the checks cover.
+Each photo is checked automatically a few seconds after it arrives, and the result shows in the **Photo check** column: **Pass**, **Flag** or **Reject**. Where your organisation's checks include face checks, a score is shown as well. Use it to triage — a flagged photo deserves a closer look, but the decision is yours. See [Photo Quality & Standardisation](/admin-guide/standardising-photos) for what the checks cover.
 
-### Rejecting an approved photo
+## Rejecting a photo
 
-Approved photos — including ones auto-approved during a [Photo Day](/admin-guide/photo-day) session — can still be rejected if you spot a problem later. The person returns to needing a photo, and your rejection reason reaches the capturer as usual.
+1. Click **Reject**
+2. Give a **Reason** — type your own or pick one of the suggestions (**Face not clear**, **Background not plain**, **Too dark or blurry**)
+3. Read the line under the reason: it tells you who the reason will be sent to
+4. Click **Reject**
 
-## Rejection reasons
+| Who added the photo | Who is told |
+|---------------------|-------------|
+| The person themselves, through an emailed upload link | The person, by email |
+| A staff member (other than you) | That staff member, by email |
+| You | Nobody |
 
-When you reject a photo, include a clear reason so the capturer knows what to fix. Common reasons:
+The person goes back to **Needs photo**.
 
-- Poor lighting or harsh shadows
-- Photo is blurry or out of focus
-- Wrong person photographed
-- Eyes closed
-- Background too busy
-- Subject not centred in frame
+<Warning>
+You can reject a photo that is already approved. If that photo has reached the Master List, rejecting it **also takes it off the Master List**: the person's record goes back to the photo it had before (never one that was rejected or sent back for a retake), or to no photo. The dialog says "Also taken off the master list." before you confirm.
+</Warning>
 
-The capturer receives an email notification with your rejection reason and can submit a new photo.
+### Request Retake is not the same as Reject
 
-## Bulk review tips
+**Request Retake** only records your note against the photo. It doesn't email anyone, so it relies on whoever is capturing seeing it. It also leaves the Master List alone. If the person needs to be told, use **Reject**.
 
-- Use the **Pending** filter to work through new submissions efficiently
-- Photos are shown with the person's name and UID for easy identification
-- The submission count on the Overview tab shows how many are pending review
+## Reviewing several photos at once
 
-## Photo statuses
+Tick people in the list — or tick the box in the table's heading to select everyone shown. The actions appear in the heading:
 
-| Status | Meaning |
-|--------|---------|
-| **Pending** | Submitted, waiting for your review |
-| **Approved** | Accepted as the current photo for this person |
-| **Rejected** | Sent back to the capturer with a reason |
-| **Retake Requested** | You've asked the capturer for a new photo |
-| **Superseded** | Was previously approved, but a newer photo replaced it |
+- **Approve** applies to the ticked people with a photo waiting for review. **Reject** applies to those too, and to ticked people whose photo is already approved. Each shows how many people it will change
+- **Standardise** queues their photos for [standardising](/admin-guide/standardising-photos)
+- **Export** exports the ticked people — see [Exporting](/admin-guide/exporting)
+- **Upload links** sends, resends or cancels their [upload links](/admin-guide/self-service-photo-upload)
+
+You're asked to confirm before anything is approved or rejected. For more than ten people, the confirmation lists the first few names, so a slip of the heading tick box is caught in time.
+
+## Automatic approval
+
+A Photo session can approve photos for you. Switch on **Auto-approve passing photos** when you [create the Session](/admin-guide/creating-a-session#step-3-review-and-updates), or later under **Settings** → **Review**.
+
+With it on:
+
+- A photo that **passes** your organisation's quality checks is approved as soon as its check comes back
+- A photo that is **flagged** or **rejected** by the checks still waits for you
+- If a photo can't be checked, it isn't approved — it waits for you
+- If the person has a newer photo waiting, the older one isn't approved. The newer one is approved if it passes; otherwise both wait for you
+
+<Frame caption="Settings → Review, with Auto-approve passing photos switched on and the organisation's quality checks shown below">
+  <img src="/images/admin-guide/session-review-auto-approve.png" alt="Session Settings Review section showing the Auto-approve passing photos switch and a Quality checks row with a Change button" />
+</Frame>
+
+<Warning>
+Automatic approval is only as good as your quality checks. On the **Basic** profile, or when face-detection assist is off, the checks look at sharpness, exposure and size — not whether there is a face — so any clear photo will be approved. CaptrID asks you to confirm before turning it on in that case. If your quality checks are off altogether, automatic approval isn't offered.
+
+Change your organisation's checks from the **Quality checks** row (**Change**), or in [Organisation Settings](/admin-guide/organisation-settings).
+</Warning>
+
+If the Session's **Photos** setting is **Automatically**, a photo approved this way also goes straight to the Master List. See [Master List Updates](/admin-guide/saving-changes-to-master-list#photos).
+
+### Approving on upload or capture
+
+[Upload Photos](/admin-guide/bulk-photo-upload) and [Capture Photos](/admin-guide/photo-day) each have their own switch that approves *everything* in that run, whatever the checks find. In a Session they start off, so the Session's own rule above applies unless you switch them on.
 
 ## What happens after approval
 
-Approved photos are:
-- Shown as the person's current photo throughout the session
-- Available for **export** (ZIP download with custom filenames)
-- Available for **ID card printing** via card templates
-- Included when you **generate a ChangeSet** to sync back to your Master List
+An approved photo is:
+
+- Shown as the person's photo throughout the Session
+- Sent to the Master List according to the Session's **Photos** setting — see [Master List Updates](/admin-guide/saving-changes-to-master-list)
+- Available to [export](/admin-guide/exporting)
+- Once it is on the Master List, used for [ID cards](/admin-guide/printing-id-cards), [digital cards](/admin-guide/digital-cards) and profile pages
+
+## Photos waiting on a Master List
+
+Photos added [straight to a Master List](/admin-guide/managing-master-lists#adding-photos-without-a-session) and not yet approved — from an emailed upload link, a webcam capture with **Approve as taken** off, or a stopped upload — are reviewed on the list itself, not in a Session. See that page for how.

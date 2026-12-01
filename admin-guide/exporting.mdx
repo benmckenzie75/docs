@@ -1,59 +1,76 @@
 ---
 title: "Exporting Photos and Data"
-description: "How to export photos and roster data from a session."
+description: "Export photos and details from a Session — for the people you've selected, or for everyone."
 ---
 
-Once you've reviewed and approved photos, you can export them from the **Export** tab of your session.
+Export is an action on a Session's **People** tab. You choose who to export by ticking them in the list — or tick nobody to export everyone.
 
-## What you can export
+<Info>
+**Export** only appears when your organisation allows it: **Organisation Settings** → **Data & Export** → **Allow Session Exports**. It stays available on archived Sessions.
+</Info>
 
-| Export type | What's included |
-|-------------|-----------------|
-| **CSV** | Spreadsheet of all person data with the fields you configured during session setup |
-| **ZIP** | All approved photos, renamed using your filename template |
+## Exporting
 
-## Exporting photos
+1. Open the Session and go to **People**
+2. To export some people, tick them. To export everyone, leave them all unticked
+3. Click **Actions** → **Export**. With people ticked, **Export** is also in the table's heading
+4. Check the first line of the dialog: it reads "12 selected" or "Everyone in the session"
+5. Choose a **Format** and any options (below)
+6. Click **Export**. The file downloads when it's ready
 
-1. Open your session and go to the **Export** tab
-2. Choose your export scope:
-   - **All approved** — Every person with an approved photo
-   - **Filtered** — A subset based on field values or status
-3. Click **Export**
-4. Download the ZIP file when it's ready
+<Frame caption="The Export dialog — who is being exported, the format, and the options">
+  <img src="/images/admin-guide/session-export-dialog.png" alt="Export dialog showing 12 selected, the Format choice of Photos + CSV, JSON or PDF roster, option switches, and Sort and Fields rows" />
+</Frame>
 
-### Filename templates
+## Formats
 
-Photos are renamed during export based on the filename template you configured when creating the session. Templates use field placeholders:
+| Format | What you get |
+|--------|--------------|
+| **Photos + CSV** (Photo sessions) | A ZIP of approved photos, named using the Session's file-name setting, with a CSV of people's details |
+| **CSV** (Enrolments) | A spreadsheet with one row per person |
+| **JSON** | The same data as JSON. From a Photo session, each person carries a link to their photo that works for 7 days |
+| **PDF roster** | A printable roster of the people and their details |
 
-| Example template | Result |
-|-----------------|--------|
-| `{uid}` | `STU001.jpg` |
-| `{last_name}_{first_name}` | `Wilson_Emma.jpg` |
-| `{uid}_{last_name}` | `STU001_Wilson.jpg` |
+## Options
+
+| Option | What it does |
+|--------|--------------|
+| **Skip photos already exported** | Leaves out photos that were in an earlier export. Off by default |
+| **Approved only** (Enrolments) | Only people whose details have been approved. On when exporting everyone, off when exporting a selection |
+| **Standardised photos** | Exports the [standardised](/admin-guide/standardising-photos) version of each photo where there is one. On by default |
+| **Filter** | Narrow "everyone" to the people with chosen values in one field — for example Year 7. Not shown when you've ticked people: the selection already says who |
+| **Sort** | The order of people in the export |
+| **File names** | Optional names for the downloaded CSV and ZIP files |
+| **Fields** | How many fields are included. Click **Change** to go to the Session's **Fields** tab and switch **Export** on or off for each field |
+
+The ID comes first, then the other fields in the order of the Session's **Fields** tab. Every format, the PDF roster included, uses the same fields.
+
+## Photo file names
+
+Exported photos are named from the Session's **Settings** → **Export** → **File names**:
+
+| Setting | Example |
+|---------|---------|
+| **ID** | `12345.jpg` |
+| **ID and name** | `12345_John_Smith.jpg` |
+| **Name and ID** | `Smith_John_12345.jpg` |
+
+New Sessions use your organisation's default file-name setting. A Session with its own pattern shows it as **Custom** and keeps it until you choose one of the three above.
+
+## Checks and results
+
+Before exporting, CaptrID checks the people you asked for. If it finds duplicate IDs it stops and asks — click **Back** to fix them or **Export anyway**.
+
+When the export finishes, the dialog tells you what was exported. If anything was left out — selected people with nothing to export, or photos that couldn't be read — the result is shown as a warning that says what and why, rather than as a plain success.
 
 <Tip>
-You can change the filename template after session creation from the session settings. This only affects future exports — previous exports keep their original filenames.
+Very large exports can take a few minutes. If an export takes more than 5 minutes it stops; export fewer people at a time.
 </Tip>
 
-## Exporting data
+## Previous exports
 
-To export roster data as a CSV:
+Click **Previous exports** in the dialog to see what has been exported from this Session before: the format, whether it was everyone or a selection, and how many photos or people it held.
 
-1. Go to the **Export** tab
-2. Select **CSV export**
-3. Choose which fields to include
-4. Click **Export**
+## Printing cards
 
-The CSV includes one row per person with the fields you selected.
-
-## Export history
-
-Every export is logged. You can see previous exports and their details from the Export tab, including:
-- When the export was created
-- Who created it
-- How many records were included
-- The scope and filename template used
-
-<Warning>
-Exports are subject to your plan's limits. Check your current usage in **Billing** if an export is blocked.
-</Warning>
+Exporting gives you files. To print ID cards, use a Master List — see [Printing ID Cards](/admin-guide/printing-id-cards).

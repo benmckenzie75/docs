@@ -22,7 +22,7 @@ For routine departures (staff leaving, students graduating), **deactivating** th
 
 The Person Erasure screen lets you search across all your data to find and erase a person.
 
-1. From the sidebar, click **Person Erasure** (under the **Data** section)
+1. From the sidebar, click **Person Erasure** (under **Admin**)
 2. Search by **name**, **email**, **UID**, or any field value
 3. Results are grouped by UID — each card shows where the person appears (which Master Lists and sessions)
 
@@ -31,11 +31,7 @@ The Person Erasure screen lets you search across all your data to find and erase
 </Frame>
 
 4. Click **Preview Erasure** on the matching person
-5. Review the dry-run summary showing:
-   - Number of Master List records to be deleted
-   - Number of session records to be deleted
-   - Number of photo submissions to be removed
-   - Number of wallet passes to be deleted
+5. Review the preview: each Master List and Session record to be deleted, the number of photo submissions, and the total records across all sources
 
 <Frame caption="Dry-run preview dialog showing counts of Master List records, session records, submissions, and wallet passes to be deleted">
   <img src="/images/admin-guide/person-erasure-preview-dialog.png" alt="Erasure preview dialog showing deletion counts for master list records, session records, photo submissions, and wallet passes with a reason field" />
@@ -56,13 +52,11 @@ Always expand the search result and check the per-source details before erasing 
 
 ## Method 2: From a person's detail page
 
-If you're already viewing a person in a Master List:
+If you're already viewing a person's page:
 
-1. Open the Master List and find the person
-2. Click their row to open the detail panel
-3. Click **Erase Everywhere**
-4. Review the preview showing all affected records
-5. Click **Erase Permanently** to confirm
+1. Open the **More person actions** menu (⋮) and choose **Erase person…**
+2. **Person Erasure** opens with their UID already searched
+3. Continue from step 4 above
 
 ## What gets deleted
 
@@ -72,7 +66,7 @@ If you're already viewing a person in a Master List:
 | Session records (all sessions matching the UID) | Yes — hard-deleted |
 | Photo submissions and photos | Yes — hard-deleted from storage |
 | Wallet passes | Yes — **revoked and voided first**, then hard-deleted |
-| Changeset references | Nulled (the changeset structure is preserved, but links to the person are removed) |
+| Change history (what changed on the person's Master List record, and the values) | Yes — deleted with the person |
 | Audit log entry | **No** — a `person.erased` entry is created with the UID, reason, and deletion counts |
 
 <Info>
@@ -93,7 +87,7 @@ Audit log entries for the erasure are preserved — this is a legal requirement 
 - The person disappears from all Master Lists, session rosters, and submission queues
 - Any wallet passes issued to the person are **revoked and voided** (so the QR code stops verifying) before being deleted — a live credential can't outlive the erasure
 - The audit log records the erasure with the reason you provided
-- If the person was included in a pending changeset, the changeset item's person link is removed but the changeset itself remains
+- The person's [change history](/admin-guide/saving-changes-to-master-list#change-history-and-undo) goes with them. Unlike the audit log, it holds field values, so it isn't kept
 
 ## What's next?
 

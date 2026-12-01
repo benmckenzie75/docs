@@ -24,8 +24,8 @@ The product codebase lives at `C:\Users\Ben\Desktop\photo_capture_project`. Feat
 - Getting Started
 - Setting Up Your Organisation
 - Managing Rosters (CSV, directory sync, SCIM)
-- Running Sessions
-- Syncing Data (changesets)
+- Capture
+- Updates & Automations
 - ID Cards & Credentials
 - Compliance & Data
 - Capturer Guide

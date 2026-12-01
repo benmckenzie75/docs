@@ -30,18 +30,14 @@ A **Master List** is your organisation's central roster — create it once and r
   <img src="/images/getting-started/sidebar-master-lists.png" alt="Sidebar with Master Lists highlighted" />
 </Frame>
 
-2. Click **Create Master List** — this opens the creation wizard
-3. **Choose your source** — select how you want to populate the list:
-   - **CSV Import** — upload a spreadsheet with your people data
-   - **Directory Integration** — sync from Microsoft Entra ID (if configured)
-   - **Manual Entry** — start with an empty list and add people yourself
-4. **Configure your source** (skipped for Manual Entry):
-   - For CSV: select your file, choose which column is the **UID** (unique identifier), and select which columns to import
-   - For Directory: select your connection and optionally choose a group to sync
-5. **Enter details** — give your list a name (e.g. "Staff 2026" or "Students Term 1") and an optional description
-6. Click **Create List**
+2. Click **New Master List**
+3. Give your list a **Name** (e.g. "Staff 2026" or "Students Term 1") and an optional description, then click **Create**
+4. The new list opens. Add people in one of three ways:
+   - **Import from File** — upload a CSV, choose which column is the **UID** (unique identifier), and select which columns to import
+   - **Add Person** — enter people one at a time
+   - **Sync** tab — connect a directory such as Microsoft Entra ID
 
-<Frame caption="The Create Master List wizard">
+<Frame caption="The Create Master List dialog">
   <img src="/images/getting-started/create-master-list-dialog.png" alt="Create Master List wizard with configuration options" />
 </Frame>
 
@@ -57,7 +53,7 @@ Your UID field is the unique identifier that links people across sessions. Choos
 
 ### Option B: Start with a standalone session
 
-If you don't have an existing roster, you can skip the Master List and create a session directly. People can be added manually or imported via CSV during session setup.
+If you don't have an existing roster, you can skip the Master List and create a Session directly. On the **People** step, choose **From a file** to bring people in from a CSV or Excel file, or **Start empty** and add people as you go.
 
 This is a good option for one-off events or when you're just getting started.
 
@@ -65,22 +61,20 @@ This is a good option for one-off events or when you're just getting started.
 
 A **Session** is a time-bound capture event — like "Photo Day 2026", "New Starter Headshots", or "Contact Details Update".
 
-1. From the sidebar, click **All Sessions**
-2. Click **Create Session**
-3. The Session Wizard guides you through configuration:
-   - **Type**: Choose "Photo" for photo capture or "Data" for data collection
-   - **Name**: Give it a clear name (e.g. "Staff Photo Day — March 2026")
-   - **Roster source**: Select your Master List, import a CSV, or start with an empty roster
-   - **Fields**: Configure which fields capturers can see and edit
-   - **Staff**: Assign capturers (see Step 3)
-4. Click **Create Session**
+1. From the sidebar, open **Capture** → **Sessions & Enrolments**
+2. Click **New** and choose **Photo session** (or **Enrolment**, to collect details instead of photos)
+3. Work through the three steps:
+   - **Type**: Give it a clear name (e.g. "Staff Photo Day — March 2026")
+   - **People**: Choose **From a master list** and pick your list, **From a file**, or **Start empty**
+   - **Review and updates**: Choose whether photos are approved automatically, and what goes back to your Master List. The defaults are a good place to start
+4. Click **Create**
 
-<Frame caption="The Session Wizard — choose Photo or Data as your session type">
-  <img src="/images/getting-started/session-wizard-type.png" alt="Session Wizard type step with Photo selected" />
+<Frame caption="Creating a Photo session — the Type step">
+  <img src="/images/getting-started/capture-create-type.png" alt="New photo session screen on the Type step with Photo session selected and a name entered" />
 </Frame>
 
 <Info>
-When you create a session from a Master List, CaptrID takes a **snapshot** — a point-in-time copy. Changes in the session don't affect your Master List until you explicitly sync them back.
+When you create a Session from a Master List, CaptrID **copies** the people into it. By default, a photo goes back to the Master List as soon as you approve it; changed details wait until you send them. You can change both in the Session's **Settings**.
 </Info>
 
 ## Step 3: Assign capturers
@@ -88,17 +82,21 @@ When you create a session from a Master List, CaptrID takes a **snapshot** — a
 Capturers are the people who will use the mobile app to take photos. They need to be invited to your organisation and assigned to the session.
 
 1. If they don't have an account yet, go to **User Management** and invite them by email
-2. In your session, go to the **Staff** tab
+2. In your Session, open **People** → **Actions** → **Capture App Staff** (or **Settings** → **Staff** → **Assign**)
 3. Search for and assign your capturers
-4. They'll receive an email notification and see the session in their mobile app
+4. They'll receive an email notification and see the Session in their mobile app
 
-<Frame caption="Assign capturers in the Staff step of the wizard">
-  <img src="/images/getting-started/session-wizard-staff.png" alt="Session Wizard staff step with a capturer assigned" />
+<Frame caption="Assigning capturers from the Capture app staff dialog">
+  <img src="/images/getting-started/session-capture-app-staff.png" alt="Capture app staff dialog with a capturer assigned to the session" />
 </Frame>
 
 <Note>
-Capturers can only see sessions they're assigned to. They use the **mobile app** — they don't need access to the admin portal.
+A Session with nobody assigned is visible to every capturer in your organisation. Assign people to limit it to them. Capturers use the **mobile app** — they don't need access to the admin portal.
 </Note>
+
+<Tip>
+No capturers? You can take photos yourself with a webcam using [Capture Photos](/admin-guide/photo-day), upload photo files, or email people a link to upload their own — all from the **Actions** menu on the People tab.
+</Tip>
 
 ## Step 4: Capture photos
 
@@ -117,23 +115,23 @@ For detailed capturer instructions, see the [Capturer Guide](/capturer-guide/cap
 The mobile app works offline. Photos are queued locally and automatically uploaded when connectivity returns. No photos are lost.
 </Tip>
 
-<Frame caption="Your session is live — the Overview tab shows stats and status at a glance">
-  <img src="/images/getting-started/session-overview.png" alt="Session detail overview tab after creation" />
+<Frame caption="Your Session is live — the People tab shows everyone and where they are up to">
+  <img src="/images/getting-started/session-people-tab.png" alt="Session People tab after creation, listing people with their photo status" />
 </Frame>
 
 ## Step 5: Review and export
 
 Back in the admin portal:
 
-1. Open your session and go to the **Submissions** tab
-2. You'll see all submitted photos with their status
+1. Open your Session. The **People** tab lists everyone; the **To review** chip shows photos waiting for you
+2. Click a person to see their photo at full size
 3. For each photo, you can:
    - **Approve** — Mark it as the accepted photo for that person
-   - **Reject** — Send it back with a reason (the capturer is notified)
-   - **Request retake** — Ask for a new photo with specific notes
-4. Once you've reviewed photos, go to the **Export** tab to download:
-   - **CSV** with all person data and photo references
-   - **ZIP** with renamed photo files using your filename template
+   - **Reject** — Turn it down with a reason (the capturer is notified by email)
+   - **Request Retake** — Leave a note asking for a new photo
+4. To download photos and data, tick the people you want (or nobody, for everyone) and choose **Export**:
+   - **Photos + CSV** — a ZIP of photo files named using your file-name setting, with a CSV of people's details
+   - **JSON** and **PDF roster** are also offered — see [Exporting](/admin-guide/exporting)
 
 <Info>
 Only one photo per person can be approved at a time. Approving a new photo automatically supersedes the previous one.
@@ -142,16 +140,16 @@ Only one photo per person can be approved at a time. Approving a new photo autom
 ## What's next?
 
 <Columns cols={2}>
-  <Card title="Save to Master List" icon="arrows-rotate" href="/admin-guide/saving-changes-to-master-list">
-    Push approved photos and data changes back to your Master List for safekeeping.
+  <Card title="Master List Updates" icon="arrows-rotate" href="/admin-guide/saving-changes-to-master-list">
+    Choose what a Session sends to your Master List, and review what is waiting.
   </Card>
   <Card title="Print ID cards" icon="id-card" href="/admin-guide/creating-card-templates">
-    Design card templates and print professional ID cards from your session or Master List.
+    Design card templates and print professional ID cards from your Master List.
   </Card>
   <Card title="Digital ID Cards" icon="wallet" href="/admin-guide/digital-cards">
     Issue Google Wallet IDs to your people — no app required for recipients.
   </Card>
-  <Card title="Self-Service Upload" icon="upload" href="/admin-guide/self-service-photo-upload">
+  <Card title="Request Photos by Email" icon="upload" href="/admin-guide/self-service-photo-upload">
     Let remote staff upload their own photo via a secure link — no app needed.
   </Card>
 </Columns>

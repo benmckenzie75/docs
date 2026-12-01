@@ -1,128 +1,136 @@
 ---
-title: "Bulk Photo Upload"
-description: "Import hundreds of photos at once from your computer, OneDrive, or Google Drive — automatically matched to your roster."
+title: "Uploading Photos"
+description: "Upload many photos at once from your computer, OneDrive or Google Drive, matched to people by filename — into a Session or straight onto a Master List."
 ---
 
-Bulk photo upload lets you import an entire photo library and automatically match images to people in your roster by filename. Instead of uploading photos one at a time, you select a batch — from local files, a ZIP archive, Microsoft OneDrive, or Google Drive — and CaptrID handles the matching.
+**Upload Photos** takes a folder of photo files and matches each one to a person by its filename. Use it for a photographer's delivery after photo day, an annual refresh, or bringing an existing photo library into CaptrID.
 
 ## How it works
 
 ```
-Choose a source → Select photos → Review matches → Upload
+Choose files → Check the matches → Upload
 ```
 
-1. **Choose your source** — local files, a ZIP archive, OneDrive, or Google Drive
-2. **Pick a match strategy** — match filenames to UID (default), name, or any roster field
-3. **Select photos** — browse and select the images you want to import
-4. **Review matches** — CaptrID shows you which photos matched, which need attention, and which didn't match anyone
-5. **Upload** — confirmed matches are uploaded and appear in the session's approval queue
-
-Photos uploaded this way go through the same approval workflow as any other submission. You'll see them in your session's **Submissions** tab alongside on-site captures and self-uploads.
+1. **Choose how to match and where the files are** — your computer, a ZIP, OneDrive or Google Drive
+2. **Check the matches** — CaptrID shows which files matched, which need a decision, and which matched nobody
+3. **Upload** — the photos you confirmed are uploaded
 
 ## Where to find it
 
-There are two entry points for bulk upload:
-
-| Entry point | Where | What it does |
-|-------------|-------|-------------|
-| **Session Detail** → Overview tab → **Bulk Upload Photos** | Inside an active photo session | Uploads photos into the session as pending submissions |
-| **Master List Detail** → People tab → **Import Photos** | Inside a master list | Creates a temporary session, uploads, auto-approves, and syncs photos back to the master list in one step |
+| Start from | What happens to the photos |
+|------------|----------------------------|
+| A Session: **People** → **Actions** → **Upload Photos** | Photos are added to the Session. They wait on the People tab for approval, unless the Session approves them (see [Approval](#approval)) |
+| A Master List: **People** → **Actions** → **Upload Photos** | Photos go straight onto the people on the list. There is no Session to create or manage |
 
 <Tip>
-The **Import Photos** button on the master list is the fastest way to get photos attached to your roster. It handles the full pipeline — session creation, upload, approval, and sync — in a single flow.
+Uploading from the Master List is the quickest way to get photos onto people you already have. Checking the matches is the approval: once you upload, each photo is the person's photo.
 </Tip>
 
-## Setting up a bulk upload
+## Step 1: Choose files
 
-### Step 1: Choose a source
+<Frame caption="Upload Photos — choose how files are matched, where they come from, and the files themselves">
+  <img src="/images/admin-guide/upload-photos-setup.png" alt="Upload Photos screen showing the Match files to people by dropdown, Local Files, OneDrive and Google Drive sources, Select Images and Upload ZIP buttons and the Approve all on upload switch" />
+</Frame>
 
-Select where your photos are coming from:
+### Match files to people by
 
-- **Local Files** — select multiple images from your computer, or upload a ZIP archive
-- **OneDrive** — sign in with your Microsoft account and browse folders
-- **Google Drive** — use the Google Picker to select files
+| Choice | How it matches | Example |
+|--------|----------------|---------|
+| **Automatic (ID, then name)** (the default) | Looks for a person's ID anywhere in the filename, then for their name | `2026_STU001_portrait.jpg` matches ID `STU001`; `Jane Smith.jpg` matches Jane Smith |
+| **ID only** | Looks for the ID only | `STU001.jpg` matches ID `STU001` |
+| A field you choose | Looks for that field's value | `EMP-4821.jpg` matches an employee number of `EMP-4821` |
+
+A file is matched only when its name fits **exactly one** person. Anything else is left for you to decide in the next step.
 
 <Info>
-OneDrive and Google Drive import require a **Pro plan or higher**. On the Starter plan, you'll see an upgrade prompt. Local file upload is available on all plans.
+An ID (or chosen field value) that's only digits is matched when it's the whole filename, or when the rest of the filename is that person's own name (`40213 Jane Smith.jpg`). Beside anything else it's matched only when it has five or more digits, doesn't look like a date, and there's no other number in the filename. Otherwise the person is only suggested, marked **Number in filename**. Camera names like `IMG_0042.jpg` are never matched by their number.
 </Info>
 
-### Step 2: Choose a match strategy
+### From
 
-Tell CaptrID how to match filenames to people:
+- **Local Files** — click **Select Images** to pick image files, or **Upload ZIP** to upload an archive. Files in a ZIP that aren't images are skipped
+- **OneDrive** — click **Browse OneDrive**, sign in with your Microsoft account and choose a folder
+- **Google Drive** — click **Browse Google Drive** and choose your files
 
-| Strategy | How it works | Example |
-|----------|-------------|---------|
-| **UID** (default) | Filename matches the person's UID value | `STU001.jpg` matches UID `STU001` |
-| **Name** | Filename matches a name field | `Jane Smith.jpg` matches "Jane Smith" |
-| **Custom field** | Filename matches any session field you choose | `EMP-4821.jpg` matches employee ID `EMP-4821` |
+<Info>
+OneDrive and Google Drive import require a **Pro plan or higher**. On the Starter plan you'll see an upgrade prompt. Uploading from your computer is available on all plans.
+</Info>
 
-Filenames are compared **without the file extension**. So `STU001.jpg`, `STU001.png`, and `STU001.jpeg` all match the same way.
+When your files are chosen, click **Match Photos (*N*)**.
 
-### Step 3: Select photos
+## Step 2: Check the matches
 
-How you select photos depends on your source:
-
-**Local files:**
-- Click **Select Files** to pick individual images, or **Upload ZIP** to upload an archive
-- Supported formats: JPEG, PNG
-- ZIP archives are extracted automatically — nested folders are flattened
-
-**OneDrive:**
-- A sign-in popup opens — sign in with any Microsoft account
-- Browse your folders using the grid view with thumbnails
-- Select individual files or entire folders
-
-**Google Drive:**
-- The Google Picker opens — search or browse your Drive
-- Select the files you want to import
-
-<Frame caption="Source selection showing Local Files, OneDrive, and Google Drive options">
-  <img src="/images/admin-guide/bulk-upload-source-selector.png" alt="Bulk upload setup screen with three source options: Local Files, OneDrive, and Google Drive" />
+<Frame caption="Checking matches — chips for Matched, To check and No match, with each file's person and how it was matched">
+  <img src="/images/admin-guide/upload-photos-review.png" alt="Upload Photos match review showing filter chips All, Matched, To check and No match, a list of files with matched people and Confirm, Change and Skip controls" />
 </Frame>
 
-### Step 4: Review matches
+Use the chips to work through the files:
 
-After selecting photos, CaptrID analyses filenames and shows results across three tabs:
+| Chip | Meaning | What to do |
+|------|---------|------------|
+| **Matched** | The filename fits exactly one person. The row says how — by ID, by name, by the chosen field or by manifest | Nothing, unless it looks wrong — click **Change** |
+| **To check** | The file needs a decision: several people match, there are only suggestions, or another file matches the same person | **Confirm** the right one, **Choose person** or **Change**, or **Skip** the file |
+| **No match** | Nobody fits this filename | **Choose person**, or **Skip** |
 
-| Tab | Meaning | Action needed |
-|-----|---------|---------------|
-| **Matched** (green) | Filename exactly matches a roster member | Ready to upload — no action needed |
-| **Needs Review** (amber) | Filename is a close but not exact match (>70% similarity) | Confirm or reassign the suggested match |
-| **Unmatched** (red) | No match found for this filename | Manually assign to a person using the search dialog, or skip |
+Shortcuts above the list:
 
-<Frame caption="Review screen with matched, needs review, and unmatched tabs showing photo previews and match status">
-  <img src="/images/admin-guide/bulk-upload-review-matches.png" alt="Bulk upload review screen showing three tabs: Matched with green indicators, Needs Review with amber indicators, and Unmatched with red indicators" />
+- **Confirm matched** — confirms every matched file in one go
+- **Match by eye** — steps through the files that have no person, one at a time, with the photo shown large. Search or pick from the suggestions, then **Assign and next**
+- **Skip unmatched** — skips every file with no match
+
+<Frame caption="Match by eye — the photo large on one side, people to choose from on the other">
+  <img src="/images/admin-guide/upload-photos-match-by-eye.png" alt="Who is this dialog showing a large photo, a search box, suggested people and the Assign and next button" />
 </Frame>
 
-To manually assign an unmatched photo:
-1. Click **Assign** next to the unmatched photo
-2. Search for the person by name, UID, or any field
-3. Select the correct person
-4. The photo moves to the Matched tab
+Things the review points out:
 
-### Step 5: Upload
+- **Has a photo** — the person already has one, so the new photo will replace it. **Skip** the file if you want to keep the one they have
+- **More than one confirmed photo for a person** — skip the ones you don't want
+- In a Session, **On *list name*, not in this session** — the file names someone on the linked Master List who isn't in the Session. Click **Add and assign** to add them to the Session and give them the photo
 
-Once you're happy with the matches:
+When you're happy, click **Upload N photos**.
 
-1. Optionally enable **Auto-approve** — this approves all uploaded photos immediately (useful when importing from a trusted source like a professional photographer)
-2. Click **Upload**
-3. A progress bar shows per-file upload status
-4. When complete, you'll see a summary of successful uploads, skipped files, and any errors
+## Step 3: Upload
 
-<Frame caption="Upload progress showing individual file status and overall completion percentage">
-  <img src="/images/admin-guide/bulk-upload-progress.png" alt="Upload progress screen with per-file status indicators and an overall progress bar" />
+A progress screen counts the photos as they upload. **Stop** ends the run; photos already uploaded stay, but **Approve all on upload** isn't applied to them and nothing is added to a Master List. On a Master List they wait under **Photo to review**.
+
+When it finishes, a summary shows how many were **Uploaded** (and any **Failed**, **Skipped** or **Not uploaded**), and where the photos are now — approved, added to the list, or waiting on the Session's People tab. Click **Done**, or **Open session** to go and review them.
+
+<Frame caption="Upload finished — the counts, and where the photos are now">
+  <img src="/images/admin-guide/upload-photos-finished.png" alt="Upload finished summary showing Uploaded, Failed and Skipped counts, a line saying passing photos are approved as they are checked, and Done and Open session buttons" />
 </Frame>
+
+## Approval
+
+### In a Session
+
+Uploading doesn't approve anything by default. What happens next follows the Session:
+
+| The Session's **Auto-approve passing photos** | After upload |
+|-----------------------------------------------|--------------|
+| Off | Photos wait on the People tab for you to approve |
+| On | Passing photos are approved as they are checked. Flagged photos wait for you |
+
+The first step also has an **Approve all on upload** switch. It starts off.
+
+<Warning>
+**Approve all on upload** approves every photo in the run as it uploads — before any quality check has come back, and whatever the check then finds. If the Session's **Photos** setting is **Automatically**, they all go to the Master List too. Only switch it on for photos you have already checked yourself.
+</Warning>
+
+### On a Master List
+
+There is no approval switch. The photos you confirm in Step 2 are added to the people on the list when you upload. If you stop the upload, the ones already uploaded wait under **Photo to review** instead.
 
 ## Using a CSV manifest
 
-If your ZIP archive contains a `manifest.csv` file, CaptrID uses it to map filenames to roster members instead of relying on filename matching. This is useful when filenames don't match any roster field (e.g. camera-generated names like `IMG_4821.jpg`).
+If your ZIP contains a `manifest.csv` file, CaptrID uses it to map filenames to people instead of reading the filenames. This helps when the filenames mean nothing — camera names like `IMG_4821.jpg`.
 
-The CSV should have at least two columns:
+The CSV needs at least two columns:
 
 | Column | Purpose |
 |--------|---------|
 | `filename` | The image filename inside the ZIP (e.g. `IMG_4821.jpg`) |
-| The match field (e.g. `uid`, `student_id`) | The value to match against in your roster |
+| The match field (e.g. `uid`, `student_id`) | The value to match against your people |
 
 **Example manifest.csv:**
 
@@ -133,43 +141,20 @@ IMG_4822.jpg,STU002
 IMG_4823.jpg,STU003
 ```
 
-<Tip>
-A CSV manifest overrides the filename matching strategy. If a manifest is present, CaptrID uses it regardless of which match strategy you selected.
-</Tip>
-
-## Importing photos to a master list
-
-The **Import Photos** button on the master list detail screen runs the entire pipeline in one step:
-
-1. Creates a temporary photo session linked to the master list
-2. Walks you through the bulk upload flow (source, matching, review)
-3. Uploads matched photos as submissions
-4. Auto-approves all submissions
-5. Generates and applies a ChangeSet to sync photos back to the master list
-
-This is the fastest way to attach photos to your roster — particularly useful for:
-- **Photographer deliveries** — import a folder of images after a photo day
-- **Annual photo refresh** — replace outdated photos in bulk
-- **Migration from another system** — bring your existing photo library into CaptrID
-
-<Info>
-The temporary session and ChangeSet are created automatically. You don't need to manage them — but they're visible in your session list and audit logs for traceability.
-</Info>
+Files matched this way show **Matched by manifest** in the review.
 
 ## Plan limits
 
 | Feature | Starter | Pro | Business | Enterprise |
 |---------|---------|-----|----------|------------|
-| Local bulk upload | Yes | Yes | Yes | Yes |
+| Upload from your computer | Yes | Yes | Yes | Yes |
 | CSV manifest matching | Yes | Yes | Yes | Yes |
 | OneDrive import | -- | Yes | Yes | Yes |
 | Google Drive import | -- | Yes | Yes | Yes |
 
 ## Tips
 
-- **Use consistent filenames** — the simplest approach is naming files with the person's UID (e.g. `STU001.jpg`). If your photographer can do this, matching is automatic.
-- **Use a manifest for camera files** — if filenames are camera-generated (`IMG_xxxx.jpg`), include a `manifest.csv` in your ZIP to map them.
-- **Review before uploading** — take a moment to check the Needs Review tab. Fuzzy matches are often correct, but it's worth confirming.
-- **Enable auto-approve for trusted sources** — if the photos come from a professional photographer, auto-approve saves time. You can always reject individual photos later.
-- **Import to master list for one-click setup** — the "Import Photos" flow on the master list handles everything. Use it when you just want to get photos attached to people quickly.
-- **Check your plan** — OneDrive and Google Drive import require Pro or higher. Local file upload works on all plans.
+- **Put the ID in the filename** — if your photographer can name files with each person's ID (e.g. `STU001.jpg`), matching is automatic
+- **Use a manifest for camera files** — include a `manifest.csv` in your ZIP to map names like `IMG_xxxx.jpg`
+- **Work the To check chip before uploading** — a minute there saves fixing the wrong photo on the wrong person later
+- **Upload to the Master List when you just want photos on people** — use a Session when the photos need reviewing, or when the same round also collects photos other ways
