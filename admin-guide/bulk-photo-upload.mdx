@@ -42,6 +42,10 @@ Uploading from the Master List is the quickest way to get photos onto people you
 
 A file is matched only when its name fits **exactly one** person. Anything else is left for you to decide in the next step.
 
+<Info>
+An ID (or chosen field value) that's only digits is matched when it's the whole filename, or when the rest of the filename is that person's own name (`40213 Jane Smith.jpg`). Beside anything else it's matched only when it has five or more digits, doesn't look like a date, and there's no other number in the filename. Otherwise the person is only suggested, marked **Number in filename**. Camera names like `IMG_0042.jpg` are never matched by their number.
+</Info>
+
 ### From
 
 - **Local Files** — click **Select Images** to pick image files, or **Upload ZIP** to upload an archive. Files in a ZIP that aren't images are skipped
@@ -52,7 +56,7 @@ A file is matched only when its name fits **exactly one** person. Anything else 
 OneDrive and Google Drive import require a **Pro plan or higher**. On the Starter plan you'll see an upgrade prompt. Uploading from your computer is available on all plans.
 </Info>
 
-When your files are chosen, click **Match Photos**.
+When your files are chosen, click **Match Photos (*N*)**.
 
 ## Step 2: Check the matches
 
@@ -65,7 +69,7 @@ Use the chips to work through the files:
 | Chip | Meaning | What to do |
 |------|---------|------------|
 | **Matched** | The filename fits exactly one person. The row says how — by ID, by name, by the chosen field or by manifest | Nothing, unless it looks wrong — click **Change** |
-| **To check** | The file needs a decision: several people match, or another file matches the same person | **Confirm** the right one, **Change** the person, or **Skip** the file |
+| **To check** | The file needs a decision: several people match, there are only suggestions, or another file matches the same person | **Confirm** the right one, **Choose person** or **Change**, or **Skip** the file |
 | **No match** | Nobody fits this filename | **Choose person**, or **Skip** |
 
 Shortcuts above the list:
@@ -88,9 +92,9 @@ When you're happy, click **Upload N photos**.
 
 ## Step 3: Upload
 
-A progress screen counts the photos as they upload. **Stop** ends the run; photos already uploaded stay.
+A progress screen counts the photos as they upload. **Stop** ends the run; photos already uploaded stay, but **Approve all on upload** isn't applied to them and nothing is added to a Master List. On a Master List they wait under **Photo to review**.
 
-When it finishes, a summary shows how many were **Uploaded**, **Failed** and **Skipped**, and where the photos are now — approved, added to the list, or waiting on the Session's People tab. Click **Done**, or **Open session** to go and review them.
+When it finishes, a summary shows how many were **Uploaded** (and any **Failed**, **Skipped** or **Not uploaded**), and where the photos are now — approved, added to the list, or waiting on the Session's People tab. Click **Done**, or **Open session** to go and review them.
 
 <Frame caption="Upload finished — the counts, and where the photos are now">
   <img src="/images/admin-guide/upload-photos-finished.png" alt="Upload finished summary showing Uploaded, Failed and Skipped counts, a line saying passing photos are approved as they are checked, and Done and Open session buttons" />
@@ -115,7 +119,7 @@ The first step also has an **Approve all on upload** switch. It starts off.
 
 ### On a Master List
 
-There is no approval switch. The photos you confirm in Step 2 are added to the people on the list when you upload.
+There is no approval switch. The photos you confirm in Step 2 are added to the people on the list when you upload. If you stop the upload, the ones already uploaded wait under **Photo to review** instead.
 
 ## Using a CSV manifest
 

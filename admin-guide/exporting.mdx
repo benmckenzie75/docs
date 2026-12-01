@@ -13,7 +13,7 @@ Export is an action on a Session's **People** tab. You choose who to export by t
 
 1. Open the Session and go to **People**
 2. To export some people, tick them. To export everyone, leave them all unticked
-3. Click **Export** in the table's heading, or **Actions** → **Export**
+3. Click **Actions** → **Export**. With people ticked, **Export** is also in the table's heading
 4. Check the first line of the dialog: it reads "12 selected" or "Everyone in the session"
 5. Choose a **Format** and any options (below)
 6. Click **Export**. The file downloads when it's ready
@@ -28,7 +28,7 @@ Export is an action on a Session's **People** tab. You choose who to export by t
 |--------|--------------|
 | **Photos + CSV** (Photo sessions) | A ZIP of approved photos, named using the Session's file-name setting, with a CSV of people's details |
 | **CSV** (Enrolments) | A spreadsheet with one row per person |
-| **JSON** | The same data as JSON |
+| **JSON** | The same data as JSON. From a Photo session, each person carries a link to their photo that works for 7 days |
 | **PDF roster** | A printable roster of the people and their details |
 
 ## Options
@@ -37,13 +37,13 @@ Export is an action on a Session's **People** tab. You choose who to export by t
 |--------|--------------|
 | **Skip photos already exported** | Leaves out photos that were in an earlier export. Off by default |
 | **Approved only** (Enrolments) | Only people whose details have been approved. On when exporting everyone, off when exporting a selection |
-| **Standardised photos** | Exports the [standardised](/admin-guide/standardising-photos) version of each photo where there is one |
+| **Standardised photos** | Exports the [standardised](/admin-guide/standardising-photos) version of each photo where there is one. On by default |
 | **Filter** | Narrow "everyone" to the people with chosen values in one field — for example Year 7. Not shown when you've ticked people: the selection already says who |
 | **Sort** | The order of people in the export |
 | **File names** | Optional names for the downloaded CSV and ZIP files |
 | **Fields** | How many fields are included. Click **Change** to go to the Session's **Fields** tab and switch **Export** on or off for each field |
 
-Columns in the export follow the order of the Session's **Fields** tab.
+The ID comes first, then the other fields in the order of the Session's **Fields** tab. Every format, the PDF roster included, uses the same fields.
 
 ## Photo file names
 

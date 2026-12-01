@@ -33,7 +33,9 @@ You can send links from two places:
    - With nobody ticked: choose **People without a photo** or **Everyone**
 5. Choose the **Email field** — the field that holds each person's address
 6. Choose how long the **Link lasts**: 1 day, 2 days, 3 days (the default) or 1 week
-7. Click **Send links**
+7. Click **Send *N* links**
+
+People who already have a working link aren't sent another. Use **Resend links** for them (see [Managing links](#managing-links)).
 
 <Frame caption="Request photos by email — who to ask, which field holds their address, and how long the link lasts">
   <img src="/images/admin-guide/request-photos-dialog.png" alt="Request photos by email dialog showing People without a photo and Everyone choices, an Email field dropdown, a Link lasts dropdown and a Send links button" />
@@ -57,7 +59,7 @@ Tick people on the People tab and open **Upload links** in the table's heading:
 | **Resend links** | Gives each person a new link. The link they had stops working |
 | **Cancel links** | Stops the ticked people's links from working. You're asked to confirm with **Keep links** / **Cancel links** |
 
-To stop accepting uploads by link altogether, open **Request Photos by Email** again and click **Turn links off**. Links already sent no longer work.
+To stop accepting uploads by link altogether, open **Request Photos by Email** again and click **Turn links off**. Links already sent stop working until you send links again; then any that haven't expired work again.
 
 ### Tracking progress
 
@@ -65,7 +67,7 @@ On the People tab:
 
 - The **Link sent** chip shows people who have a link and haven't uploaded yet
 - The **Upload link** column shows where each link is up to — not sent, sent, opened, uploaded or expired
-- A link that couldn't be emailed is shown as not sent. Open the person to copy their link (or show it as a QR code) and pass it on yourself
+- A link that couldn't be emailed is shown as **Not sent**. Open the person: their panel says why the email didn't go, and you can copy the link (or show it as a QR code) and pass it on yourself
 
 The Request Photos by Email dialog also sums it up — for example "12 sent so far · 3 opened · 2 photos in".
 
@@ -78,16 +80,18 @@ The Request Photos by Email dialog also sums it up — for example "12 sent so f
 You don't need a Session to ask people on a Master List for a photo.
 
 1. Open the Master List and go to **People**
-2. To ask particular people, tick them. With nobody ticked, the request goes to everyone active on the list who has no photo
+2. To ask particular people, tick them. With nobody ticked, the request goes to everyone active on the list who has no photo, except those whose uploaded photo is already waiting for review
 3. Click **Actions** → **Request Photos by Email**
-4. Read the confirmation — it says who will be emailed and which field their address comes from — then click **Send links**
+4. Read the confirmation — it says who will be emailed and which field their address comes from — then click **Send *N* links**
 
-Links sent from a Master List work for **14 days**.
+Links sent from a Master List work for **14 days**. Anyone who already has a working link isn't sent another.
 
 For one person, open their page from the list and click **Request photo**.
 
 <Info>
-The list needs a field of type **Email**, filled in for the people you're asking. If it has none, add one on the list's **Schema** tab first.
+The list needs a field of type **Email**, filled in for the people you're asking. If it has none, add one on the list's **Schema** tab first. Someone whose email couldn't be sent (no address, say) is left without a link, so once you've fixed their address you can ask them again.
+
+A Coordinator needs the **Manage Master Lists** permission to request photos for a list.
 </Info>
 
 ### Reviewing photos that come back to a list
@@ -108,10 +112,10 @@ You can also find these people with the **Photo** filter → **Photo to review**
 
 You don't need to chase anyone. When you approve or reject a photo someone uploaded themselves, CaptrID emails them — they have no account and no portal to check, so email is the only thing that reaches them.
 
-**If you reject it**, the email includes your reason and asks for a new photo. The reject dialog confirms this before you send: "Sent to *name* by email."
+**If you reject it**, the email includes your reason and asks for a new photo. Their original link works again if it hasn't expired. The reject dialog confirms this before you send: "Sent to *name* by email."
 
 <Info>
-Upload links expire. If you reject a photo after the person's link has expired, send them a fresh one with **Upload links** → **Resend links**.
+Upload links expire. If you reject a photo after the person's link has expired, send them a fresh one: in a Session with **Upload links** → **Resend links**, on a Master List with **Request photo** on their page.
 </Info>
 
 ## What people see
@@ -122,36 +126,32 @@ Upload links expire. If you reject a photo after the person's link has expired, 
   <img src="/images/admin-guide/self-upload-landing-page.png" alt="Mobile upload landing page with organisation name, person greeting, and Upload Photo button" style={{maxWidth: '300px'}} />
 </Frame>
 
-After clicking the link, the person sees a welcome page with their name, your organisation's name and an **Upload Photo** button.
+After clicking the link, the person sees a welcome page with their name, your organisation's name and an **Upload Photo** button. Where consent is required, they tick the consent box first.
 
 ### Step 2: Choose a photo
 
-Two options:
-- **Take a photo** — opens their device's camera
-- **Upload from device** — select an existing photo from their files
+**Take or Choose Photo** lets them take a photo with their device's camera or pick one from their files (JPEG or PNG, up to 10MB).
 
-### Step 3: Crop and adjust
+### Step 3: Crop
 
-A cropping tool lets them:
-- Adjust the frame to match the required photo size (e.g. 3:4 portrait)
-- Zoom in or out
-- Rotate the image
+A cropping tool shows the required shape (e.g. 3:4 portrait). They drag and resize the frame, then click **Crop & Continue**.
 
 ### Step 4: Review and submit
 
-They see a preview of their cropped photo and can choose to retake or submit.
+They see a preview of their cropped photo and click **Submit Photo**, or **Choose a Different Photo**.
 
 ### Step 5: Confirmation
 
-After submitting, they see a confirmation message and receive a confirmation email.
+After submitting, they see **Photo Submitted** and receive a confirmation email.
 
 ## Error messages people may see
 
 | Error | Cause | Solution |
 |-------|-------|----------|
-| "This link has expired" | The link is past its expiry time | Resend their link |
-| "This invitation has been revoked" | The link was cancelled | Send a new link if they still need one |
-| "Session closed" | The Session is no longer open | Reopen the Session, or ask them through another one |
+| **Link Expired** | The link is past its expiry time | Resend their link |
+| **Invitation Revoked** | The link was cancelled | Send a new link if they still need one |
+| **Session Closed** | The Session is no longer open | Reopen the Session, or ask them through another one |
+| **Upload Not Available** | Links are turned off for the Session | Send links again, which turns them back on |
 
 ## Tips
 

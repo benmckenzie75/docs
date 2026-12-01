@@ -20,7 +20,7 @@ Coordinators have access to session management and photo review by default. Orga
 | Permission | What it allows | Default |
 |------------|---------------|:---:|
 | **View Master Lists** | Read-only access to master lists and people records | On |
-| **Manage Master Lists** | Create, edit, archive lists, manage people, and import from CSV (includes view access) | Off |
+| **Manage Master Lists** | Create, edit, archive lists, manage people, import from CSV, and capture, upload or request photos for a list (includes view access) | Off |
 | **Manage Card Templates** | Create, edit, and delete organisation-wide card templates | On |
 | **Update Master Lists** | Review and send a Session's updates to its Master List, and choose how a Session sends them (Automatically, Manually or Never). See [Master List Updates](/admin-guide/saving-changes-to-master-list) | Off |
 | **Delete Own Sessions** | Delete sessions that the coordinator created | Off |
@@ -49,33 +49,33 @@ These settings are applied when creating new sessions. They can be overridden pe
 | Setting | Options |
 |---------|---------|
 | **Default Aspect Ratio** | 3:4 Portrait, 4:5 Portrait, 1:1 Square |
-| **People Entry Mode** | Roster + Walk-ins, Roster Only, Walk-ins Only |
+| **People Entry Mode** | Roster + Walk-ins, Roster Only (Locked), Walk-ins Only (No Roster) |
 | **Default Filename Template** | ID Only, ID - First Last, Last, First - ID |
 | **Allow Walk-in Additions** | Let capturers add people not on the roster during capture |
 
-## Photo quality & AI capture assist
+## Photo Quality & Standardisation
 
-These settings govern the automatic quality checks and live capture guidance across your organisation.
+One setting for the whole organisation — it applies to every Session. A Photo session's **Settings** tab shows its **Quality checks**; Organisation Admins click **Change** there to come here.
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Photo quality profile** | Standard | How strictly submitted photos are scored (sharpness, exposure, background, and — with AI capture assist on — face checks) |
-| **AI capture assist** | **Off** | The master switch for all face detection: live framing guidance in [Capture Photos](/admin-guide/photo-day), face-based quality checks, and eyes-open detection |
+| **Face-detection assist** | **Off** | The master switch for all face detection: live framing guidance in [Capture Photos](/admin-guide/photo-day), face-based quality checks, and eyes-open detection |
+| **Strictness** | Basic | **Off — no checks**, **Basic — sharpness, exposure, resolution**, **Standard — Basic + face checks** or **Strict (ICAO) — passport-grade**. Face checks run only with Face-detection assist on |
 
 <Info>
-AI capture assist is **off by default** — a new organisation never scans faces without opting in. When it's on, detection runs on-device (in the browser or on the phone) purely to advise on framing and quality; no facial data is ever stored, transmitted, or used to identify anyone. When it's off, no face detection model runs on any surface — quality scoring continues with the non-biometric checks only.
+Face-detection assist is **off by default** — a new organisation never scans faces without opting in. When it's on, detection runs on-device (in the browser or on the phone) purely to advise on framing and quality; no facial data is ever stored, transmitted, or used to identify anyone. When it's off, the quality checks run no face checks — only the non-biometric ones.
 </Info>
 
-## Auto-standardise
+### Auto-standardise
 
-Automatically standardise every photo at the moment it's approved — background replaced, framing cropped, gentle enhancement applied — using the defaults you set here. See [Photo Quality & Standardisation](/admin-guide/standardising-photos).
+Automatically standardise each photo — background replaced, framing cropped, gentle correction applied — using the defaults you set here. See [Photo Quality & Standardisation](/admin-guide/standardising-photos).
 
 | Setting | Description |
 |---------|-------------|
-| **Auto-standardise on approval** | On / Off |
-| **Framing** | Passport, Head & shoulders, Half body, or No crop |
-| **Backdrop** | A solid colour or one of your uploaded backdrops |
-| **Enhancement** | Whether tone/colour/sharpness correction is applied |
+| **Auto-standardise** | **Off** (default), **When a photo is submitted (recommended)** or **When a photo is approved** |
+| **Standardise framing** | Passport, Head & shoulders, Half body, or No crop |
+| **Standardise background** | A solid colour or one of your uploaded backdrops |
+| **Correct image** | Gentle exposure, colour and sharpness correction. Turn off to keep the original tone and colour |
 
 Photos you've already standardised by hand are never re-processed by the automatic pass.
 
@@ -89,7 +89,7 @@ Control how long session data is kept after a session is closed.
 
 | Setting | Options |
 |---------|---------|
-| **Default Retention Policy** | Keep indefinitely, 30 days, 60 days, 90 days, 1 year, or a custom number of days |
+| **Data Retention Policy** | Keep indefinitely, 30 days, 60 days, 90 days, 1 year, or a custom number of days |
 
 When a session is closed, the retention countdown begins. After the period elapses:
 1. You receive email warnings at **7 days** and **1 day** before expiry
@@ -104,7 +104,7 @@ When a session is closed, the retention countdown begins. After the period elaps
 Data retention deletion is permanent and cannot be undone. Make sure you've exported any data you need before the retention period expires.
 </Warning>
 
-Individual sessions can override the organisation default with their own retention policy.
+A Session can override the organisation default from its **Settings** tab → **Keep data for**.
 
 ## Auto-archive
 
@@ -112,8 +112,8 @@ Automatically archive sessions that have been inactive (closed) for a period of 
 
 | Setting | Options |
 |---------|---------|
-| **Auto-archive inactive sessions** | On / Off |
-| **Archive after** | 7, 14, 30, 60, or 90 days of inactivity |
+| **Auto-archive Inactive Sessions** | On / Off |
+| **Auto-archive After** | 7, 14, 30, 60, or 90 days of inactivity |
 
 Archived sessions are hidden from the default session list but can still be viewed, exported, and restored.
 

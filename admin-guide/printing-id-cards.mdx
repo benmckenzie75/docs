@@ -1,9 +1,9 @@
 ---
 title: "Printing ID Cards"
-description: "Use the Print Wizard to select a template, map fields, choose people, and export print-ready ID cards as PDF."
+description: "Print ID cards for the people on a Master List: choose a template, select people, preview, and print or export a PDF."
 ---
 
-The Print Wizard guides you through producing physical ID cards from a Master List. You choose a template, map fields, select people, preview the result, and export a print-ready PDF.
+**Print Cards** takes you from a Master List to physical ID cards. You choose a template, select people, preview the result, and print or export a PDF.
 
 <Info>
 Cards are printed from a **Master List**, not from a Session. Photos approved in a Session reach the list through its [Master list updates](/admin-guide/saving-changes-to-master-list) settings — by default, as soon as they are approved. If a Session has no Master List, open its **Settings** and click **Create master list** to start one from the people in the Session.
@@ -11,70 +11,52 @@ Cards are printed from a **Master List**, not from a Session. Photos approved in
 
 ## Where to start
 
-You can open the Print Wizard from two places:
-
 | Start from | How to open | Best for |
 |------------|-------------|----------|
-| **Master List** | Open a Master List → **People** → **Actions** → **Print Cards** | Printing or reprinting cards for people on a list |
-| **Card template** | **Physical Cards** in the sidebar → the template's **Print Cards** action, then choose a Master List | Starting from a design and picking the list it should print for |
+| **Master List** | Open a Master List → **People** → **Actions** → **Print Cards** | Printing or reprinting cards for people on a list. Tick people first to print just them |
+| **Card template** | **Physical Cards** in the sidebar → the template's **Print Cards** action, or **Print** in the card designer | Starting from a design and picking the list it should print for |
 
 ## Step 1: Choose a template
 
-The wizard shows templates that are compatible with the Master List — meaning the list has the fields the template uses.
+From a Master List, CaptrID uses the list's default template when it fits, or the only template that does. Otherwise it asks:
 
-<Frame caption="The Print Wizard template selection step showing the templates compatible with the Master List">
-  <img src="/images/admin-guide/print-wizard-template-selection.png" alt="Print Wizard showing a list of compatible card templates with preview thumbnails" />
+<Frame caption="Choosing a template for the Master List">
+  <img src="/images/admin-guide/print-wizard-template-selection.png" alt="Print Cards dialog showing compatible card templates with preview thumbnails" />
 </Frame>
 
-- **Compatible templates** are listed first and can be selected
-- Templates that are missing one or more fields are listed below for reference only
+- **Compatible Templates** use only fields the list has, and can be chosen
+- **Other Templates** are missing one or more fields and are listed for reference only
 - Tick **Set as default template for this list** to skip this step next time you print from the same list
+
+From a template, choose the list under **Print from**. Only lists with every field the template uses can be chosen.
+
+You can change **Print from** and **Template** on the print screen without starting again. **Make current template list default**, in the **Template** menu, sets the list's default.
 
 <Tip>
 If you don't see the template you want, check that the fields it uses exist on the Master List. You can update variable names in the [Card Template Designer](/admin-guide/creating-card-templates).
 </Tip>
 
-## Step 2: Map fields
+## Step 2: Select people
 
-If the template's variable names don't exactly match your data fields, the wizard asks you to map them.
+The print screen lists the people on your Master List. You can:
 
-For each template variable, choose which data field should fill it:
+- **Search by name or ID**
+- **Filters** — by field values (e.g. year level, department), or by photo: **Has photo** or **Missing photo**
+- **Select all shown**, or tick individuals
 
-| Template variable | Mapped to |
-|-------------------|-----------|
-| `{{first_name}}` | First Name |
-| `{{last_name}}` | Last Name |
-| `{{student_id}}` | Student ID |
-| `{{year_level}}` | Year Level |
+A green photo icon marks people who have a photo.
 
-Fields with matching names are auto-mapped. You only need to handle mismatches.
-
-You can also set **default values** for variables that don't map to any field — for example, a school name or year that's the same for everyone.
-
-## Step 3: Select people
-
-The wizard shows the people on your Master List. You can:
-
-- **Search** by name or UID
-- **Filter** by field values (e.g. year level, department)
-- **Select all** or pick individuals
-- **Check print readiness** — people missing a photo or required fields are flagged
-
-<Frame caption="People selection list with print readiness indicators — green ticks for ready, amber warnings for missing photos">
-  <img src="/images/admin-guide/print-wizard-people-selection.png" alt="Print Wizard people list with checkboxes, search, and readiness indicators showing which people are ready to print" />
+<Frame caption="People selection list, with the photo icon showing who has a photo">
+  <img src="/images/admin-guide/print-wizard-people-selection.png" alt="Print Cards people list with checkboxes, search, filters and photo icons" />
 </Frame>
 
 <Info>
-Only people with an approved photo can be printed. If someone is missing a photo, they'll appear in the list with a warning but won't be included in the PDF.
+Someone without a photo prints without one. Filter on **Missing photo** to find them first.
 </Info>
 
-## Step 4: Preview
+## Step 3: Preview
 
-Before exporting, you can preview how each card will look with real data. The preview shows:
-
-- Front of the card (and back, if it's a dual-sided template)
-- The person's photo, name, and mapped field values
-- Any missing fields highlighted
+Click a person to preview their card with real data. For a dual-sided template, switch between **Front** and **Back**.
 
 Use the preview to catch issues before printing an entire batch.
 
@@ -82,15 +64,19 @@ Use the preview to catch issues before printing an entire batch.
   <img src="/images/admin-guide/print-wizard-card-preview.png" alt="Print preview showing a rendered ID card with photo, name, student ID, and year level filled in from Master List data" />
 </Frame>
 
-## Step 5: Export PDF
+## Step 4: Print or export
 
-Click **Export PDF** to generate a print-ready file. The PDF arranges cards according to your template's page setup — typically multiple cards per A4 or letter-size page with crop marks.
+| Button | What it does |
+|--------|--------------|
+| **Export PDF** | Downloads a PDF of the ticked people's cards |
+| **Print PDF** | Opens the same PDF in your browser's print dialog |
+| **Print to card printer** | Prints on a card printer through the CaptrID print service. Shown when the service is running — see [Card Printers](/admin-guide/card-printers) |
 
-For dual-sided templates, the PDF interleaves front and back pages so you can print double-sided.
+The PDF has one card per page, at card size. For a dual-sided template, choose **Print sides**: **Front**, **Back** or **Both**. With **Both**, each person's front is followed by their back.
 
 ### Large batches
 
-For batches over 200 cards, the PDF may take a moment to generate. The wizard shows a progress indicator and the file downloads automatically when ready.
+Over 200 cards, CaptrID asks before it starts — batches of 200 or fewer work best. Progress shows while the PDF is made.
 
 ## Printing tips
 
@@ -100,11 +86,11 @@ For batches over 200 cards, the PDF may take a moment to generate. The wizard sh
   </Accordion>
 
   <Accordion title="How do I print double-sided cards?">
-    If your template has a back design, the PDF alternates front and back pages. Use your printer's duplex (double-sided) setting, or print fronts first, then flip the stack and print backs.
+    If your template has a back design, choose **Both** under **Print sides**. The PDF alternates front and back pages. Use your printer's duplex (double-sided) setting, or print fronts first, then flip the stack and print backs.
   </Accordion>
 
   <Accordion title="Can I reprint a single card?">
-    Yes. Open the Print Wizard, select just the person you need to reprint, and export. You don't need to reprint the entire batch.
+    Yes. Tick just the person you need to reprint, and print. You don't need to reprint the entire batch.
   </Accordion>
 
   <Accordion title="The photo looks cropped or stretched">

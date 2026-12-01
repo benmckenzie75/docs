@@ -7,18 +7,18 @@ A **Master List** is your organisation's central roster of people. It's the sour
 
 ## The Master List detail screen
 
-Opening a Master List gives you six tabs:
+Opening a Master List gives you eight tabs:
 
 | Tab | What it's for |
 |-----|---------------|
 | **People** | View, search, add, edit, and deactivate the people on the list |
 | **Digital Cards** | Generate and manage [wallet passes](/admin-guide/digital-cards) for this list |
-| **Sync** | Configure [Entra](/admin-guide/directory-sync) or [Airtable](/admin-guide/airtable-sync) sync (only when a source is connected) |
+| **Sync** | Connect and configure a source — [Entra](/admin-guide/directory-sync), [Airtable](/admin-guide/airtable-sync), [Wonde](/admin-guide/wonde-sync), [aXcelerate](/admin-guide/axcelerate-sync) or [automated provisioning](/admin-guide/automated-provisioning) |
 | **Schema** | Define the fields stored for each person |
 | **Duplicates** | Review records flagged as potential duplicates |
-| **Settings** | List details, updates from Sessions, duplicate detection, data & privacy, and the danger zone |
-
-The header shows live counts — **Total**, **Active**, and **Synced** people.
+| **Automations** | The list's [card policy](/admin-guide/automations) |
+| **Encoding Profiles** | What's written to a card's chip — see [Encoding Profiles](/admin-guide/encoding-profiles) |
+| **Settings** | List details, card templates, updates from Sessions, duplicate detection, data & privacy, and the danger zone |
 
 ## Creating a Master List
 
@@ -27,19 +27,16 @@ The header shows live counts — **Total**, **Active**, and **Synced** people.
 </Frame>
 
 1. Go to **Master Lists** in the sidebar
-2. Click **Create Master List**
-3. Choose how to populate your list:
+2. Click **New Master List**
+3. Give your list a name (e.g. "Students 2026", "Staff", "Contractors") and, optionally, a description
+4. Click **Create**
+5. Fill the new, empty list:
 
-| Source | Best for |
-|--------|----------|
-| **CSV Import** | You have an existing spreadsheet of people |
-| **Directory Sync (Entra ID)** | Your organisation uses Microsoft Entra ID |
-| **Airtable** | Your roster lives in an Airtable base |
-| **Manual Entry** | Starting from scratch or adding a few people |
-
-4. Follow the wizard to configure your source and define your fields
-5. Give your list a name (e.g. "Students 2026", "Staff", "Contractors")
-6. Click **Create**
+| Source | How |
+|--------|-----|
+| **A spreadsheet** | **Import from File** on the **People** tab — your columns become the list's fields. See [Importing a CSV Roster](/admin-guide/importing-csv) |
+| **A directory or SIS** | Connect it on the **Sync** tab — Microsoft Entra ID, Airtable, Wonde, aXcelerate or automated provisioning |
+| **By hand** | **Create Schema** to define your fields, then **Add Person** |
 
 <Tip>
 You can have multiple Master Lists for different groups — for example, one for students and another for staff. Each list has its own field schema and can be linked to different sessions.
@@ -124,7 +121,7 @@ If you promote an existing field to be the UID, or rename the UID field, its oth
 The fastest way to populate a list. See [Importing a CSV Roster](/admin-guide/importing-csv) for detailed instructions.
 
 Key points:
-- Existing UIDs are **updated** (not duplicated) on re-import
+- Existing UIDs are **matched**, not duplicated, on re-import — choose **Update all** to update their details
 - New UIDs create new people
 - Validation errors are flagged and skipped
 
@@ -206,6 +203,7 @@ The **Settings** tab gathers everything about how the list behaves. Each section
 |---------|------------------|
 | **Details** | The list's name and description |
 | **About** | System-managed info — data source (Manual, CSV, or directory sync), status, created and last-updated dates (read-only) |
+| **Credential Templates** | The list's default card template, and the template for its [profile pages](/admin-guide/hosted-profile-pages) |
 | **Updates from sessions** | **Allow New Records** (whether Sessions can add new people to this list) and the **Session Edit Policy** (which changes Sessions can send: **All Fields**, **Unmapped & Photo Only** or **Photo Only**). See [Master List Updates](/admin-guide/saving-changes-to-master-list#what-a-master-list-accepts) |
 | **Duplicate Detection** | Enable detection, choose the **Match Field**, and toggle **Show Duplicate Badge** on cards |
 | **Data & Privacy** | **Retention Policy** (how long to keep data before auto-archival) and **Allow Data Export** |
@@ -232,7 +230,7 @@ You cannot archive or delete a Master List while active sessions are using it. A
 
 ## Using Master Lists with sessions
 
-When you [create a Session](/admin-guide/creating-a-session), you can fill it with people from a Master List. CaptrID **copies** them into the Session — everyone, people without a photo, or a filter you build. With **Auto-add new list members** on, people added to the list later are copied in too.
+When you [create a Session](/admin-guide/creating-a-session), you can fill it with people from a Master List. CaptrID **copies** them into the Session — everyone, people without a photo, or a filter you build. With **Auto-add new list members** on, people added to the list later who match that same choice are copied in too, while the Session is open.
 
 What comes back is up to the Session's [Master list updates](/admin-guide/saving-changes-to-master-list) settings. By default an approved photo goes to the Master List as soon as it is approved, and changed details wait for you to send them. Set either to **Never** if a Session should leave the list alone.
 

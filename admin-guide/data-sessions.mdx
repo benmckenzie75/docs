@@ -40,7 +40,7 @@ The steps are the same as for a Photo session — see [Creating a Photo Session 
 | Choice | What happens | Best for |
 |--------|--------------|----------|
 | **Review everyone** | Everyone staff submit waits for you | Sensitive details that need checking |
-| **Review new people only** | Only people staff added wait for you. People who came from the list are accepted as submitted | Verifying existing records with little admin effort |
+| **Review new people only** | Only people staff added wait for you. Everyone else is accepted as submitted | Verifying existing records with little admin effort |
 | **Accept automatically** | Everything is accepted as submitted | Low-risk collection where speed matters |
 
 You can change this later under the Enrolment's **Settings** → **Review** → **Details review**.
@@ -84,7 +84,7 @@ Open the Enrolment's **People** tab. Use the chips to see where everyone is up t
 | **Sent back** | You've sent this person back to staff with a note |
 | **Approved** | Accepted |
 
-The table shows every field as a column, plus **Filled in** (how many fields have a value) and **Added** (whether the person came from the list, from a file, or was added by staff).
+The table shows every field as a column, plus **Filled in** (how many fields have a value) and **Added** (whether the person came from the list or a file, or was added by staff or an admin).
 
 <Frame caption="An Enrolment's People tab — status chips, a column for every field, and the review dialog open on one person">
   <img src="/images/admin-guide/enrolment-people-review.png" alt="Enrolment People tab with To review, Pending, Sent back and Approved chips, a table of fields, and a review dialog showing a person's details with Send back and Approve buttons" />
@@ -93,7 +93,7 @@ The table shows every field as a column, plus **Filled in** (how many fields hav
 ### Approving and sending back
 
 1. Click a person to open their details
-2. Check the values. You can correct anything in the dialog — what you type is saved when you approve
+2. Check the values. You can correct anything in the dialog — what you type is saved with your decision, or with **Save**
 3. Click **Approve**, or **Send back** and add a **Note for staff**
 
 After each decision the dialog moves on to the next person still to review. Use **Previous** and **Next** to step through people yourself.
@@ -113,6 +113,8 @@ What happens to approved details depends on the Enrolment's **Details** setting 
 | **Automatically** | A person's details are sent to the Master List once they are approved. A value changed in both places, or a possible duplicate, waits for you |
 | **Manually** (the default) | Approved details and new people wait until you send them from the **Review** line on the People tab |
 | **Never** | Details stay in the Enrolment |
+
+Details that haven't been approved are never sent, whatever the setting. On a Master List that takes photos only, **Details** is shown as **Never**.
 
 See [Master List Updates](/admin-guide/saving-changes-to-master-list) for the review, and for what a synced Master List will and won't accept.
 

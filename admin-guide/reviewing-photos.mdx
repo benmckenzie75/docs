@@ -38,10 +38,10 @@ Click a person to open their photo at full size with their details beside it.
 | **Crop** | C | Adjusts the framing |
 | Previous / Next | ← → | Moves to the previous or next person without closing |
 
-You can also **Standardise** a photo — replace the background, crop and enhance it. See [Photo Quality & Standardisation](/admin-guide/standardising-photos).
+**Standardise photo** replaces the background, crops and enhances it. See [Photo Quality & Standardisation](/admin-guide/standardising-photos).
 
 <Info>
-Only **one photo per person** can be approved at a time. If you approve a new photo, the previous one is **superseded** — kept in the person's history, but no longer their photo.
+Only **one photo per person** can be approved at a time. If you approve a new photo, the previous one is **superseded** — kept in the person's history, but no longer their photo. Any other photo still waiting for that person is rejected.
 </Info>
 
 ### Photo check
@@ -64,7 +64,7 @@ Each photo is checked automatically a few seconds after it arrives, and the resu
 The person goes back to **Needs photo**.
 
 <Warning>
-You can reject a photo that is already approved. If that photo has reached the Master List, rejecting it **also takes it off the Master List**: the person's record goes back to the photo it had before, or to no photo. The dialog says "Also taken off the master list." before you confirm.
+You can reject a photo that is already approved. If that photo has reached the Master List, rejecting it **also takes it off the Master List**: the person's record goes back to the photo it had before (never one that was rejected or sent back for a retake), or to no photo. The dialog says "Also taken off the master list." before you confirm.
 </Warning>
 
 ### Request Retake is not the same as Reject
@@ -75,7 +75,7 @@ You can reject a photo that is already approved. If that photo has reached the M
 
 Tick people in the list — or tick the box in the table's heading to select everyone shown. The actions appear in the heading:
 
-- **Approve** and **Reject** apply to the ticked people who have a photo to review
+- **Approve** applies to the ticked people with a photo waiting for review. **Reject** applies to those too, and to ticked people whose photo is already approved. Each shows how many people it will change
 - **Standardise** queues their photos for [standardising](/admin-guide/standardising-photos)
 - **Export** exports the ticked people — see [Exporting](/admin-guide/exporting)
 - **Upload links** sends, resends or cancels their [upload links](/admin-guide/self-service-photo-upload)
@@ -91,6 +91,7 @@ With it on:
 - A photo that **passes** your organisation's quality checks is approved as soon as its check comes back
 - A photo that is **flagged** or **rejected** by the checks still waits for you
 - If a photo can't be checked, it isn't approved — it waits for you
+- If the person has a newer photo waiting, the older one isn't approved. The newer one is approved if it passes; otherwise both wait for you
 
 <Frame caption="Settings → Review, with Auto-approve passing photos switched on and the organisation's quality checks shown below">
   <img src="/images/admin-guide/session-review-auto-approve.png" alt="Session Settings Review section showing the Auto-approve passing photos switch and a Quality checks row with a Change button" />
@@ -119,4 +120,4 @@ An approved photo is:
 
 ## Photos waiting on a Master List
 
-Photos added [straight to a Master List](/admin-guide/managing-master-lists#adding-photos-without-a-session) by an emailed upload link are reviewed on the list itself, not in a Session. See that page for how.
+Photos added [straight to a Master List](/admin-guide/managing-master-lists#adding-photos-without-a-session) and not yet approved — from an emailed upload link, a webcam capture with **Approve as taken** off, or a stopped upload — are reviewed on the list itself, not in a Session. See that page for how.

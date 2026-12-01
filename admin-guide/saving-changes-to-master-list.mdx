@@ -21,7 +21,7 @@ You choose these on the last step of [creating a Session](/admin-guide/creating-
 |---------|--------------|
 | **Automatically** (the default) | A photo goes to the person's Master List record when it is approved |
 | **Manually** | Approved photos wait until you send them |
-| **Never** | Photos stay in this Session |
+| **Never** | Photos stay in this Session, even for a person added to the list |
 
 <Warning>
 If the Session also has **Auto-approve passing photos** on, **Automatically** means a photo that passes the quality checks is approved *and* sent to the Master List with nobody looking at it. The setting says so: "Passing photos are sent unreviewed." Choose **Manually** if you want a person to look first.
@@ -42,7 +42,9 @@ With **Automatically**, CaptrID only sends what is safe to send without asking:
 - A changed value, when the Master List's value hasn't changed since the person was copied into the Session
 - A new person, when nobody on the list looks like the same person
 
-Anything else waits for your decision, as it would under **Manually**. In an [Enrolment](/admin-guide/data-sessions), a person's details are sent once they have been approved in the Session.
+Anything else waits for your decision, as it would under **Manually**.
+
+In an [Enrolment](/admin-guide/data-sessions), a person's details are offered and sent only once they've been approved in the Session — under **Automatically** and **Manually** alike.
 
 <Info>
 Switching a Session to **Automatically** also sends what was already waiting and safe to send.
@@ -50,7 +52,7 @@ Switching a Session to **Automatically** also sends what was already waiting and
 
 ### Who can choose
 
-Choosing **Automatically** is the same as sending updates, decided once. So only people who may update Master Lists can change these two settings: Organisation Admins, and Coordinators with the **Update Master Lists** permission (see [Organisation Settings](/admin-guide/organisation-settings#coordinator-permissions)). Everyone else sees the settings as text.
+Choosing **Automatically** is the same as sending updates, decided once. So only people who may update Master Lists can change these two settings: Organisation Admins, and Coordinators with the **Update Master Lists** permission (see [Organisation Settings](/admin-guide/organisation-settings#coordinator-permissions)). Everyone else sees the settings as text, and a Session they create takes the defaults — even from a [template](/admin-guide/session-templates) that sets something else.
 
 ## What a Master List accepts
 
@@ -75,6 +77,8 @@ When anything is waiting, the Session's **People** tab shows a line above the li
 2. Go through the people listed. For each change, choose **Use new value** or **Keep current value**. For a photo, the new photo and the one on the list are shown side by side: choose **Use new photo** or **Keep current photo**
 3. Click **Update master list**
 
+CaptrID then says what was sent. A value that changed on the Master List while you were looking isn't sent — check that person again.
+
 <Frame caption="Reviewing updates — each person's changes with the new value, the value on the list, and the choice to make">
   <img src="/images/admin-guide/session-updates-review.png" alt="Updates dialog listing people with changed fields, Use new value and Keep current value choices, a Changed in both places tag, and an Update master list button" />
 </Frame>
@@ -84,7 +88,7 @@ Changes that are safe to send are already set to the new value, so most of the t
 | What you see | What it means | What to do |
 |--------------|---------------|------------|
 | **Changed in both places** | The value changed in the Session *and* on the Master List since the person was copied | Choose which value to keep |
-| **Not on the list** | The person is in the Session but not on the Master List | **Add to the list**, or **Leave for now** |
+| **Not on the list** | The person is in the Session but not on the Master List | **Add to the list** (with their photo when Photos is **Automatically**), or **Leave for now** |
 | "Someone on the list looks like the same person" | A possible duplicate | Click **This is them** to update that person instead of adding a new one |
 
 The bar at the bottom counts what will be sent and what is still undecided. Anything you leave undecided stays waiting — you can come back to it.
@@ -129,7 +133,7 @@ Undo isn't offered, or is refused, when:
 - The field has been changed again since — undoing the older change would throw away the newer one
 - The change came from directory sync — the directory would set it again on the next sync
 - The change added the person to the list
-- The earlier photo is no longer stored
+- The earlier photo is no longer stored, or was rejected or sent back for a retake
 
 You need permission to edit the person to undo a change.
 
@@ -139,12 +143,14 @@ Undo works one change at a time. There is no single action that undoes everythin
 
 ## Rejecting a photo that is already on the Master List
 
-If you [reject a photo](/admin-guide/reviewing-photos#rejecting-a-photo) that was approved and has already reached the Master List, CaptrID takes it off the list as well. The person's record goes back to the photo it had before, or to no photo. The reject dialog tells you first: "Also taken off the master list."
+If you [reject a photo](/admin-guide/reviewing-photos#rejecting-a-photo) that the Master List already holds, CaptrID takes it off the list as well. The person's record goes back to the photo it had before this one first arrived — never one that was rejected or sent back — or to no photo. The reject dialog tells you first: "Also taken off the master list."
+
+**Request Retake** leaves the Master List alone.
 
 ## Good to know
 
 - **The same person in two Sessions.** Each Session has its own copy. For photos, the most recently approved photo is the one on the Master List. For details, the first Session to send a value wins; the second Session then sees the list's value as changed, so a different value shows as **Changed in both places** and waits for you — even under **Automatically**
-- **Unlinking discards what is waiting.** Unlinking a Session from its Master List, linking it to a different list, or deleting the Session discards updates that hadn't been sent. You're warned before it happens
+- **Unlinking, archiving or deleting discards what is waiting.** Unlinking a Session from its Master List, linking it to a different list, archiving it or deleting it means updates that hadn't been sent are never sent. You're warned before it happens
 - **Nothing emails you** when updates are waiting. Check the line on the Session's People tab, or **Updates waiting for the master list** on the [Dashboard](/admin-guide/dashboard)
 
 ## What's next?

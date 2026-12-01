@@ -75,6 +75,8 @@ A custom filter condition can be about:
 2. Choose the **ID column** — the column that is unique for each person
 3. Check the summary line. Rows with no ID, or repeating an ID, are left out and counted there
 
+With a template that has fields, only the columns that match its fields are copied. The summary line names the columns that aren't.
+
 ### Start empty
 
 If you start empty without a template, this step also asks for the Session's **Fields**. **ID**, **First name** and **Last name** are always there; add others by name and type (Text, Number, Email or Date) with **Add field**.
@@ -91,7 +93,7 @@ For a Master List that is synced from a directory, this switch isn't offered. Ne
 
 ### Review
 
-**Photo session** — **Auto-approve passing photos**. Off, every photo waits for you. On, a photo that passes your organisation's quality checks is approved as soon as it has been checked; flagged photos still wait for you. Read [automatic approval](/admin-guide/reviewing-photos#automatic-approval) before turning it on.
+**Photo session** — **Auto-approve passing photos**. Off, every photo waits for you. On, a photo that passes your organisation's quality checks is approved as soon as it has been checked; flagged photos still wait for you. Read [automatic approval](/admin-guide/reviewing-photos#automatic-approval) before turning it on. If your organisation's quality checks are off, there's no switch: every photo waits for you.
 
 **Enrolment** — how submitted details are reviewed:
 
@@ -103,12 +105,15 @@ For a Master List that is synced from a directory, this switch isn't offered. Ne
 
 ### Master list updates
 
-When the people came from a Master List, choose what this Session sends back to it. **Photos** and **Details** are set separately, each to **Automatically**, **Manually** or **Never**. New Sessions start with Photos on **Automatically** and Details on **Manually**.
+When the people came from a Master List, choose what this Session sends back to it, each to **Automatically**, **Manually** or **Never**. A Photo session sets **Photos** and **Details** separately; an Enrolment sets **Details** only. New Sessions start with Photos on **Automatically** and Details on **Manually**.
+
+- On a Master List that takes photos only, **Details** is shown as **Never**, with the reason, and isn't offered
+- With no Master List, the step says so. You can link one later in **Settings**
 
 These are explained in full in [Master List Updates](/admin-guide/saving-changes-to-master-list). You can change them later in the Session's **Settings**.
 
 <Info>
-Only people who are allowed to update Master Lists can choose these settings — Organisation Admins, and Coordinators with the **Update Master Lists** permission. Everyone else sees the settings as text, and the Session is created with Photos on Automatically and Details on Manually.
+Only people who are allowed to update Master Lists can choose these settings — Organisation Admins, and Coordinators with the **Update Master Lists** permission. Everyone else sees the settings as text, and the Session is created with Photos on Automatically and Details on Manually. A template's **Photos**, **Details** and **Auto-approve passing photos** settings aren't applied for them.
 </Info>
 
 The box at the bottom sums up what **Create** will make: how many people are copied in, whether staff can add people, and how many fields the Session has.
@@ -184,7 +189,7 @@ Settings are edited in place. Each change saves as you make it.
 | Section | What's there |
 |---------|--------------|
 | **Details** | Name, description and type. Click **Edit** to change the name or description |
-| **Staff** | **Staff can add people**, and **Assigned staff** |
+| **Staff** | **Staff can add people** (stated, not offered, on a synced Master List), and **Assigned staff** |
 | **Review** | For a Photo session: **Auto-approve passing photos** and your organisation's **Quality checks**. For an Enrolment: **Details review** |
 | **Master list updates** | **Photos**, **Details**, **Auto-add new list members**, what is **Waiting**, and the **Linked list**. If the Session has no Master List, the section is called **Master list** and offers **Link to a master list** and **Create master list** |
 | **Export** | **File names** for exported photos (Photo sessions, when your organisation allows exports) |
@@ -221,7 +226,7 @@ With **Auto-add new list members** on, a person who is added to the linked Maste
 | **Delete session** | Removes the Session and everyone in it. Not available once the Session has photos — archive it instead |
 
 <Warning>
-Deleting a Session, unlinking it from its Master List, or linking it to a different list discards any updates that were still waiting for the list. The confirmation tells you when that applies.
+Deleting a Session, unlinking it from its Master List, or linking it to a different list discards any updates that were still waiting for the list. Archiving it means they are never sent. The confirmation tells you when that applies.
 </Warning>
 
 ## Printing cards

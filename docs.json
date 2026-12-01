@@ -57,7 +57,7 @@
             ]
           },
           {
-            "group": "Syncing Data",
+            "group": "Updates & Automations",
             "pages": [
               "admin-guide/saving-changes-to-master-list",
               "admin-guide/automations"

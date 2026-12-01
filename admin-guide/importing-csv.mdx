@@ -35,27 +35,28 @@ Export your spreadsheet from Excel or Google Sheets using **File > Save As > CSV
 
 1. Go to **Master Lists** in the sidebar
 2. Open the Master List you want to import into (or create a new one first)
-3. On the **People** tab, click **Actions** → **Import from File**
-4. **Select your CSV file** — click **Select CSV File** to open the file picker and choose your `.csv` file
-5. **Map your columns** — CaptrID shows your CSV columns on the left and your Master List fields on the right:
-   - Columns with matching names are auto-mapped
-   - Manually map any unmatched columns
-   - Leave columns unmapped if you don't need that data
-6. **Map your UID field** — Select which CSV column corresponds to your Master List's UID field. This is required.
-7. **Preview the import** — Review the first few rows to confirm the mapping looks correct
-8. Click **Import**
+3. On the **People** tab, click **Actions** → **Import from File** (offered on lists that aren't synced from a directory)
+4. **Select your file** — click **Select CSV File** and choose your `.csv` or `.xlsx` file
+5. **Map your columns**:
+   - On a list that already has fields, columns are matched to fields by name
+   - Under **New Columns**, tick any you want added to the list
+   - Under **Unmapped Schema Fields**, use **Map CSV column** to fill a field from a column with a different name, or leave it — stored values are kept
+   - On a new, empty list, tick the columns to import under **Select Columns to Import**
+6. **The UID** — on a list that already has a UID field, the file must contain that column; it can't be remapped. On a new list, choose **Use a column from CSV** or **Auto-generate UID**
+7. **Review** — check the **New**, **Existing** and **Errors** counts. For people already on the list, choose **Update all**, **Skip all** or **Review individually**
+8. Click **Start Import**
 
 ### What happens during import
 
 - **New UIDs** → New people are created in the Master List
-- **Existing UIDs** → Existing people are updated with the new data (upsert behaviour)
-- **Validation errors** → Rows with issues (missing UID, invalid data types) are flagged and skipped
-- After import, you'll see a summary: how many were created, updated, and skipped
+- **Existing UIDs** → Existing people are updated if you chose **Update all**, or ticked them under **Review individually**. **Skip all**, the default, leaves them as they are
+- **Validation errors** → Rows with issues (missing UID, duplicate UID) are flagged and skipped
+- After import, you'll see a summary: how many were created, updated, skipped, and in error
 - The import is applied in one go. If it fails part way, nothing is imported — you won't be left with half a file on the list
 - Each change is recorded in the person's [change history](/admin-guide/saving-changes-to-master-list#change-history-and-undo) as an import
 
 <Info>
-Importing **updates existing records** if the UID already exists. It does not create duplicates. This makes it safe to re-import an updated spreadsheet.
+A UID that's already on the list is **matched, not duplicated**, so it's safe to re-import an updated spreadsheet. To bring those people's details up to date, choose **Update all** — the import skips them by default.
 </Info>
 
 ## Importing into a Session
@@ -68,8 +69,9 @@ You can bring people into a Session from a file in two ways.
 
 1. Open the Session
 2. On the **People** tab, click **Actions** → **Import from File**
-3. Follow the same mapping process as above
-4. The UID field used is the Session's ID field
+3. Click **Select CSV File** and choose your `.csv` or `.xlsx` file. Columns are matched to the Session's fields by name; other columns are ignored. The file must contain a column for the Session's ID field
+4. For people already in the Session, choose **Skip existing** or **Update existing**
+5. Click **Import [number] People**
 
 <Warning>
 Session imports are subject to your plan's **people limit**. If the import would exceed your limit, it will be blocked. Check your current usage in **Billing**.
@@ -89,11 +91,11 @@ If a file cannot be read at all, the import is rejected outright with an explana
 | "Duplicate UID" errors | Multiple rows have the same UID value | Remove duplicates from your CSV before importing |
 | Rows skipped with "missing UID" | Some rows have an empty UID column | Fill in the UID for every row, or remove rows without UIDs |
 | Column not appearing in mapping | Column header has leading/trailing spaces | Clean up your column headers in the spreadsheet |
-| Import seems to do nothing | All UIDs already exist with identical data | This is expected — no changes means no updates |
+| Import seems to do nothing | All UIDs already exist with identical data, or **Skip all** left existing people as they were | Identical data needs no update. Otherwise, re-import and choose **Update all** |
 
 ## Tips
 
 - **Start small** — Import 5-10 rows first to verify the mapping, then import the full file
 - **Keep your UID consistent** — Use the same ID format across all imports (e.g. always "STU001", not sometimes "stu001" or "1")
-- **Re-import safely** — You can re-import an updated CSV at any time. Existing records are updated, not duplicated.
+- **Re-import safely** — You can re-import an updated CSV at any time. Existing records are matched, not duplicated — choose **Update all** to update them.
 - **Back up first** — If you're importing into a Master List with existing data, consider exporting the current data first as a backup
