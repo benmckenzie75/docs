@@ -8,7 +8,7 @@ When a handover doc is written, the docs update should be part of the same workf
 | Docs Page | Product Source | Last Synced |
 |-----------|---------------|-------------|
 | `admin-guide/directory-sync.mdx` | Entra sync + `entra-photo-push` edge functions, `.claude/rules/module-directory-sync.md` | 2026-12-15 |
-| `admin-guide/google-workspace-sync.mdx` | `google-directory-*` + `google-photo-push` edge functions, `directory_sync_wizard_screen.dart` (Google profile), `docs/integrations/google-workspace-integration.md`, `docs/handovers/GOOGLE_WORKSPACE_HANDOVER.md` (PR #427) | 2026-12-14 |
+| `admin-guide/google-workspace-sync.mdx` | `google-directory-*` + `google-photo-push` edge functions, `directory_sync_wizard_screen.dart` (Google profile), `docs/integrations/google-workspace-integration.md`, `docs/handovers/GOOGLE_WORKSPACE_HANDOVER.md` (PR #427) | 2026-12-15 |
 | `admin-guide/airtable-sync.mdx` | Airtable wizard + webhooks, `.claude/rules/module-directory-sync.md`, `docs/integrations/airtable-integration.md` | 2026-12-01 |
 | `admin-guide/wonde-sync.mdx` | `wonde-sync` + `scheduled-wonde-sync` edge functions, `wonde_sync_wizard_screen.dart`, `docs/integrations/wonde-integration.md` | 2026-12-01 |
 | `admin-guide/axcelerate-sync.mdx` | `axcelerate-sync` + `axcelerate-push-photos` edge functions, `axcelerate_sync_wizard_screen.dart`, `docs/integrations/axcelerate-integration.md` | 2026-08-24 |

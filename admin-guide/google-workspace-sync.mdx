@@ -18,7 +18,7 @@ You'll need:
 | Requirement | Detail |
 |-------------|--------|
 | **Google Workspace** | Any edition, including Google Workspace for Education |
-| **A Workspace administrator** | Someone who can sign in to Google with an administrator account that can read users and groups |
+| **A Workspace super admin** | Someone who can sign in to Google with a super admin account, which can read users and groups |
 
 There's nothing to set up in the Google Admin console: no API keys, no client secrets and no domain-wide delegation. The administrator signs in with Google and approves CaptrID on Google's own screen.
 
@@ -30,9 +30,12 @@ There's nothing to set up in the Google Admin console: no API keys, no client se
 
 1. Go to **Directory Integrations** in the sidebar (under **Data**)
 2. Click **Add Connection** and choose **Google Workspace**
-3. Google's sign-in page opens in the same tab. Choose your **Workspace administrator** account
-4. Review the permissions on Google's screen and click **Allow**. Leave every permission ticked: the connection is refused if one is missing
-5. You're returned to **Directory Integrations**, where the new connection shows **Connected** and **Signed in as** with the administrator's email address
+3. CaptrID tells you what it will ask for. Click **Continue to Google**
+4. Google's sign-in page opens in the same tab. Choose your **Workspace super admin** account
+5. Review the permissions on Google's screen and click **Allow**. Leave every permission ticked: the connection is refused if one is missing
+6. You're returned to **Directory Integrations**, where the new connection shows **Connected**, your domain, and **Signed in as** with the administrator's email address
+
+If you go back or cancel on Google's page, you return to **Directory Integrations** and nothing changes. To check a connection at any time, open its menu and choose **Test Connection**.
 
 <Frame caption="Choosing Google Workspace in the Add Connection dialog">
   <img src="/images/admin-guide/google-workspace-add-connection.png" alt="Add Connection dialog listing directory providers, with Google Workspace described as 'A Workspace administrator signs in with Google'" />
@@ -46,8 +49,10 @@ There's nothing to set up in the Google Admin console: no API keys, no client se
 
 1. Open the Master List (create it first if needed)
 2. Go to the **Sync** tab
-3. Choose **Google Workspace**, or click **Configure Sync** if the list already syncs
+3. Choose **Google Workspace**
 4. Select your connection and follow the wizard steps below
+
+To change a sync later, click **Edit** on the list's **Configuration** card.
 
 ## Step 3: Choose who to sync
 
@@ -62,9 +67,13 @@ When you choose groups, search for them and add as many as you need. CaptrID sho
 **Groups inside groups are included.** If your "Whole School" group contains the "All Students" and "All Staff" groups, syncing "Whole School" brings in everyone in both, at every level. Members from outside your organisation's domain aren't directory users and don't sync.
 </Info>
 
+### Suspended and archived accounts
+
+Suspended and archived Google accounts sync as **active people** unless a filter leaves them out, and that includes suspended members of a group. The wizard offers a filter for this: click **Apply recommended filter**. Choose **Sync them anyway** if you want them on the list.
+
 ### Filters
 
-Filters narrow the sync further. Common ones for schools:
+Filters narrow the sync further. Click **Add condition set** to start one. Common ones for schools:
 
 | To sync | Filter |
 |---|---|
@@ -76,6 +85,12 @@ Filters narrow the sync further. Common ones for schools:
 <Tip>
 **Org units are a filter, not a picker.** Type the path as it appears in the Google Admin console, starting with `/`. "Starts with `/Students`" also includes `/Students/Year 7`, `/Students/Year 8` and so on.
 </Tip>
+
+**People to sync** shows how many people your choices keep, and updates as you change them. CaptrID warns you before you save filters that match nobody, or that would take most people off the list.
+
+### Schedule
+
+Choose how often the sync runs: every hour, 6, 12 or 24 hours, or **Manual only**. It starts at every 24 hours, which is plenty for most schools.
 
 <Frame caption="The Scope & Filters step with groups chosen and an Org Unit Path filter">
   <img src="/images/admin-guide/google-workspace-scope-filters.png" alt="Sync wizard Scope & Filters step showing two selected Google groups with member counts and a filter where Org Unit Path starts with /Students" />
@@ -124,6 +139,10 @@ Choose the UID carefully. It's used to match people on every sync. If a person's
 3. Wait for the sync to finish (usually under a minute)
 4. Review the result: people created, updated and deactivated, how many were left out by your filters, and any errors
 
+### See who was left out
+
+If your filters left people out, click **See who was left out** on the **Sync** tab. CaptrID reads your Google directory and lists each person with the filter they don't match, for example "Suspended: true (filter: is false)". Search by name or email to find someone. CaptrID doesn't store these people.
+
 ## Keeping the list up to date
 
 ### Manual sync
@@ -132,13 +151,13 @@ Click **Sync Now** on the **Sync** tab whenever you want the latest from Google.
 
 ### Scheduled sync
 
-Turn on a schedule so CaptrID syncs automatically. Set or change the interval in the **Schedule** section of the **Sync** card. Daily is plenty for most schools; during enrolment weeks you might want it more often.
+The schedule you chose in the wizard keeps the list current on its own. Change it in the **Schedule** section of the **Sync** tab, for example to sync more often during enrolment weeks. A list with no schedule says **manual only** on the **Master Lists** page.
 
 ### Large removals are held for review
 
-If a sync would remove most of the list (more than half of it, or everyone), CaptrID removes **nobody** and the **Sync** tab shows **Removals held for review**, with how many people would go.
+If a sync would remove most of the list (more than half of it, or everyone), CaptrID removes **nobody** and shows **Removals held for review** on the list, the **Master Lists** page and your Home page. The list's **Sync** tab says how many people would go, and whether your own filters are the cause.
 
-This protects you from a mistake such as an emptied group, a mistyped org unit, or a permission that was taken away. Check the groups and filters first. If the removals are expected (for example, last year's students have all left), click **Apply removals**.
+This protects you from a mistake such as an emptied group, a mistyped org unit, or a permission that was taken away. Check the groups and filters first. If the removals are expected (for example, last year's students have all left), click **Apply removals**. CaptrID names the people who would become inactive before you confirm.
 
 ## Sync results
 
@@ -178,7 +197,7 @@ Photo write-back is off until an **organisation admin** switches it on:
 1. Go to **Directory Integrations** and find your Google Workspace connection
 2. Under **Photos to Google Workspace**, click **Grant permission in Google**. Google asks the administrator to let CaptrID change user photos, then returns you to CaptrID
 3. Confirm **Send photos to Google Workspace?**
-4. On each Master List that should send photos, open the **Sync** tab and switch on **Send this list's photos**
+4. On each Master List that should send photos, open the **Sync** tab and switch on **Send this list's photos**. CaptrID tells you how many photos are waiting to be sent
 
 For each list, choose what happens to people who **already have a Google photo**:
 
@@ -212,7 +231,8 @@ You can still:
 |---|---|---|
 | Use a different administrator account | Connection menu → **Reconnect**, sign in as the other administrator | Lists keep their settings and carry on syncing |
 | Rename the connection | Connection menu → **Rename** | Nothing else changes |
-| Pause syncing from Google | Connection menu → **Disconnect** | Lists stop syncing; their people and settings stay. **Reconnect** picks up where you left off |
+| Check the connection works | Connection menu → **Test Connection** | CaptrID reads your users and groups. Nothing changes |
+| Pause syncing from Google | Connection menu → **Disconnect** | CaptrID names the lists that stop syncing. Photo sending stops too. People and settings stay. **Reconnect** picks up where you left off |
 | Remove the connection | Connection menu → **Delete** | Refused while any Master List still syncs from it, and CaptrID names those lists. Disconnect them from the lists first |
 
 To stop a single Master List syncing, open it → **Sync** tab → **Disconnect**. Its people stay, and previously locked fields become editable.
@@ -224,7 +244,9 @@ To stop a single Master List syncing, open it → **Sync** tab → **Disconnect*
 | The connection was refused after signing in | The account isn't a Workspace administrator, or a permission was unticked on Google's screen | Click **Add Connection** again, sign in as a Workspace administrator and leave every permission ticked |
 | **Reconnect needed** on the connection | Access was removed in Google, or the administrator who connected lost admin rights | Click **Reconnect** and sign in as a current Workspace administrator |
 | Groups don't load in the wizard | The connection can't read groups | Reconnect as an administrator and allow every permission |
-| Someone is missing from the list | They're outside the chosen groups, filtered out (suspended, archived, another org unit), or not yet synced | Check their groups and org unit in the Google Admin console, then **Sync Now** |
+| Someone is missing from the list | They're filtered out (suspended, archived, another org unit), outside the chosen groups, or not yet synced | Click **See who was left out** on the **Sync** tab. If they aren't there, check their groups in the Google Admin console, then **Sync Now** |
+| Someone suspended in Google is still active on the list | The list has no filter for suspended accounts | Click **Edit** on the **Configuration** card, apply the recommended filter, then **Sync Now** |
+| There's no **Sync Now** button | Your role can view the list but not manage it | Ask an organisation admin to sync it, or to give coordinators the Manage Master Lists permission |
 | A sync says **0 people** after filters | The filters exclude everyone, e.g. a mistyped org unit path | Check the filter values against the Google Admin console. Org unit paths start with `/` |
 | **Removals held for review** | The sync would remove more than half the list | Check groups and filters. If it's expected, click **Apply removals** |
 | Sync creates duplicates | The UID changed, e.g. someone's email address changed with Primary Email as the UID | Use Employee / Student ID as the UID where your school fills it in |
