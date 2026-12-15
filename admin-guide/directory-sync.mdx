@@ -51,7 +51,7 @@ The first three are the configuration we test against and the one support will a
 </Info>
 
 <Tip>
-Ask your IT administrator to create the app registration and grant the required permissions. They'll need to provide you with the Tenant ID, Clieon and grant the required permissions. They'll need to provide you with the Tenant ID, Client ID, and Client Secret.
+Ask your IT administrator to create the app registration and grant the required permissions. They'll need to provide you with the Tenant ID, Client ID, and Client Secret.
 </Tip>
 
 ### Creating the client secret
@@ -102,37 +102,30 @@ Your credentials are stored securely and encrypted. You can test, edit, or remov
 
 ## Step 2: Configure sync on a Master List
 
-You can configure directory sync when creating a new Master List or on an existing one:
-
-### During list creation
-
-1. Click **Create Master List**
-2. Choose **Directory (Microsoft Entra ID)** as your source
-3. Select your connection from the dropdown
-4. Continue through the wizard (group selection, field mapping)
-
-### On an existing list
+Sync is set up from the list itself, so create the Master List first if you don't have one.
 
 1. Open your Master List
 2. Go to the **Sync** tab
-3. Click **Configure Sync**
-4. Follow the wizard steps below
+3. Choose **Microsoft Entra ID**
+4. Select your connection and follow the wizard steps below
+
+To change a sync later, click **Edit** on the list's **Configuration** card.
 
 ## Step 3: Set the scope
 
 Choose which people to sync from your tenant:
 
 - **All users** — sync everyone in your Entra tenant
-- **Specific group** — sync only members of one security group (e.g. "Teaching Staff", "Year 7 Students")
+- **Specific groups** — sync only members of one or more groups (e.g. "Teaching Staff", "Year 7 Students")
 
-When you choose **Specific group**, search for the group — CaptrID shows the member count next to each so you can verify you've picked the right one.
+When you choose **Specific groups**, search for each group and add as many as you need. CaptrID shows each group's member count so you can check you've picked the right ones. Members of groups inside a selected group are included.
 
-<Frame caption="The Scope & Filters step with an All users / Specific group toggle and a searchable list of Entra security groups with member counts">
-  <img src="/images/admin-guide/directory-scope-filters.png" alt="Directory sync scope step showing All users versus Specific group options and a list of Entra groups with member counts" />
+<Frame caption="The Scope & Filters step with an All users / Specific groups choice and a searchable list of Entra security groups with member counts">
+  <img src="/images/admin-guide/directory-scope-filters.png" alt="Directory sync scope step showing All users versus Specific groups options and a list of Entra groups with member counts" />
 </Frame>
 
 <Tip>
-Scoping to a group is recommended for most organisations. It keeps your Master List focused and syncs faster than pulling the entire directory.
+Scoping to groups is recommended for most organisations. It keeps your Master List focused and syncs faster than pulling the entire directory.
 </Tip>
 
 ## Step 4: Map fields
@@ -261,6 +254,44 @@ It is worth knowing, because otherwise "Always" looks broken on exactly the peop
 
 Photos approved in a Session reach the Master List separately, according to the Session's settings — see [Master List Updates](/admin-guide/saving-changes-to-master-list).
 
+## Sending photos to Microsoft Entra
+
+Optionally, CaptrID can set each person's **Microsoft 365 profile photo** to their approved CaptrID photo, so the photo taken for their ID card also appears in Outlook, Teams and SharePoint. Microsoft 365 apps can take up to a day to show a new photo.
+
+It's off until an **organisation admin** switches it on, and it needs one more permission on your app registration than syncing does.
+
+### Switch it on
+
+1. In the Microsoft Entra admin centre, open **App registrations** and select the app CaptrID uses
+2. Open **API permissions** → **Add a permission** → **Microsoft Graph** → **Application permissions**, and add `ProfilePhoto.ReadWrite.All`
+3. Click **Grant admin consent**
+4. In CaptrID, go to **Directory Integrations** and find your Entra connection. Switch on **Photos to Microsoft Entra** and confirm. **Check access** tells you whether the permission is in place
+5. On each Master List that should send photos, open the **Sync** tab and switch on **Send this list's photos**
+
+Each list is switched on separately, so you can send staff photos and leave students' out.
+
+### People who already have an Entra photo
+
+Choose this when you switch a list on. You can change it later.
+
+| Option | What happens |
+|---|---|
+| **Keep their Entra photo** *(default)* | Only people with no photo in Entra, or one CaptrID sent, get their CaptrID photo |
+| **Replace with CaptrID photo** | Everyone gets their CaptrID photo. Entra keeps no copy of the photo replaced |
+
+### Good to know
+
+- Photos are sent when a CaptrID photo changes (about two minutes later), not on the sync schedule. **Send photos now** sends the photos already in CaptrID
+- Only photos taken or uploaded in CaptrID are sent, never one that came from Entra
+- If someone changes a photo in Entra after CaptrID sent it, CaptrID leaves it alone (on **Keep**)
+- For one person, open their page: switch off **Send this person's photo** to opt them out, or use **Send now** to send theirs straight away, replacing whatever Entra has
+
+<Warning>
+**A photo sent to Entra stays there** if it's later removed or erased in CaptrID. To take it out of Microsoft 365, an organisation admin uses **Remove from Entra** on the person's page. Do this *before* erasing the person.
+</Warning>
+
+If Microsoft refuses a photo change (for example, the permission was withdrawn), sending pauses and the connection says why. Fix it in Entra, then click **Check access** to start again.
+
 ## Editing synced people
 
 People synced from a directory have their **directory-managed fields locked** in the Master List. This prevents manual edits from being overwritten on the next sync.
@@ -297,4 +328,6 @@ To stop syncing a Master List from the directory:
 | People not appearing after sync | Wrong group selected, or people not in the scoped group | Check the group membership in Entra, then run **Sync Now**. |
 | A custom attribute is missing from the field list | The app registration lacks `Directory.Read.All`, so CaptrID could not discover your directory extension attributes. The connection test still passes, which is why this is easy to miss | Add `Directory.Read.All` as an **Application** permission, grant admin consent, then re-run **Test Connection** |
 | Photos not importing | The person has no profile photo set in Entra | Confirm the photo exists on the Entra user; people without one can be given a photo in a Session, or [straight from the Master List](/admin-guide/managing-master-lists#adding-photos-without-a-session). |
+| Photos to Entra paused | Microsoft refused the change, usually because `ProfilePhoto.ReadWrite.All` is missing or lost its admin consent | Fix the permission in Entra, then click **Check access** on the connection |
+| Nothing was sent, and people "kept their Entra photo" | They already had a photo in Entra, and the list is set to keep those | Choose **Replace with CaptrID photo** on the list's **Sync** tab |
 | "0 users found" in group | Group has no members, or permissions don't cover that group | Verify group membership in Entra and that the app has `GroupMember.Read.All` permission. |
