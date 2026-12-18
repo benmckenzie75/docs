@@ -175,7 +175,7 @@ This protects you from a mistake such as an emptied group, a mistyped org unit, 
 | Person's details changed | Updates the mapped fields |
 | Person left your groups, filters or directory | Deactivates them in your Master List |
 | Person suspended in Google, and you filter out suspended accounts | Deactivates them; they come back when they're unsuspended |
-| Person already on the list (same UID) | Updates their details, no duplicate |
+| Person already on the list (same Google account, or same UID) | Updates their details, no duplicate |
 
 <Info>
 Directory sync never deletes people. It **deactivates** them. Switch the status filter to "Inactive" to see them, and reactivate them if needed.
@@ -255,5 +255,5 @@ To stop a single Master List syncing, open it → **Sync** tab → **Disconnect*
 | There's no **Sync Now** button | Your role can view the list but not manage it | Ask an organisation admin to sync it, or to give coordinators the Manage Master Lists permission |
 | A sync says **0 people** after filters | The filters exclude everyone, e.g. a mistyped org unit path | Check the filter values against the Google Admin console. Org unit paths start with `/` |
 | **Removals held for review** | The sync would remove more than half the list | Check groups and filters. If it's expected, click **Apply removals** |
-| Sync creates duplicates | The UID changed, e.g. someone's email address changed with Primary Email as the UID | Use Employee / Student ID as the UID where your school fills it in |
+| Someone appears twice | Their Google account was deleted and recreated with a different UID (with Primary Email as the UID, a new email address), or they were added to the list by hand under another UID | Check the list's **Duplicates** tab. Using Employee / Student ID as the UID means a recreated account with the same ID is recognised as the same person |
 | Photos to Google paused | Google refused, often because the photo permission was removed | Fix it in Google, then click **Check access** on the connection |

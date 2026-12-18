@@ -222,7 +222,7 @@ After each sync, the **Sync** tab shows:
 | New person in directory | Creates a new person in your Master List |
 | Person's data changed | Updates the mapped fields |
 | Person removed from group/directory | Deactivates them in your Master List (on full sync) |
-| Person already exists (matching UID) | Updates their data, doesn't create a duplicate |
+| Person already exists (same Entra account, or matching UID) | Updates their data, doesn't create a duplicate |
 
 <Info>
 Directory sync never deletes people permanently — it **deactivates** them. You can still see deactivated people by switching the status filter to "Inactive", and reactivate them if needed.
@@ -324,7 +324,7 @@ To stop syncing a Master List from the directory:
 | Test succeeds but finds **0 users and 0 groups** | Permissions are Delegated rather than Application, or admin consent was never granted | Set all three to **Application** type, click **Grant admin consent**, then test again |
 | Sync stopped working after months of running fine | The client secret expired | Create a new secret in the app registration and update it in CaptrID. Nothing else needs changing |
 | "Connection failed" on test | Invalid credentials or missing permissions | Verify Tenant ID, Client ID, and Client Secret. Check API permissions are admin-consented. |
-| Sync creates duplicates | UID field mismatch between syncs | Ensure the UID mapping hasn't changed. Use a stable field like `employeeId`. |
+| Someone appears twice | Their Entra account was deleted and recreated with a different UID, or they were added to the list by hand under another UID | Check the list's **Duplicates** tab. A stable UID such as `employeeId` means a recreated account with the same ID is recognised as the same person |
 | People not appearing after sync | Wrong group selected, or people not in the scoped group | Check the group membership in Entra, then run **Sync Now**. |
 | A custom attribute is missing from the field list | The app registration lacks `Directory.Read.All`, so CaptrID could not discover your directory extension attributes. The connection test still passes, which is why this is easy to miss | Add `Directory.Read.All` as an **Application** permission, grant admin consent, then re-run **Test Connection** |
 | Photos not importing | The person has no profile photo set in Entra | Confirm the photo exists on the Entra user; people without one can be given a photo in a Session, or [straight from the Master List](/admin-guide/managing-master-lists#adding-photos-without-a-session). |
