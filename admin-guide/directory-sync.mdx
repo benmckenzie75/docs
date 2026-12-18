@@ -106,7 +106,7 @@ Sync is set up from the list itself, so create the Master List first if you don'
 
 1. Open your Master List
 2. Go to the **Sync** tab
-3. Choose **Microsoft Entra ID**
+3. On the **Microsoft Entra ID** card, click **Set Up Sync**
 4. Select your connection and follow the wizard steps below
 
 To change a sync later, click **Edit** on the list's **Configuration** card.
@@ -168,7 +168,7 @@ Both appear under **Extension Attributes** in the mapping wizard once they are v
 </Frame>
 
 <Warning>
-Choose your UID field carefully — it should be a stable, unique identifier like `employeeId` or `mail`. This field is used to match people on every subsequent sync. If someone's UID changes in the directory, they'll appear as a new person in CaptrID.
+Choose your UID field carefully — it should be a stable, unique identifier like `employeeId` or `mail`. CaptrID recognises each person by their Entra account, not by the UID, so if someone's UID changes in Entra, the next sync updates the same person and their UID changes to the new value. Anything that shows the old UID, such as a printed card, still shows it until it's reissued.
 </Warning>
 
 ## Step 5: Run the first sync

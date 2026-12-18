@@ -35,10 +35,14 @@ There's nothing to set up in the Google Admin console: no API keys, no client se
 5. Review the permissions on Google's screen and click **Allow**. Leave every permission ticked: the connection is refused if one is missing
 6. You're returned to **Directory Integrations**, where the new connection shows **Connected**, your domain, and **Signed in as** with the administrator's email address
 
+<Note>
+**"Google hasn't verified this app."** Google is still reviewing CaptrID, and until it finishes, Google shows this screen before the permissions. Click **Advanced**, then the link to continue to CaptrID. The permissions and the connection are the same either way.
+</Note>
+
 If you go back or cancel on Google's page, you return to **Directory Integrations** and nothing changes. To check a connection at any time, open its menu and choose **Test Connection**.
 
 <Frame caption="Choosing Google Workspace in the Add Connection dialog">
-  <img src="/images/admin-guide/google-workspace-add-connection.png" alt="Add Connection dialog listing directory providers, with Google Workspace described as 'A Workspace administrator signs in with Google'" />
+  <img src="/images/admin-guide/google-workspace-add-connection.png" alt="Add a connection dialog listing directory providers, with Google Workspace described as 'Sync users and groups. A super admin signs in.'" />
 </Frame>
 
 <Warning>
@@ -49,10 +53,10 @@ If you go back or cancel on Google's page, you return to **Directory Integration
 
 1. Open the Master List (create it first if needed)
 2. Go to the **Sync** tab
-3. Choose **Google Workspace**
+3. On the **Google Workspace** card, click **Set Up Sync**
 4. Select your connection and follow the wizard steps below
 
-To change a sync later, click **Edit** on the list's **Configuration** card.
+To change a sync later, click **Edit** on the list's **Configuration** card. To change the field mappings, click **Edit** on **Field Mappings**.
 
 ## Step 3: Choose who to sync
 
@@ -92,8 +96,8 @@ Filters narrow the sync further. Click **Add condition set** to start one. Commo
 
 Choose how often the sync runs: every hour, 6, 12 or 24 hours, or **Manual only**. It starts at every 24 hours, which is plenty for most schools.
 
-<Frame caption="The Scope & Filters step with groups chosen and an Org Unit Path filter">
-  <img src="/images/admin-guide/google-workspace-scope-filters.png" alt="Sync wizard Scope & Filters step showing two selected Google groups with member counts and a filter where Org Unit Path starts with /Students" />
+<Frame caption="The Scope & Filters step with two groups chosen and the recommended filter applied">
+  <img src="/images/admin-guide/google-workspace-scope-filters.png" alt="Sync wizard Scope & Filters step showing two selected Google groups with member counts, the filter conditions Suspended is false and Archived is false, and People to sync: 17 of 18" />
 </Frame>
 
 ## Step 4: Map fields
@@ -122,14 +126,16 @@ Every person needs a **UID**, the value CaptrID uses to recognise them on every 
 | UID | When to use it |
 |---|---|
 | **Employee / Student ID** | Best choice if your school fills it in (Google Admin console → user → **Employee information** → **Employee ID**). It doesn't change when someone's name or email does |
-| **Primary Email** | Works when every person has one and the ID field is empty. If someone's email address changes, they appear as a new person |
+| **Primary Email** | Works when every person has one and the ID field is empty. If someone's email address changes, their UID changes with it |
 
-<Warning>
-Choose the UID carefully. It's used to match people on every sync. If a person's UID changes in Google, they'll appear as a new person in CaptrID.
-</Warning>
+Choose the UID in the **Identifier** box at the top of the step, and give it a **Label** (for example "Student ID").
+
+<Note>
+CaptrID recognises each person by their Google account, not by the UID. If someone's ID or email address changes in Google, the next sync updates the same person, and their UID changes to the new value. Anything that shows the old UID, such as a printed card, still shows it until it's reissued.
+</Note>
 
 <Frame caption="Mapping Google Workspace fields to Master List fields, with sample values">
-  <img src="/images/admin-guide/google-workspace-field-mapping.png" alt="Field mapping step listing Google fields such as Employee / Student ID, First Name and Primary Email, each mapped to a Master List field with a sample value" />
+  <img src="/images/admin-guide/google-workspace-field-mapping.png" alt="Configure Field Mappings step with Employee / Student ID chosen as the identifier and labelled Student ID, and Google fields such as First Name, Full Name and Last Name each mapped to a Master List field with a sample value" />
 </Frame>
 
 ## Step 5: Run the first sync
