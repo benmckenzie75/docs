@@ -23,7 +23,8 @@ When a handover doc is written, the docs update should be part of the same workf
 | `admin-guide/plans-and-limits.mdx` | `admin/lib/pricing_config.dart`, `docs/strategy/PRICING_AND_GTM.md` | 2026-12-01 |
 | `admin-guide/bulk-photo-upload.mdx` | Bulk upload service, `docs/handovers/BULK_PHOTO_UPLOAD_HANDOVER.md` | 2026-12-01 |
 | `admin-guide/reviewing-photos.mdx` | Submissions service, approval RPC, quality-gate verdicts | 2026-12-01 |
-| `admin-guide/photo-day.mdx` | `photo_day_screen.dart`, `capture_core` guidance, `docs/features/FEAT_MOBILE_CAPTURE_GUIDANCE.md` | 2026-12-01 |
+| `admin-guide/photo-day.mdx` | `photo_day_screen.dart`, `capture_core` guidance, `docs/features/FEAT_MOBILE_CAPTURE_GUIDANCE.md` | 2026-12-19 |
+| `capturer-guide/capturing-photos.mdx` | Capture app (`mobile/lib/screens/`: `camera_capture_screen.dart`, `photo_capture_screen.dart`, `photo_crop_screen.dart`, `person_selection_screen.dart`, `home_screen.dart`, `settings_screen.dart`), `mobile/lib/widgets/app_lock_gate.dart`, `CHANGELOG.md` § `mobile/1.1.0` (PR #402). Describes app 1.1.0+11 | 2026-12-19 |
 | `admin-guide/standardising-photos.mdx` | `standardise-submission` + `queue-standardise-jobs` edge functions, `capture-quality-engine/`, `docs/features/FEAT_CAPTURE_QUALITY_ENGINE.md` | 2026-12-01 |
 | `admin-guide/saving-changes-to-master-list.mdx` | Master list updates engine (`get_session_master_updates`, `apply_session_master_updates`), change history, `.claude/rules/module-sessions.md` § Master List Updates | 2026-12-01 |
 | `admin-guide/creating-a-session.mdx` | Capture creation flow (`capture_create_screen.dart`, `models/capture_draft.dart`), `screens/session_detail/`, `.claude/rules/module-sessions.md` | 2026-12-01 |

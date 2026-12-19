@@ -21,7 +21,7 @@ Capture Photos runs entirely in your browser. You'll need a webcam (a laptop's b
 Grant camera access when the browser asks.
 
 <Frame caption="The Capture Photos screen, with the list of people on the left and the live viewfinder in the centre">
-  <img src="/images/admin-guide/capture-photos-overview.png" alt="Capture photos screen showing a list of people on the left and a live webcam viewfinder with a head-and-shoulders outline guide in the centre" />
+  <img src="/images/admin-guide/capture-photos-overview.png" alt="Capture photos screen showing a list of people on the left and a live webcam viewfinder with a framing guide in the centre" />
 </Frame>
 
 ## Working through the list
@@ -32,7 +32,7 @@ After each capture the list refreshes, so you can watch the "done" count climb a
 
 ## Framing
 
-The viewfinder draws a head-and-shoulders outline measured from real ID photos — ask the person to fit their head to the outline with their eyes on the dashed line. With **AI capture assist** on, the framing picker in the toolbar offers three presets:
+The viewfinder draws one thin oval for the head, with nothing across the face. Ask the person to fit their head inside it. With **AI capture assist** on, the framing picker in the toolbar offers three presets:
 
 | Preset | Use for |
 |---|---|
@@ -40,18 +40,22 @@ The viewfinder draws a head-and-shoulders outline measured from real ID photos �
 | **Head & shoulders** | Standard ID card photo (the default) |
 | **Half body** | More distant framing with upper body visible |
 
-The picker opens on your organisation's configured framing default, and the outline matches what the server will produce — so a photo framed to the guide needs little or no cropping later.
+The picker opens on your organisation's configured framing default, and the guide matches what the server will produce — so a photo framed to the guide needs little or no cropping later.
+
+<Info>
+The guide was a head-and-shoulders outline with a dashed eye line until December 2026. It's now a single oval, because the outline never fitted everyone's hair or shoulders and no check reads the shoulders. The CaptrID mobile app uses the same oval.
+</Info>
 
 ## Live capture guidance
 
-When your organisation has **AI capture assist** switched on (see [Organisation Settings](/admin-guide/organisation-settings)), Capture Photos adds live guidance on top of the outline:
+When your organisation has **AI capture assist** switched on (see [Organisation Settings](/admin-guide/organisation-settings)), Capture Photos adds live guidance:
 
-- A row of live checks — **Distance, Centred, Level, Facing, Eyes, Gaze** — each ticking green as the person aligns.
-- One instruction at a time beneath the viewfinder ("Move back", "Straighten your head", "Look at the camera"), always the most important fix first.
-- The outline turns green when every check passes.
+- The oval changes colour: **white** with nobody in view, **amber** while something needs fixing, **green** when the photo is ready.
+- One instruction at a time in the strip beneath the viewfinder ("Move back", "Straighten your head", "Look at the camera"), always the most important fix first.
+- A row of live checks — **Distance, Centred, Level, Facing, Eyes, Gaze** — each ticking green as the person aligns. A check that needs fixing shows in amber.
 
 <Info>
-Guidance runs entirely on your device, in the browser. No image or video ever leaves the computer for guidance — face detection is used only to advise on framing, never to identify anyone. With AI capture assist switched off, Capture Photos shows the static framing guide and skips detection altogether.
+Guidance runs entirely on your device, in the browser. No image or video ever leaves the computer for guidance — face detection is used only to advise on framing, never to identify anyone. With AI capture assist switched off, Capture Photos shows the oval in white with the note "Manual framing", and skips detection altogether.
 </Info>
 
 ## Capturing
