@@ -59,16 +59,16 @@ One setting for the whole organisation — it applies to every Session. A Photo 
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Face-detection assist** | **Off** | The master switch for all face detection: live framing guidance in [Capture Photos](/admin-guide/photo-day), face-based quality checks, and eyes-open detection |
+| **Face-detection assist** | **Off** | The master switch for all face detection: live framing guidance in [Capture Photos](/admin-guide/photo-day), face-based quality checks, eyes-open detection, and the automatic crop when a photo is standardised |
 | **Strictness** | Basic | **Off — no checks**, **Basic — sharpness, exposure, resolution**, **Standard — Basic + face checks** or **Strict (ICAO) — passport-grade**. Face checks run only with Face-detection assist on |
 
 <Info>
-Face-detection assist is **off by default** — a new organisation never scans faces without opting in. When it's on, detection runs on-device (in the browser or on the phone) purely to advise on framing and quality; no facial data is ever stored, transmitted, or used to identify anyone. When it's off, the quality checks run no face checks — only the non-biometric ones.
+Face-detection assist is **off by default** — a new organisation never scans faces without opting in. When it's on, detection runs on-device (in the browser or on the phone) purely to advise on framing and quality; no facial data is ever stored, transmitted, or used to identify anyone. When it's off, no face detection runs anywhere: the quality checks run only the non-biometric ones, and standardised photos keep their own framing.
 </Info>
 
 ### Auto-standardise
 
-Automatically standardise each photo — background replaced, framing cropped, gentle correction applied — using the defaults you set here. See [Photo Quality & Standardisation](/admin-guide/standardising-photos).
+Automatically standardise each photo — background replaced, framing cropped, gentle correction applied — using the defaults you set here. The framing crop needs Face-detection assist: with it off, **Standardise framing** shows **No automatic crop**, and your saved choice applies again once assist is on. See [Photo Quality & Standardisation](/admin-guide/standardising-photos).
 
 | Setting | Description |
 |---------|-------------|
