@@ -48,6 +48,10 @@ Only **one photo per person** can be approved at a time. If you approve a new ph
 
 Each photo is checked automatically a few seconds after it arrives, and the result shows in the **Photo check** column: **Pass**, **Flag** or **Reject**. Where your organisation's checks include face checks, a score is shown as well. Use it to triage — a flagged photo deserves a closer look, but the decision is yours. See [Photo Quality & Standardisation](/admin-guide/standardising-photos) for what the checks cover.
 
+- **Not checked** (grey) means your organisation's quality checks are off, so nothing was checked. Switch them on in [Organisation Settings](/admin-guide/organisation-settings).
+- **No result yet?** If a check can't run (the checker is briefly unavailable, say), CaptrID tries again: up to three times, five minutes apart, while the photo is less than a day old.
+- **Cropping or restoring a photo re-checks it.** The old result disappears and the new one arrives a few seconds later. Restoring the original brings back the original's result.
+
 ## Rejecting a photo
 
 1. Click **Reject**
@@ -91,6 +95,7 @@ With it on:
 - A photo that **passes** your organisation's quality checks is approved as soon as its check comes back
 - A photo that is **flagged** or **rejected** by the checks still waits for you
 - If a photo can't be checked, it isn't approved — it waits for you
+- A result that follows a **crop** or a **restore** never approves the photo. Once you've edited a photo, approving it is your call
 - If the person has a newer photo waiting, the older one isn't approved. The newer one is approved if it passes; otherwise both wait for you
 
 <Frame caption="Settings → Review, with Auto-approve passing photos switched on and the organisation's quality checks shown below">
