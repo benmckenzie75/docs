@@ -16,7 +16,7 @@ Both run on CaptrID's image engine in Australia (`australia-southeast1`). Photos
 
 Each submission receives a quality verdict: a score plus any flags (blurry, under- or over-exposed, busy background, and — when your organisation has face checks enabled — face size, position, and eyes-open checks). The verdict badge appears in the review screens beside each photo.
 
-Which checks run is governed by your organisation's **Strictness** and **Face-detection assist** settings — see [Organisation Settings](/admin-guide/organisation-settings). With Face-detection assist off, only the non-biometric checks (sharpness, exposure, background) run, for standardised photos too.
+Which checks run is governed by your organisation's **Strictness** and **Face-detection assist** settings — see [Organisation Settings](/admin-guide/organisation-settings). With Face-detection assist off, only the non-biometric checks (sharpness, exposure, background) run, for standardised photos too. With **Strictness** set to **Off**, photos aren't sent for checking at all, and show **Not checked**. The sample photos in a new trial aren't checked either, so they carry no badge.
 
 <Tip>
 Use verdicts as a triage aid, not a gate: a flagged photo is worth a closer look, but the final call is always yours. Approving or rejecting works the same regardless of score.
@@ -46,11 +46,11 @@ The standardised image becomes the photo used by exports, card production, and w
 
 Upload your organisation's backdrop images (a branded blue, a house style grey) in Organisation Settings. Uploaded backdrops appear in the Standardise dialog's background picker alongside solid colours, so every photo lands on the same backdrop regardless of where it was captured.
 
-## Auto-standardise on approval
+## Auto-standardise
 
-Switch on **Auto-standardise** in Organisation Settings and every photo is standardised automatically at the moment it's approved, using your organisation's default framing, backdrop, and enhancement. The default framing applies only with Face-detection assist on; with it off, photos are standardised without a crop. Photos you've already standardised by hand are left alone — the automatic pass never overrules a deliberate manual choice.
+Switch on **Auto-standardise** in Organisation Settings — **When a photo is submitted** or **When a photo is approved** — and every photo is standardised automatically, using your organisation's default framing, backdrop, and enhancement. **When a photo is approved** applies however it's approved: by you, in bulk, or automatically by a Session with **Auto-approve passing photos** on. The default framing applies only with Face-detection assist on; with it off, photos are standardised without a crop. Photos you've already standardised by hand are left alone — the automatic pass never overrules a deliberate manual choice.
 
-Standardisation runs in the background: approval is instant, and the finished image catches up seconds later.
+Standardisation runs in the background: approval is instant, and the finished image catches up seconds later. If a photo can't be standardised, CaptrID tries again (up to three times) before marking it failed.
 
 ## Bulk standardise
 
@@ -59,6 +59,7 @@ To standardise many photos at once, tick people on the Session's **People** tab 
 - A banner above the People list shows overall progress — for example "3 of 20 done (4 batches)" — and keeps counting even if you navigate away and come back.
 - Select **View** for per-photo progress. When several batches are running, step between them with the batch switcher.
 - **Cancel job** stops a running batch; photos already finished keep their result.
+- A photo that fails is tried again, up to three times, before it's marked failed.
 - **Undo this batch** on a finished batch restores every photo's previous state — including photos that previously had no standardisation.
 
 <Info>
