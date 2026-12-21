@@ -53,6 +53,7 @@ When some conditions are alternatives and others aren't, **Add a group**. A grou
 |---|---|
 | **Card template** | The template this policy decides. One per policy; the list's other templates are managed by hand. |
 | **Eligible with no card** | **Do nothing** · **Issue the card** · **Issue and email the card** |
+| **New people only** | Shown when **Eligible with no card** issues cards. Off by default: switching the policy on issues a card to everyone eligible. On: people already waiting for a card are held back for you to issue in batches ([below](#rolling-out-to-an-existing-list)) |
 | **No longer eligible** | **Suspend the card** (default) · **Revoke the card** — plus any **exceptions** (below) |
 | **Eligible again** | **Reinstate automatically** (default) · **Leave it for review** |
 | **Revoke after** | Off, or 7 to 365 days: revoke a suspended card once someone has stayed ineligible that long |
@@ -110,6 +111,34 @@ Two things need an extra tick before **Apply** is available:
 <Frame caption="The preview: what the policy would change, before it changes anything">
   <img src="/images/admin-guide/card-policy-preview.png" alt="Preview dialog listing cards to suspend and issue, a Worth knowing section, the No change total, and the Apply button" />
 </Frame>
+
+## Rolling out to an existing list
+
+Switching on **Issue the card** for a list of 3,000 people issues 3,000 cards in one go, and with **Issue and email the card**, sends 3,000 emails. To start with new arrivals and bring everyone else across at your own pace, a site or a few hundred at a time, turn on **New people only**.
+
+1. Click **Set up** (or **Edit**, for a policy you already have) and set **Eligible with no card** to **Issue the card** or **Issue and email the card**
+2. Turn on **New people only**
+3. Click **Preview**. Everyone who would have been issued a card is listed under **Worth knowing** as **Held back**
+4. Click **Turn on and apply** (**Apply changes** if the policy is already on)
+
+From then on:
+
+- **New people get a card automatically**: anyone added to the list who is eligible, and anyone already on it who becomes eligible later.
+- **The people held back don't**, until you issue to them. The status strip shows how many, for example *2,235 held back from automatic issuing*.
+- **Everything else works as usual.** Suspending, reinstating and revoking still apply to every card on the template, held back or not.
+
+### Issuing to the people held back
+
+Click **Issue to the next…** on the status strip, choose how many (25 up to 1,000 at a time, or **All** when they fit in one batch), then **Preview**. The oldest records go first and, when the policy waits for a photo, people with a photo before those without. You see exactly who before anything is issued, and with **Issue and email the card** only that batch is emailed.
+
+You can also:
+
+- **Issue by hand** from the **Digital Cards** or **People** tab: filter by site, role or any field, select people and issue. They drop out of the held-back count.
+- **Issue to everyone left**: turn **New people only** off, and the preview issues to everyone still held back.
+
+<Info>
+Someone held back who is still waiting for a photo moves to **Waiting for photo** when you issue to them, and gets their card once a photo is approved.
+</Info>
 
 ## Already using wallet rules? Convert them
 
