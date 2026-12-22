@@ -37,7 +37,7 @@ When a handover doc is written, the docs update should be part of the same workf
 | `admin-guide/data-sessions.mdx` | Data session workflow | 2026-12-01 |
 | `admin-guide/inviting-team-members.mdx` | `invite-user` edge function, user management service | 2026-12-01 |
 | `admin-guide/organisation-settings.mdx` | Org settings, coordinator permissions (defaults: `_coordinatorPermissionDefaults` in `role_utils.dart`), capture defaults (Face-detection assist, auto-standardise, backdrop library) | 2026-12-21 |
-| `admin-guide/billing.mdx` | Stripe webhook, billing service | Unknown |
+| `admin-guide/billing.mdx` | Account & Billing screen (`billing_screen.dart`, `widgets/billing/`), pay on invoice (`pay_on_invoice_section.dart`), on-hold screen, `.claude/rules/module-billing.md`, `docs/handovers/ACCOUNT_BILLING_HANDOVER.md` | 2026-12-22 |
 | `admin-guide/exporting.mdx` | `session_export_dialog.dart`, `widgets/session_export_form.dart`, `export_service.dart`, `utils/export_filename.dart` | 2026-12-01 |
 | `admin-guide/dashboard.mdx` | Home screen (`home_screen.dart`), What Needs Attention inbox | 2026-12-01 |
 | `admin-guide/analytics.mdx` | Analytics screen | 2026-12-01 |
