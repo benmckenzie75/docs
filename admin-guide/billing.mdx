@@ -1,40 +1,181 @@
 ---
-title: "Managing Your Subscription"
-description: "View your current plan, upgrade or downgrade, manage payment details, and understand what happens at limits."
+title: "Account & Billing"
+description: "Choose a plan, pay by card or on invoice, keep your billing details and PO number up to date, find your invoices, and cancel."
 ---
 
-CaptrID offers four subscription tiers. You can view your current plan, monitor usage, and change plans from the **Billing** screen in the sidebar.
+**Account & Billing** in the sidebar is where an Organisation Admin looks after the subscription. It has six sections, listed down the left (on a phone, in a selector above the content):
 
-## Plans overview
+| Section | What you do there |
+|---|---|
+| **Overview** | See your current plan and renewal date, and buy or change a plan |
+| **Usage** | See how much of each plan limit you've used |
+| **Invoices** | Accept a quote, pay an invoice, and download past invoices and receipts |
+| **Billing details** | Set who is billed: legal name, address, tax number, invoice email and PO number |
+| **Payment method** | See how you pay, and switch between card and invoice |
+| **Cancel subscription** | Cancel at the end of the period you've paid for, or undo a cancellation |
+
+<Info>
+Plans, invoices and payment are open to Organisation Admins only. A Coordinator who opens Account & Billing sees a note saying so.
+</Info>
+
+<Frame caption="Account & Billing, with the section list on the left and the Overview section open">
+  <img src="/images/admin-guide/billing-overview.png" alt="The Account & Billing screen showing the section list on the left and the current plan card with its renewal date" />
+</Frame>
+
+## Plans and prices
 
 | | Starter | Pro | Business | Enterprise |
 |---|---|---|---|---|
 | **Monthly** | A$59 | A$149 | A$299 | Contact us |
 | **Annual** | A$590 | A$1,490 | A$2,990 | Contact us |
-| Master Lists | 1 | 3 | Unlimited | Unlimited |
-| People | 500 | 2,500 | 10,000 | Unlimited |
-| Card Templates | 2 | 10 | Unlimited | Unlimited |
-| Storage | 5 GB | 25 GB | 50 GB | 100 GB |
-| Directory Sync | -- | 1 connection | Multiple | Unlimited |
-| Digital Cards | -- | 1 template | Unlimited | Unlimited |
-| Org Admins | 1 | 2 | 3 | 5 |
-| Coordinators | 2 | 5 | 10 | Unlimited |
-| Capturers | 5 | 20 | 50 | Unlimited |
-| Support | Email | Priority | Priority | Dedicated + SLA |
 
-Annual billing saves two months (billed yearly).
+Prices are in Australian dollars and include GST where it applies (see [Tax](#tax)). Annual billing saves two months. What each plan includes is on [Plans & Limits](/admin-guide/plans-and-limits).
 
-<Frame caption="Plan comparison cards showing Starter, Pro, Business, and Enterprise tiers with feature lists and pricing">
-  <img src="/images/admin-guide/billing-plan-cards.png" alt="Four plan cards side by side showing Starter, Pro, Business, and Enterprise tiers with pricing, limits, and feature highlights" />
+## Add your billing details first
+
+Billing details are asked for once and used everywhere: at checkout, on quotes, and on every invoice. You'll need them before you can buy a plan or ask for a quote. If you haven't saved them yet, CaptrID takes you to the form when you choose a plan, and its button reads **Save and continue**.
+
+1. Go to **Account & Billing** → **Billing details**
+2. Click **Add billing details** (or **Edit** if some are already there)
+3. Fill in the form, which opens in the page:
+   - **Legal name** of the organisation being billed
+   - **Billing address**, including the country
+   - **Tax number**: an ABN for Australian organisations. Optional elsewhere (New Zealand, Canada, Singapore and the United States are supported)
+   - **Invoice email**: where invoices, reminders and receipts are sent. Use your accounts payable address if you have one
+4. Click **Save**
+
+<Frame caption="The Billing details form, edited in the page">
+  <img src="/images/admin-guide/billing-details-form.png" alt="The Billing details section with the form open, showing legal name, billing address, tax number and invoice email fields" />
 </Frame>
+
+An ABN is checked when you save it. If something is wrong with what you entered, the form stays open with your entries so you can fix them.
+
+<Warning>
+Once you have a subscription, you can't move the billing address into or out of Australia yourself, because that changes whether GST applies. Contact [support@captrid.com](mailto:support@captrid.com) and we'll make the change with you.
+</Warning>
+
+### PO number
+
+The **Purchase order** row sits below your billing details and saves on its own, so you can change it without touching anything else.
+
+1. Go to **Billing details** → **Purchase order**
+2. Click **Add** (or **Change**), enter the **PO number**, and click **Save**. Leave it empty and save to remove it
+
+The PO number is printed on every invoice issued from then on, until you change it. If your organisation raises a new purchase order each year, update it before your renewal.
+
+<Tip>
+Has an invoice already gone out with the wrong PO number, or without one? If it hasn't been paid yet, email [support@captrid.com](mailto:support@captrid.com) with the invoice number and the right PO number. We can correct it on the invoice itself, which keeps its number, amount and due date.
+</Tip>
+
+## Tax
+
+The country in your billing address decides the tax. The Billing details section shows which applies to you.
+
+| Billing country | What you pay |
+|---|---|
+| Australia | The listed price, which includes 10% GST. Invoices show the GST amount |
+| United Kingdom, Isle of Man, and European Union countries | Purchases are arranged with us. Contact [support@captrid.com](mailto:support@captrid.com) |
+| Anywhere else | The listed price in Australian dollars, with no tax added |
+
+## Buying a plan by card
+
+1. Go to **Account & Billing** → **Overview**
+2. Choose **Monthly** or **Annual**, then click **Purchase** on the plan you want
+3. If you haven't saved billing details, fill them in and click **Save and continue**
+4. Pay on the secure Stripe checkout page, which opens in the same tab
+5. You're returned to Account & Billing, with the plan active
+
+<Frame caption="Plan cards in Overview, with Purchase and Get a quote on each">
+  <img src="/images/admin-guide/billing-plan-cards.png" alt="Plan cards for Starter, Pro, Business and Enterprise showing prices, the monthly and annual switch, and the Purchase and Get a quote buttons" />
+</Frame>
+
+Your card is charged automatically each period. A receipt for each payment appears in **Invoices**.
+
+## Paying on invoice
+
+Australian organisations with an ABN can pay on invoice on any plan: get a quote, accept it with your PO number, and pay the invoice within 30 days by bank transfer, direct debit or card.
+
+| You'll need | Why |
+|---|---|
+| An Australian billing address | Paying on invoice is for Australian organisations |
+| An ABN in Billing details | It's checked before a quote is made |
+| An invoice email | The invoice is sent there |
+
+### Get a quote
+
+1. Go to **Overview** and click **Get a quote** under the plan you want
+2. Choose monthly or annual. The quote is made out to the legal name and ABN in your Billing details
+3. Click **Get quote**
+
+The quote appears in **Invoices** (and as a line on **Overview**), valid for 30 days. Click **Download PDF** to send it to whoever approves purchases.
+
+<Info>
+On a trial? Asking for a quote extends your trial by 21 days, once, so you have time to get a purchase order raised.
+</Info>
+
+### Accept the quote
+
+1. Go to **Invoices** and find the quote
+2. Click **Accept with PO number**
+3. Enter your PO number if you have one, and confirm
+
+Your subscription starts straight away. The first invoice is emailed to your invoice email with 30 days to pay, and it's also listed under **Invoices to pay**.
+
+<Frame caption="An open quote in the Invoices section, with Download PDF and Accept with PO number">
+  <img src="/images/admin-guide/billing-quote.png" alt="The Invoices section showing an open quote with its number, plan, expiry date, and the Download PDF and Accept with PO number buttons" />
+</Frame>
+
+### Pay an invoice
+
+Open the invoice from the email, or from **Invoices** → **Invoices to pay**. The invoice page offers bank transfer, direct debit and card.
+
+<Info>
+A bank transfer isn't matched automatically. We record it once it arrives, so an invoice can still show as unpaid for a while after you've paid. If you're unsure whether it has reached us, email [support@captrid.com](mailto:support@captrid.com).
+</Info>
+
+## Invoices and receipts
+
+**Invoices** lists what's owing and what's been issued:
+
+- **Invoices to pay**: each open invoice with its due date and a link to pay it
+- **Invoice history**: the 24 most recent invoices, each with its number, date, PO number, amount and status, a PDF to download, and a **Receipt** for card payments
+
+<Frame caption="Invoice history, with the PDF and receipt for each invoice">
+  <img src="/images/admin-guide/billing-invoice-history.png" alt="The Invoices section showing invoices to pay at the top and the invoice history below, with PDF and Receipt links on each row" />
+</Frame>
+
+Need an invoice older than those listed? Email [support@captrid.com](mailto:support@captrid.com).
+
+## Changing how you pay
+
+**Payment method** shows whether you pay by card or on invoice, and lets you switch.
+
+| To switch to | You'll need | What changes |
+|---|---|---|
+| **Pay on invoice** | An Australian billing address and an ABN in Billing details | An invoice is emailed each period, with 30 days to pay |
+| **Pay by card** | A card saved with Stripe. Click **Add a card** if there isn't one | The card is charged automatically each period |
+
+To add or replace a card, click **Manage cards**. Cards are kept by Stripe, so this opens Stripe's page in the same tab and returns you when you're done.
+
+## Changing your plan
+
+Go to **Overview** and click the button on the plan you want. What happens next depends on how you pay.
+
+| | Paying by card | Paying on invoice |
+|---|---|---|
+| **Upgrade** | Confirm on Stripe's page. It takes effect straight away and you're charged the prorated difference | Confirm in CaptrID, where you'll see the prorated amount first. It takes effect straight away and the difference is invoiced now |
+| **Downgrade** | Confirm on Stripe's page. It takes effect straight away and leaves a credit on your next invoice | Takes effect at your next renewal. Email [support@captrid.com](mailto:support@captrid.com) to arrange it |
+| **Monthly ↔ annual** | Confirm on Stripe's page | Takes effect at your next renewal. Email [support@captrid.com](mailto:support@captrid.com) to arrange it |
+
+If you pay by card, **Manage in Stripe** on Overview opens the same Stripe page.
+
+<Info>
+For Enterprise, click **Contact Us** on the plan card to talk to our team.
+</Info>
 
 ## Viewing your usage
 
-The Billing screen shows your current plan and usage bars for each limit:
-
-<Frame caption="The Billing screen showing the current plan name, usage progress bars for each resource limit, and an upgrade button">
-  <img src="/images/admin-guide/billing-usage-bars.png" alt="Billing screen with usage bars for Master Lists, Card Templates, People, and Storage showing current usage against plan limits" />
-</Frame>
+**Usage** shows a bar for each limit on your plan:
 
 - Master Lists
 - Card Templates
@@ -43,59 +184,71 @@ The Billing screen shows your current plan and usage bars for each limit:
 - Master List People
 - Storage
 
-Usage bars turn amber when you reach 80% of your limit, giving you early warning before hitting the cap.
+Bars turn amber at 80% of a limit, giving you early warning before you reach it.
 
-## Upgrading or downgrading
+### What happens at limits
 
-1. Go to **Billing** in the sidebar
-2. Find the plan you want
-3. Click **Upgrade** or **Downgrade**
-4. You'll be taken to the Stripe payment portal
-5. Review the prorated amount and confirm
-
-Changes take effect immediately. If upgrading, you're charged the prorated difference. If downgrading, credit is applied to your next billing period.
-
-<Info>
-For Enterprise plans, click **Contact Us** to discuss your needs with our team.
-</Info>
-
-## Managing payment details
-
-Click **Manage Subscription** to open the Stripe Customer Portal, where you can:
-
-- Update your payment method
-- View and download past invoices
-- Cancel your subscription
+- **Existing data is never deleted** when you reach a limit
+- Creating new sessions, people or templates beyond your plan allowance is blocked
+- You'll see a message naming the limit and suggesting the next plan
+- Upgrade at any time for more capacity
 
 ## Free trial
 
-New accounts start with a **14-day free trial** at Pro-tier feature access. During the trial:
+New organisations start with a **14-day free trial** with Pro features. No payment details are needed, and a banner shows how many days remain. During a trial, Overview shows your plan as **Professional (Trial)**.
 
-- All Pro features are available
-- No payment details required
-- A banner shows how many days remain
+When the trial ends there's a **3-day grace period**. If no plan has been bought by the end of it, access to CaptrID stops until an Organisation Admin subscribes. Your sessions, photos and templates are kept, and everything is where you left it once you subscribe.
 
-After the trial ends, there's a **3-day grace period** to subscribe. If you don't subscribe, your account falls back to Starter-tier limits.
+## If a payment is late
 
-## What happens at limits
+| What's happened | What you'll see | What still works |
+|---|---|---|
+| An invoice is past its due date, or a card payment failed | A banner for Organisation Admins, with the invoice under **Invoices to pay** | Everything |
+| An invoice is still unpaid 60 days after its due date | The **Account on hold** screen in place of the portal | Paying the invoice, **Manage billing**, and exporting your Master Lists as CSV. Digital IDs already issued keep working. Directory sync pauses until the invoice is paid |
 
-- **Existing data is never deleted** when you reach a limit
-- Creating new sessions, people, or templates beyond your plan allowance is blocked
-- You'll see a message explaining the specific limit and suggesting the next tier
-- Upgrade at any time to unlock more capacity
+On the hold screen, pay the invoice and click **Check again**. A payment can take a few minutes to show. If you've already paid, email [support@captrid.com](mailto:support@captrid.com).
 
-## What happens on cancellation
+## Cancelling
 
-- Your data is preserved for 90 days after cancellation
-- Your account enters a read-only state — you can still export data but can't create new sessions
-- You can resubscribe at any time to regain full access
-- After 90 days, data may be permanently removed
+You can cancel at any time. Your plan runs to the end of the period you've already paid for.
+
+1. Go to **Account & Billing** → **Cancel subscription**
+2. Click **Cancel at the end of the paid period**
+3. Add a reason if you'd like to (it helps us), and confirm
+
+The section then shows **Cancellation scheduled** with the date access ends. Until that date nothing changes, and **Undo cancellation** puts the subscription back as it was.
+
+<Frame caption="A scheduled cancellation, with the date access ends and Undo cancellation">
+  <img src="/images/admin-guide/billing-cancel-scheduled.png" alt="The Cancel subscription section showing Cancellation scheduled, the date access ends, and the Undo cancellation button" />
+</Frame>
+
+After that date:
+
+- Access to CaptrID ends
+- Your data is kept. Subscribing again restores access to it
+- If you want your data deleted, email [support@captrid.com](mailto:support@captrid.com)
+
+<Tip>
+Export anything you need before the date access ends. See [Exporting](/admin-guide/exporting).
+</Tip>
+
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| **Purchase** takes me to Billing details | Billing details are needed first. Fill in the form and click **Save and continue**, and the purchase carries on |
+| There's no option to pay on invoice | It needs an Australian billing address and an ABN. Add both in **Billing details** |
+| My ABN shows **Could not be verified** | Check the number and the legal name match your ABN registration, then save again |
+| The plan card says **Contact us** | Purchases from the UK and EU are arranged with us. Email [support@captrid.com](mailto:support@captrid.com) |
+| I changed the PO number but an invoice still shows the old one | The new number is printed on invoices issued from now on. For an unpaid invoice already issued, email us and we'll correct it |
+| I paid by bank transfer and the invoice still shows as unpaid | Transfers are recorded by hand once they arrive. Email us if you're unsure it has reached us |
+| I can't switch to paying by card | Save a card first: **Payment method** → **Add a card** |
 
 ## What's next?
 
 <Columns cols={2}>
   <Card title="Plans & Limits" icon="chart-bar" href="/admin-guide/plans-and-limits">
-    Detailed feature comparison across all plans.
+    What each plan includes.
   </Card>
   <Card title="Your Account" icon="user" href="/admin-guide/managing-your-account">
     Update your profile, password, or email.
