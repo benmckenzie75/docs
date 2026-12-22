@@ -54,14 +54,14 @@ You can't use both Entra Directory Sync and SCIM on the same Master List — the
 
 1. Open your Master List
 2. Go to the **Sync** tab
-3. You'll see two provider cards — click **Automated User Provisioning**
-4. In the connect dialog, choose a **Unique Identifier**:
+3. On the **Automated User Provisioning** card, click **Set Up Provisioning**
+4. In the connect dialog, choose the **Identity field** — what your IdP uses to identify each person:
 
 | Option | Example | Best for |
 |--------|---------|----------|
-| **Employee Number** | `EMP001` | Organisations with stable employee/student IDs |
-| **Username** | `jsmith` | When employee numbers aren't available |
-| **Email** | `jane@example.com` | Simple setups where email is the primary identifier |
+| **Employee Number** | `EMP001` | Organisations with stable employee/student IDs (the dialog marks it the best choice) |
+| **Username / Email** | `jsmith@example.com` | When employee numbers aren't available. Often an email, so it can change when a name does |
+| **Primary Email** | `jane@example.com` | Simple setups where email is the identifier. Changes with name changes or a new email domain |
 
 5. Click **Connect**
 
@@ -127,20 +127,16 @@ Changes typically propagate within seconds, though some providers batch updates 
 CaptrID creates sensible default mappings, but you can customise which IdP attributes map to which Master List fields.
 
 1. In the **Sync** tab, click **Configure Mappings**
-2. The full-screen mapping editor shows fields grouped by category:
-   - **Name** — given name, family name, display name
-   - **Contact** — emails, phone numbers
-   - **Organisation** — department, job title, employee number
-   - **Account** — username, active status
-3. Toggle mappings on or off, or change which Master List field each attribute maps to
-4. Click **Save**
+2. The full-screen mapping editor opens with the **Identifier** at the top, then the SCIM fields grouped by category: **Identity**, **Name**, **Contact**, **Organisation** and **Account**. The chips filter by category, and **Unmapped only** shows what isn't mapped yet
+3. For each SCIM field, pick the Master List field it fills under **Maps To**, or **Not mapped**. The icons beside it add a new Master List field for it, edit that field, or remove it. **Import all** adds every unmapped field to the list in one go
+4. Click **Save Mappings**
 
-<Frame caption="The full-screen field mapping editor showing IdP attributes grouped by category with toggle switches">
-  <img src="/images/admin-guide/scim-field-mappings.png" alt="SCIM field mapping editor with categorised attributes and toggle switches for each mapping" />
+<Frame caption="The full-screen field mapping editor: the identifier, then IdP attributes grouped by category">
+  <img src="/images/admin-guide/scim-field-mappings.png" alt="Configure Field Mappings screen with the Identifier set to Employee Number, category filter chips, and the Identity group listing SCIM fields with a Maps To dropdown for each" />
 </Frame>
 
 <Info>
-You can map up to **27 IdP attributes** to Master List fields, including name components, multiple email addresses, phone numbers, addresses, organisation details, and custom extension attributes.
+You can map **26 standard IdP attributes** to Master List fields, including name components, multiple email addresses, phone numbers, addresses, organisation details, and custom extension attributes.
 </Info>
 
 ## Viewing the provisioning log
@@ -150,10 +146,10 @@ Every create, update, and deactivate operation from your IdP is logged. To view 
 1. Open the Master List → **Sync** tab
 2. Scroll to the **Provisioning Log** section
 
-Each entry shows the operation type, the affected person, the HTTP method, and a timestamp.
+Each entry shows when it happened, the operation (**Created**, **Updated**, **Deactivated**), the response status, the person's ID in your IdP (**External ID**), and details such as how many fields were set. The latest entries show first; **Show all** lists the rest.
 
-<Frame caption="Provisioning log showing recent create and update operations from the identity provider">
-  <img src="/images/admin-guide/scim-provisioning-log.png" alt="Provisioning log table with columns for operation, person, method, path, and timestamp" />
+<Frame caption="Provisioning log showing recent create, update and deactivate operations from the identity provider">
+  <img src="/images/admin-guide/scim-provisioning-log.png" alt="Provisioning Log table with Time, Operation, Status, External ID and Details columns, listing Deactivated, Updated and Created entries" />
 </Frame>
 
 ## Managing tokens
@@ -188,7 +184,7 @@ Each application uses its own SCIM Base URL and token, keeping the groups cleanl
 To stop SCIM provisioning on a Master List:
 
 1. Open the Master List → **Sync** tab
-2. Click **Disconnect**
+2. Click the disconnect icon beside the **SCIM Base URL** (**Disconnect SCIM**)
 3. Confirm the action
 
 **What happens:**
