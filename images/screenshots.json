@@ -389,6 +389,24 @@
     ],
     "published_at": "2026-12-22T23:29:23+10:00"
   },
+  "E01-standardise-dialog": {
+    "captured_at": "2026-12-23T07:56:41+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/standardise-dialog.png"
+    ],
+    "published_at": "2026-12-23T07:57:08+10:00"
+  },
+  "E02-capture-photos-overview": {
+    "captured_at": "2026-12-23T08:03:27+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/capture-photos-overview.png"
+    ],
+    "published_at": "2026-12-23T08:03:35+10:00"
+  },
   "K01-scim-connect-dialog": {
     "captured_at": "2026-12-22T23:28:10+10:00",
     "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
