@@ -11,15 +11,16 @@ Only **Organisation Admins** can access Organisation Settings. Coordinators and 
 
 ## Accessing settings
 
-Go to **Organisation Settings** in the sidebar (under the admin section).
+Go to **Admin** → **Organisation Settings** in the sidebar.
 
 ## Coordinator permissions
 
-Coordinators have access to session management and photo review by default. Organisation Admins can grant additional capabilities using these toggles:
+Every Coordinator can run Sessions, review photos, view Master Lists, and print and issue cards. Directory connections, SCIM tokens, encoding keys, users, billing and Organisation Settings are for Organisation Admins only.
+
+Organisation Admins can give Coordinators more. Click **Edit** on the **Coordinator Permissions** section and switch on any of these:
 
 | Permission | What it allows | Default |
 |------------|---------------|:---:|
-| **View Master Lists** | Read-only access to master lists and people records | On |
 | **Manage Master Lists** | Create, edit, archive lists, manage people, import from CSV, and capture, upload or request photos for a list (includes view access) | Off |
 | **Manage Card Templates** | Create, edit, and delete organisation-wide card templates | On |
 | **Update Master Lists** | Review and send a Session's updates to its Master List, and choose how a Session sends them (Automatically, Manually or Never). See [Master List Updates](/admin-guide/saving-changes-to-master-list) | Off |
@@ -28,19 +29,19 @@ Coordinators have access to session management and photo review by default. Orga
 | **Manage Card Printers** | Choose which printers appear in the Print Card dialog | Off |
 | **Manage Automations** | Change a list's [card policy](/admin-guide/automations) — who holds a valid digital card. Applying a policy can suspend or revoke many cards at once | Off |
 
-Organisation Admins and Platform Admins always have full access regardless of these settings.
+These are the organisation's settings for every Coordinator. To give one Coordinator their own set, use **Custom** permissions in [User Management](/admin-guide/inviting-team-members). Organisation Admins and Platform Admins always have full access regardless of these settings.
 
-<Frame caption="The Coordinator Permissions section in Organisation Settings showing toggle switches for each capability">
-  <img src="/images/admin-guide/coordinator-permissions-toggles.png" alt="Organisation Settings screen with coordinator permission toggles for Master Lists, Card Templates, and Update Master Lists" />
+<Frame caption="The Coordinator Permissions section, showing what every Coordinator can do and which permissions are on">
+  <img src="/images/admin-guide/coordinator-permissions-toggles.png" alt="Coordinator Permissions section listing what every Coordinator and only Org Admins can do, then seven permissions each marked Enabled or Disabled, with an Edit button" />
 </Frame>
 
 <Tip>
-For most organisations, **View Master Lists** is a good starting point: coordinators see the roster context without being able to edit it. Add **Update Master Lists** for coordinators you trust to decide what reaches your Master Lists — it lets them send a Session's updates, including setting a Session to send them automatically.
+For most organisations the defaults are a good starting point: Coordinators see the roster without being able to edit it. Add **Update Master Lists** for coordinators you trust to decide what reaches your Master Lists — it lets them send a Session's updates, including setting a Session to send them automatically.
 </Tip>
 
 ### How permissions affect navigation
 
-Coordinators only see sidebar items they have permission to access. For example, if **View Master Lists** is off, the Master Lists section won't appear in their sidebar at all.
+Coordinators only see sidebar items they have permission to use. **Organisation Settings**, **Notifications**, **Person Erasure** and **Billing & Plans** never appear for a Coordinator.
 
 ## Session defaults
 
@@ -85,7 +86,7 @@ Upload backdrop images here to make them available in the Standardise dialog and
 
 ## Data retention
 
-Control how long session data is kept after a session is closed.
+Control how long session data is kept after a session is closed. The setting is in the **Data & Export** section: click **Edit**, then choose a **Data Retention Policy**.
 
 | Setting | Options |
 |---------|---------|
@@ -96,7 +97,7 @@ When a session is closed, the retention countdown begins. After the period elaps
 2. All photos, submissions, and roster data are **permanently deleted**
 3. The session record itself is preserved (empty, read-only) for reference
 
-<Frame caption="The Data Retention settings showing the default retention policy dropdown and an explanation of the retention lifecycle">
+<Frame caption="The Data & Export section being edited, with the Data Retention Policy options open">
   <img src="/images/admin-guide/data-retention-settings.png" alt="Data retention settings section with policy dropdown showing options from Keep Indefinitely to Custom" />
 </Frame>
 
