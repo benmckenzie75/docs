@@ -1,0 +1,257 @@
+{
+  "A01-master-list-settings-details": {
+    "captured_at": "2026-12-22T21:11:33+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/master-list-settings-details.png"
+    ],
+    "published_at": "2026-12-22T21:36:13+10:00"
+  },
+  "A02-master-list-settings-data": {
+    "captured_at": "2026-12-22T21:11:45+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/master-list-settings-data.png"
+    ],
+    "published_at": "2026-12-22T21:36:14+10:00"
+  },
+  "A03-data-retention-settings": {
+    "captured_at": "2026-12-22T21:11:58+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/data-retention-settings.png"
+    ],
+    "published_at": "2026-12-22T21:36:14+10:00"
+  },
+  "A04-coordinator-permissions": {
+    "captured_at": "2026-12-22T21:12:09+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/coordinator-permissions-toggles.png"
+    ],
+    "published_at": "2026-12-22T21:36:14+10:00"
+  },
+  "A05-print-cards": {
+    "captured_at": "2026-12-22T21:12:25+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/print-wizard-people-selection.png",
+      "admin-guide/print-wizard-card-preview.png"
+    ],
+    "published_at": "2026-12-22T21:36:14+10:00"
+  },
+  "A06-wallet-pass-generation-dialog": {
+    "captured_at": "2026-12-22T21:12:35+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/wallet-pass-generation-dialog.png"
+    ],
+    "published_at": "2026-12-22T21:36:14+10:00"
+  },
+  "A07-analytics-trends-chart": {
+    "captured_at": "2026-12-22T21:12:47+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/analytics-trends-chart.png"
+    ],
+    "published_at": "2026-12-22T21:36:14+10:00"
+  },
+  "A08-profile-page": {
+    "captured_at": "2026-12-22T21:12:56+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/profile-page.png"
+    ],
+    "published_at": "2026-12-22T21:36:15+10:00"
+  },
+  "C01-capture-list-new-menu": {
+    "captured_at": "2026-12-22T21:07:48+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/capture-list-new-menu.png"
+    ],
+    "published_at": "2026-12-22T21:36:11+10:00"
+  },
+  "C02-capture-create-type": {
+    "captured_at": "2026-12-22T21:07:59+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/capture-create-type.png",
+      "getting-started/capture-create-type.png"
+    ],
+    "published_at": "2026-12-22T21:36:12+10:00"
+  },
+  "C03-capture-create-people": {
+    "captured_at": "2026-12-22T21:08:33+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/capture-create-people.png"
+    ],
+    "published_at": "2026-12-22T21:36:12+10:00"
+  },
+  "C04-capture-create-review": {
+    "captured_at": "2026-12-22T21:08:12+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/capture-create-review.png"
+    ],
+    "published_at": "2026-12-22T21:36:12+10:00"
+  },
+  "C05-enrolment-create-review": {
+    "captured_at": "2026-12-22T21:08:45+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/enrolment-create-review.png"
+    ],
+    "published_at": "2026-12-22T21:36:12+10:00"
+  },
+  "C10-session-people-table": {
+    "captured_at": "2026-12-22T21:08:58+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-people-table.png"
+    ],
+    "published_at": "2026-12-22T21:36:12+10:00"
+  },
+  "C11-session-people-tab": {
+    "captured_at": "2026-12-22T21:09:11+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "getting-started/session-people-tab.png"
+    ],
+    "published_at": "2026-12-22T21:36:12+10:00"
+  },
+  "C12-session-people-to-review": {
+    "captured_at": "2026-12-22T21:09:22+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-people-to-review.png"
+    ],
+    "published_at": "2026-12-22T21:36:12+10:00"
+  },
+  "C13-session-fields-tab": {
+    "captured_at": "2026-12-22T21:09:34+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-fields-tab.png"
+    ],
+    "published_at": "2026-12-22T21:36:13+10:00"
+  },
+  "C14-session-settings-tab": {
+    "captured_at": "2026-12-22T21:09:48+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-settings-tab.png"
+    ],
+    "published_at": "2026-12-22T21:36:13+10:00"
+  },
+  "C15-session-review-auto-approve": {
+    "captured_at": "2026-12-22T21:10:03+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-review-auto-approve.png"
+    ],
+    "published_at": "2026-12-22T21:36:13+10:00"
+  },
+  "C16-session-master-list-updates": {
+    "captured_at": "2026-12-22T21:10:18+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-master-list-updates.png"
+    ],
+    "published_at": "2026-12-22T21:36:13+10:00"
+  },
+  "C17-session-export-dialog": {
+    "captured_at": "2026-12-22T21:10:34+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-export-dialog.png"
+    ],
+    "published_at": "2026-12-22T21:36:13+10:00"
+  },
+  "C18-session-save-as-template": {
+    "captured_at": "2026-12-22T21:10:52+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-save-as-template.png"
+    ],
+    "published_at": "2026-12-22T21:36:13+10:00"
+  },
+  "C20-request-photos-dialog": {
+    "captured_at": "2026-12-22T21:11:07+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/request-photos-dialog.png"
+    ],
+    "published_at": "2026-12-22T21:36:13+10:00"
+  },
+  "C21-master-list-actions-photos": {
+    "captured_at": "2026-12-22T21:11:14+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/master-list-actions-photos.png"
+    ],
+    "published_at": "2026-12-22T21:36:13+10:00"
+  },
+  "C22-upload-photos-setup": {
+    "captured_at": "2026-12-22T21:11:25+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/upload-photos-setup.png"
+    ],
+    "published_at": "2026-12-22T21:36:13+10:00"
+  },
+  "D02-master-list": {
+    "captured_at": "2026-12-22T21:06:47+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "admin-guide/master-list-detail.png",
+      "getting-started/master-list-with-people.png"
+    ],
+    "published_at": "2026-12-22T21:36:06+10:00"
+  },
+  "S01-dashboard-empty": {
+    "captured_at": "2026-12-22T21:13:32+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "getting-started/dashboard-empty.png"
+    ],
+    "published_at": "2026-12-22T21:36:11+10:00"
+  },
+  "S02-create-master-list": {
+    "captured_at": "2026-12-22T21:13:40+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "getting-started/create-master-list-dialog.png"
+    ],
+    "published_at": "2026-12-22T21:36:11+10:00"
+  }
+}
