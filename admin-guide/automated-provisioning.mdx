@@ -84,12 +84,14 @@ CaptrID also stores the IdP's internal identifier separately as a sync anchor. T
 After connecting, the Sync tab shows your SCIM configuration. You need to generate a token for your IdP:
 
 1. In the **Bearer Tokens** section, click **Generate Token**
-2. Copy both values:
-   - **SCIM Base URL** — the endpoint URL your IdP will send requests to
+2. Choose your **Identity Provider** and click **Generate**
+3. Copy both values from the **SCIM Token Generated** dialog:
    - **Bearer Token** — the authentication credential
+   - **SCIM Base URL** — the endpoint URL your IdP will send requests to. It's also at the top of the Sync tab, with its own copy button
+4. Click **I have copied these values**
 
-<Frame caption="Token generation dialog showing SCIM Base URL and Bearer Token with copy buttons">
-  <img src="/images/admin-guide/scim-token-dialog.png" alt="Token generation dialog displaying the SCIM Base URL and a bearer token, each with a copy button" />
+<Frame caption="The top of the SCIM Token Generated dialog, with the bearer token and its copy button. The SCIM Base URL is below it">
+  <img src="/images/admin-guide/scim-token-dialog.png" alt="The SCIM Token Generated dialog with the warning that the token will not be shown again, and the bearer token with a copy button" />
 </Frame>
 
 <Warning>
