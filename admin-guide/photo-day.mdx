@@ -21,7 +21,7 @@ Capture Photos runs entirely in your browser. You'll need a webcam (a laptop's b
 Grant camera access when the browser asks.
 
 <Frame caption="The Capture Photos screen, with the list of people on the left and the live viewfinder in the centre">
-  <img src="/images/admin-guide/capture-photos-overview.png" alt="Capture photos screen showing a list of people on the left and a live webcam viewfinder with a head-and-shoulders outline guide in the centre" />
+  <img src="/images/admin-guide/capture-photos-overview.png" alt="Capture photos screen showing a list of people on the left and a live webcam viewfinder in the centre, with a green oval around the face and the live checks ticked beneath it" />
 </Frame>
 
 ## Working through the list
@@ -32,7 +32,7 @@ After each capture the list refreshes, so you can watch the "done" count climb a
 
 ## Framing
 
-The viewfinder draws a head-and-shoulders outline measured from real ID photos — ask the person to fit their head to the outline with their eyes on the dashed line. With **AI capture assist** on, the framing picker in the toolbar offers three presets:
+The viewfinder draws an oval where the head goes, sized for the framing — ask the person to fit their head inside it. With **Face-detection assist** on, the framing picker in the toolbar offers three presets:
 
 | Preset | Use for |
 |---|---|
@@ -40,18 +40,18 @@ The viewfinder draws a head-and-shoulders outline measured from real ID photos �
 | **Head & shoulders** | Standard ID card photo (the default) |
 | **Half body** | More distant framing with upper body visible |
 
-The picker opens on your organisation's configured framing default, and the outline matches what the server will produce — so a photo framed to the guide needs little or no cropping later.
+The picker opens on your organisation's configured framing default, and the oval matches what the server will produce — so a photo framed to the guide needs little or no cropping later.
 
 ## Live capture guidance
 
-When your organisation has **AI capture assist** switched on (see [Organisation Settings](/admin-guide/organisation-settings)), Capture Photos adds live guidance on top of the outline:
+When your organisation has **Face-detection assist** switched on (see [Organisation Settings](/admin-guide/organisation-settings)), Capture Photos adds live guidance to the oval:
 
 - A row of live checks — **Distance, Centred, Level, Facing, Eyes, Gaze** — each ticking green as the person aligns.
 - One instruction at a time beneath the viewfinder ("Move back", "Straighten your head", "Look at the camera"), always the most important fix first.
-- The outline turns green when every check passes.
+- The oval turns green when every check passes.
 
 <Info>
-Guidance runs entirely on your device, in the browser. No image or video ever leaves the computer for guidance — face detection is used only to advise on framing, never to identify anyone. With AI capture assist switched off, Capture Photos shows the static framing guide and skips detection altogether.
+Guidance runs entirely on your device, in the browser. No image or video ever leaves the computer for guidance — face detection is used only to advise on framing, never to identify anyone. With Face-detection assist switched off, Capture Photos shows the oval on its own and skips detection altogether.
 </Info>
 
 ## Capturing
@@ -65,7 +65,7 @@ Select **Snap** to capture. The shot appears for review with two choices:
 
 Switch on **Auto-capture** in the toolbar and Capture Photos fires the shutter for you: once every guidance check has held green for a moment, a three-second countdown runs above the caption and the photo is taken. Any check dropping out — the person moving, looking away — cancels the countdown. Blinking doesn't.
 
-Auto-capture requires AI capture assist, since it relies on the live checks.
+Auto-capture requires Face-detection assist, since it relies on the live checks.
 
 ### Approving as you go
 
