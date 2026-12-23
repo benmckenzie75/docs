@@ -443,6 +443,24 @@
     ],
     "published_at": "2026-12-23T08:18:07+10:00"
   },
+  "M01-data-entry-form": {
+    "captured_at": "2026-12-23T14:38:10+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "capturer-guide/data-entry-form.png"
+    ],
+    "published_at": "2026-12-23T14:39:12+10:00"
+  },
+  "M02-data-entry-revision-banner": {
+    "captured_at": "2026-12-23T14:38:25+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "capturer-guide/data-entry-revision-banner.png"
+    ],
+    "published_at": "2026-12-23T14:39:12+10:00"
+  },
   "P05-self-upload-landing": {
     "captured_at": "2026-12-23T08:17:40+10:00",
     "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
