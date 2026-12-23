@@ -1,0 +1,518 @@
+{
+  "A01-master-list-settings-details": {
+    "captured_at": "2026-12-23T08:11:50+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/master-list-settings-details.png"
+    ],
+    "published_at": "2026-12-23T17:41:38+10:00"
+  },
+  "A02-master-list-settings-data": {
+    "captured_at": "2026-12-23T08:12:01+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/master-list-settings-data.png"
+    ],
+    "published_at": "2026-12-23T17:41:38+10:00"
+  },
+  "A03-data-retention-settings": {
+    "captured_at": "2026-12-23T08:12:14+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/data-retention-settings.png"
+    ],
+    "published_at": "2026-12-23T08:18:04+10:00"
+  },
+  "A04-coordinator-permissions": {
+    "captured_at": "2026-12-23T08:12:24+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/coordinator-permissions-toggles.png"
+    ],
+    "published_at": "2026-12-23T08:18:04+10:00"
+  },
+  "A05-print-cards": {
+    "captured_at": "2026-12-23T08:12:44+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/print-wizard-people-selection.png",
+      "admin-guide/print-wizard-card-preview.png"
+    ],
+    "published_at": "2026-12-23T17:41:38+10:00"
+  },
+  "A06-wallet-pass-generation-dialog": {
+    "captured_at": "2026-12-23T08:12:54+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/wallet-pass-generation-dialog.png"
+    ],
+    "published_at": "2026-12-23T17:41:38+10:00"
+  },
+  "A07-analytics-trends-chart": {
+    "captured_at": "2026-12-23T08:13:07+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/analytics-trends-chart.png"
+    ],
+    "published_at": "2026-12-23T17:41:38+10:00"
+  },
+  "A08-profile-page": {
+    "captured_at": "2026-12-23T08:13:16+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/profile-page.png"
+    ],
+    "published_at": "2026-12-23T17:41:38+10:00"
+  },
+  "A09-print-template-selection": {
+    "captured_at": "2026-12-23T08:13:28+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/print-wizard-template-selection.png"
+    ],
+    "published_at": "2026-12-23T17:41:38+10:00"
+  },
+  "A10-card-policy-tab": {
+    "captured_at": "2026-12-23T08:13:36+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/card-policy-tab.png"
+    ],
+    "published_at": "2026-12-23T17:41:39+10:00"
+  },
+  "A11-card-policy-preview": {
+    "captured_at": "2026-12-23T08:13:46+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/card-policy-preview.png"
+    ],
+    "published_at": "2026-12-23T17:41:39+10:00"
+  },
+  "B01-billing-overview": {
+    "captured_at": "2026-12-23T08:14:38+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/billing-overview.png"
+    ],
+    "published_at": "2026-12-23T17:41:39+10:00"
+  },
+  "B03-billing-invoice-history": {
+    "captured_at": "2026-12-23T08:14:52+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/billing-invoice-history.png"
+    ],
+    "published_at": "2026-12-23T17:41:39+10:00"
+  },
+  "B04-billing-details-form": {
+    "captured_at": "2026-12-23T08:15:01+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/billing-details-form.png"
+    ],
+    "published_at": "2026-12-23T17:41:39+10:00"
+  },
+  "B06-billing-cancel-scheduled": {
+    "captured_at": "2026-12-23T08:15:28+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/billing-cancel-scheduled.png"
+    ],
+    "published_at": "2026-12-23T08:18:06+10:00"
+  },
+  "B07-billing-plan-cards": {
+    "captured_at": "2026-12-23T07:43:23+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/billing-plan-cards.png"
+    ],
+    "published_at": "2026-12-23T08:18:06+10:00"
+  },
+  "B08-billing-quote": {
+    "captured_at": "2026-12-23T07:43:00+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/billing-quote.png"
+    ],
+    "published_at": "2026-12-23T17:41:39+10:00"
+  },
+  "C01-capture-list-new-menu": {
+    "captured_at": "2026-12-23T08:06:12+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/capture-list-new-menu.png"
+    ],
+    "published_at": "2026-12-23T17:41:35+10:00"
+  },
+  "C02-capture-create-type": {
+    "captured_at": "2026-12-23T08:06:23+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/capture-create-type.png",
+      "getting-started/capture-create-type.png"
+    ],
+    "published_at": "2026-12-23T17:41:36+10:00"
+  },
+  "C03-capture-create-people": {
+    "captured_at": "2026-12-23T08:07:04+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/capture-create-people.png"
+    ],
+    "published_at": "2026-12-23T17:41:36+10:00"
+  },
+  "C04-capture-create-review": {
+    "captured_at": "2026-12-23T08:06:39+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/capture-create-review.png"
+    ],
+    "published_at": "2026-12-23T17:41:36+10:00"
+  },
+  "C05-enrolment-create-review": {
+    "captured_at": "2026-12-23T08:07:20+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/enrolment-create-review.png"
+    ],
+    "published_at": "2026-12-23T17:41:36+10:00"
+  },
+  "C06-capture-create-template": {
+    "captured_at": "2026-12-23T08:10:15+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/capture-create-template.png"
+    ],
+    "published_at": "2026-12-23T17:41:37+10:00"
+  },
+  "C07-session-templates-list": {
+    "captured_at": "2026-12-23T14:41:46+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-templates-list.png"
+    ],
+    "published_at": "2026-12-23T17:41:37+10:00"
+  },
+  "C10-session-people-table": {
+    "captured_at": "2026-12-23T08:07:33+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-people-table.png"
+    ],
+    "published_at": "2026-12-23T17:41:36+10:00"
+  },
+  "C11-session-people-tab": {
+    "captured_at": "2026-12-23T08:07:46+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "getting-started/session-people-tab.png"
+    ],
+    "published_at": "2026-12-23T17:41:36+10:00"
+  },
+  "C12-session-people-to-review": {
+    "captured_at": "2026-12-23T08:07:57+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-people-to-review.png"
+    ],
+    "published_at": "2026-12-23T17:41:36+10:00"
+  },
+  "C13-session-fields-tab": {
+    "captured_at": "2026-12-23T08:08:10+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-fields-tab.png"
+    ],
+    "published_at": "2026-12-23T17:41:36+10:00"
+  },
+  "C14-session-settings-tab": {
+    "captured_at": "2026-12-23T08:08:25+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-settings-tab.png"
+    ],
+    "published_at": "2026-12-23T17:41:36+10:00"
+  },
+  "C15-session-review-auto-approve": {
+    "captured_at": "2026-12-23T08:08:40+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-review-auto-approve.png"
+    ],
+    "published_at": "2026-12-23T08:18:02+10:00"
+  },
+  "C16-session-master-list-updates": {
+    "captured_at": "2026-12-23T08:08:55+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-master-list-updates.png"
+    ],
+    "published_at": "2026-12-23T08:18:02+10:00"
+  },
+  "C17-session-export-dialog": {
+    "captured_at": "2026-12-23T08:09:11+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-export-dialog.png"
+    ],
+    "published_at": "2026-12-23T17:41:36+10:00"
+  },
+  "C18-session-save-as-template": {
+    "captured_at": "2026-12-23T08:09:27+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-save-as-template.png"
+    ],
+    "published_at": "2026-12-23T17:41:37+10:00"
+  },
+  "C19-session-capture-app-staff": {
+    "captured_at": "2026-12-23T08:10:39+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "getting-started/session-capture-app-staff.png"
+    ],
+    "published_at": "2026-12-23T17:41:37+10:00"
+  },
+  "C20-request-photos-dialog": {
+    "captured_at": "2026-12-23T08:09:43+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/request-photos-dialog.png"
+    ],
+    "published_at": "2026-12-23T17:41:37+10:00"
+  },
+  "C21-master-list-actions-photos": {
+    "captured_at": "2026-12-23T08:09:51+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/master-list-actions-photos.png"
+    ],
+    "published_at": "2026-12-23T17:41:37+10:00"
+  },
+  "C22-upload-photos-setup": {
+    "captured_at": "2026-12-23T08:10:02+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/upload-photos-setup.png"
+    ],
+    "published_at": "2026-12-23T17:41:37+10:00"
+  },
+  "C23-enrolment-people-review": {
+    "captured_at": "2026-12-23T14:42:00+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/enrolment-people-review.png"
+    ],
+    "published_at": "2026-12-23T17:41:37+10:00"
+  },
+  "C24-session-updates-review": {
+    "captured_at": "2026-12-23T08:11:09+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-updates-review.png"
+    ],
+    "published_at": "2026-12-23T17:41:37+10:00"
+  },
+  "C25-person-activity-changes": {
+    "captured_at": "2026-12-23T08:11:17+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/person-activity-changes.png"
+    ],
+    "published_at": "2026-12-23T17:41:37+10:00"
+  },
+  "C26-master-list-photos-to-review": {
+    "captured_at": "2026-12-23T08:11:27+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/master-list-photos-to-review.png"
+    ],
+    "published_at": "2026-12-23T17:41:37+10:00"
+  },
+  "C27-session-people-upload-links": {
+    "captured_at": "2026-12-23T08:11:41+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/session-people-upload-links.png"
+    ],
+    "published_at": "2026-12-23T17:41:37+10:00"
+  },
+  "D02-master-list": {
+    "captured_at": "2026-12-23T08:05:11+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/master-list-detail.png",
+      "getting-started/master-list-with-people.png"
+    ],
+    "published_at": "2026-12-23T17:41:35+10:00"
+  },
+  "E01-standardise-dialog": {
+    "captured_at": "2026-12-23T08:16:00+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/standardise-dialog.png"
+    ],
+    "published_at": "2026-12-23T08:18:06+10:00"
+  },
+  "E02-capture-photos-overview": {
+    "captured_at": "2026-12-23T08:16:30+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/capture-photos-overview.png"
+    ],
+    "published_at": "2026-12-23T08:18:07+10:00"
+  },
+  "K01-scim-connect-dialog": {
+    "captured_at": "2026-12-23T08:16:41+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/scim-connect-dialog.png"
+    ],
+    "published_at": "2026-12-23T17:41:39+10:00"
+  },
+  "K02-scim-token-dialog": {
+    "captured_at": "2026-12-23T08:16:54+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/scim-token-dialog.png"
+    ],
+    "published_at": "2026-12-23T08:18:07+10:00"
+  },
+  "K03-scim-field-mappings": {
+    "captured_at": "2026-12-23T08:17:04+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/scim-field-mappings.png"
+    ],
+    "published_at": "2026-12-23T17:41:39+10:00"
+  },
+  "K04-scim-provisioning-log": {
+    "captured_at": "2026-12-23T08:17:16+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/scim-provisioning-log.png"
+    ],
+    "published_at": "2026-12-23T17:41:40+10:00"
+  },
+  "M01-data-entry-form": {
+    "captured_at": "2026-12-23T14:38:10+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "capturer-guide/data-entry-form.png"
+    ],
+    "published_at": "2026-12-23T14:39:12+10:00"
+  },
+  "M02-data-entry-revision-banner": {
+    "captured_at": "2026-12-23T14:38:25+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "capturer-guide/data-entry-revision-banner.png"
+    ],
+    "published_at": "2026-12-23T14:39:12+10:00"
+  },
+  "P05-self-upload-landing": {
+    "captured_at": "2026-12-23T08:17:40+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/self-upload-landing-page.png"
+    ],
+    "published_at": "2026-12-23T08:18:05+10:00"
+  },
+  "S01-dashboard-empty": {
+    "captured_at": "2026-12-22T21:13:32+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "getting-started/dashboard-empty.png"
+    ],
+    "published_at": "2026-12-23T08:18:00+10:00"
+  },
+  "S02-create-master-list": {
+    "captured_at": "2026-12-22T21:13:40+10:00",
+    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "dirty": false,
+    "files": [
+      "getting-started/create-master-list-dialog.png"
+    ],
+    "published_at": "2026-12-23T17:41:35+10:00"
+  },
+  "U01-upload-photos-review": {
+    "captured_at": "2026-12-23T08:13:59+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/upload-photos-review.png"
+    ],
+    "published_at": "2026-12-23T17:41:39+10:00"
+  },
+  "U02-upload-photos-match-by-eye": {
+    "captured_at": "2026-12-23T08:14:15+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/upload-photos-match-by-eye.png"
+    ],
+    "published_at": "2026-12-23T17:41:39+10:00"
+  },
+  "U03-upload-photos-finished": {
+    "captured_at": "2026-12-23T08:14:30+10:00",
+    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "dirty": false,
+    "files": [
+      "admin-guide/upload-photos-finished.png"
+    ],
+    "published_at": "2026-12-23T08:18:05+10:00"
+  }
+}
