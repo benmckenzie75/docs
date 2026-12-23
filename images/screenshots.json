@@ -91,13 +91,13 @@
     "published_at": "2026-12-23T17:41:39+10:00"
   },
   "A11-card-policy-preview": {
-    "captured_at": "2026-12-23T08:13:46+10:00",
-    "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
+    "captured_at": "2026-12-23T22:04:09+10:00",
+    "commit": "ae4f46fc1d968fa5f06e499d2d2ad8798f473215",
     "dirty": false,
     "files": [
       "admin-guide/card-policy-preview.png"
     ],
-    "published_at": "2026-12-23T17:41:39+10:00"
+    "published_at": "2026-12-23T22:04:17+10:00"
   },
   "B01-billing-overview": {
     "captured_at": "2026-12-23T08:14:38+10:00",
@@ -471,22 +471,22 @@
     "published_at": "2026-12-23T08:18:05+10:00"
   },
   "S01-dashboard-empty": {
-    "captured_at": "2026-12-22T21:13:32+10:00",
-    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "captured_at": "2026-12-23T22:03:37+10:00",
+    "commit": "ae4f46fc1d968fa5f06e499d2d2ad8798f473215",
     "dirty": false,
     "files": [
       "getting-started/dashboard-empty.png"
     ],
-    "published_at": "2026-12-23T08:18:00+10:00"
+    "published_at": "2026-12-23T22:04:16+10:00"
   },
   "S02-create-master-list": {
-    "captured_at": "2026-12-22T21:13:40+10:00",
-    "commit": "fed438a1a2fa634e2117d285c913145655d308b1",
+    "captured_at": "2026-12-23T22:03:45+10:00",
+    "commit": "ae4f46fc1d968fa5f06e499d2d2ad8798f473215",
     "dirty": false,
     "files": [
       "getting-started/create-master-list-dialog.png"
     ],
-    "published_at": "2026-12-23T17:41:35+10:00"
+    "published_at": "2026-12-23T22:04:17+10:00"
   },
   "U01-upload-photos-review": {
     "captured_at": "2026-12-23T08:13:59+10:00",
