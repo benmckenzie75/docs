@@ -58,8 +58,11 @@ These settings are applied when creating new sessions. They can be overridden pe
 
 One setting for the whole organisation — it applies to every Session. A Photo session's **Settings** tab shows its **Quality checks**; Organisation Admins click **Change** there to come here.
 
+An **Example** photo beside the settings follows your choices as you make them, so you can see what a framing, a backdrop or **Correct image** does before you save. With Auto-standardise off, it shows the photo as taken with the head outline for the chosen framing. With it on, it shows the standardised result, with the photo as taken underneath for comparison. The person in the example is computer-generated: not a real person, and not one of your photos.
+
 | Setting | Default | Description |
 |---------|---------|-------------|
+| **Framing** | Head & shoulders | **Passport**, **Head & shoulders**, **Half body** or **No crop**. Sets the head outline people line up with in the capture app, in [Capture Photos](/admin-guide/photo-day) and on an upload link, and the crop applied when a photo is standardised |
 | **Face-detection assist** | **Off** | The master switch for all face detection: live framing guidance in [Capture Photos](/admin-guide/photo-day), face-based quality checks, eyes-open detection, and the automatic crop when a photo is standardised |
 | **Strictness** | Basic | **Off — no checks**, **Basic — sharpness, exposure, resolution**, **Standard — Basic + face checks** or **Strict (ICAO) — passport-grade**. Face checks run only with Face-detection assist on. With **Off**, photos aren't sent for checking and show **Not checked** |
 
@@ -69,14 +72,13 @@ Face-detection assist is **off by default** — a new organisation never scans f
 
 ### Auto-standardise
 
-Automatically standardise each photo — background replaced, framing cropped, gentle correction applied — using the defaults you set here. The framing crop needs Face-detection assist: with it off, **Standardise framing** shows **No automatic crop**, and your saved choice applies again once assist is on. See [Photo Quality & Standardisation](/admin-guide/standardising-photos).
+Automatically standardise each photo — background replaced, cropped to the **Framing** above, gentle correction applied — using the defaults you set here. The crop needs Face-detection assist: with it off, the card shows **No automatic crop** and the example is standardised without a crop. Your saved framing applies again once assist is on. See [Photo Quality & Standardisation](/admin-guide/standardising-photos).
 
 | Setting | Description |
 |---------|-------------|
-| **Auto-standardise** | **Off** (default), **When a photo is submitted (recommended)** or **When a photo is approved** |
-| **Standardise framing** | Passport, Head & shoulders, Half body, or No crop |
-| **Standardise background** | A solid colour or one of your uploaded backdrops |
-| **Correct image** | Gentle exposure, colour and sharpness correction. Turn off to keep the original tone and colour |
+| **Auto-standardise** | **Off** (default), **On submission** (recommended: reviewers approve the finished photo and its quality score) or **On approval** |
+| **Standardise background** | A flat or shaded colour, one of your uploaded backdrops, a transparent background, or the original background |
+| **Correct image** | Brightens a dark photo, reduces noise and sharpens a soft one. Colour is not changed, and a well-lit, sharp photo barely changes. Turn off to keep the photo exactly as taken, apart from background and framing |
 
 Photos you've already standardised by hand are never re-processed by the automatic pass.
 
