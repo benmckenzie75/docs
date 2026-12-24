@@ -535,6 +535,33 @@
     ],
     "published_at": "2026-12-23T22:28:23+10:00"
   },
+  "H14-airtable-base-table": {
+    "captured_at": "2026-12-24T14:42:06+10:00",
+    "commit": "073bb047787c4a92c2545fa95092dfc2aa5b7855",
+    "dirty": false,
+    "files": [
+      "admin-guide/airtable-base-table.png"
+    ],
+    "published_at": "2026-12-24T14:46:02+10:00"
+  },
+  "H15-airtable-field-mapping": {
+    "captured_at": "2026-12-24T14:43:16+10:00",
+    "commit": "073bb047787c4a92c2545fa95092dfc2aa5b7855",
+    "dirty": false,
+    "files": [
+      "admin-guide/airtable-field-mapping.png"
+    ],
+    "published_at": "2026-12-24T14:46:02+10:00"
+  },
+  "H16-airtable-sync-tab": {
+    "captured_at": "2026-12-24T14:44:57+10:00",
+    "commit": "073bb047787c4a92c2545fa95092dfc2aa5b7855",
+    "dirty": false,
+    "files": [
+      "admin-guide/master-list-sync-tab.png"
+    ],
+    "published_at": "2026-12-24T14:46:02+10:00"
+  },
   "K01-scim-connect-dialog": {
     "captured_at": "2026-12-23T08:16:41+10:00",
     "commit": "3feb8fe3761ccfd7bcdf9702767660cb6e3a188b",
